@@ -2,9 +2,8 @@ name: Auto Translate to zh-CN
 
 on:
   push:
-    branches: [main]
     paths:
-      - "*.md"
+      - README.md
 
 permissions:
   contents: write
@@ -12,27 +11,42 @@ permissions:
 
 jobs:
   translate:
+    if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
+      - name: Check for a supplied Chinese translation
+        id: source
+        shell: bash
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          if [[ "$BEFORE" =~ ^0+$ ]]; then BEFORE=$(git hash-object -t tree /dev/null); fi
+          changed=$(git diff --name-only "$BEFORE" HEAD -- README.zh-CN.md)
+          if [[ -z "$changed" ]]; then echo "translate=true" >> "$GITHUB_OUTPUT"; fi
+
       - uses: actions/cache@v4
+        if: steps.source.outputs.translate == 'true'
         with:
           path: .genaiscript/cache/**
           key: translation-cache-${{ github.run_id }}
           restore-keys: translation-cache-
 
       - uses: pelikhan/action-continuous-translation@v0.2.11
+        if: steps.source.outputs.translate == 'true'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           source: en
           lang: zh
-          files: "*.md;README.md;CONTRIBUTING.md;TRANSLATION_GUIDE.md;CLAUDE.md"
+          files: README.md
           filename_template: "{{ base }}.zh-CN{{ ext }}"
 
       - uses: stefanzweifel/git-auto-commit-action@v5
+        if: steps.source.outputs.translate == 'true'
         with:
           commit_message: "docs(zh-CN): auto-translate updates"
-          file_pattern: "*.zh-CN.md"
+          file_pattern: README.zh-CN.md

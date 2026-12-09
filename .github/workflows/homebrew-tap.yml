@@ -54,21 +54,23 @@ jobs:
           gh release download "${{ steps.tag.outputs.tag }}" \
             --repo "${{ github.repository }}" \
             --dir /tmp/recordbyme-release \
-            --pattern "Record By Me-*-arm64.dmg" \
-            --pattern "Record By Me-*-x64.dmg"
+            --pattern "*-arm64.dmg" \
+            --pattern "*-x64.dmg"
 
       - name: Compute checksums
         id: sha
         shell: bash
         run: |
           set -euo pipefail
-          ARM_FILE=$(find /tmp/recordbyme-release -maxdepth 1 -name 'Record By Me-*-arm64.dmg' | head -n 1)
-          INTEL_FILE=$(find /tmp/recordbyme-release -maxdepth 1 -name 'Record By Me-*-x64.dmg' | head -n 1)
-
-          if [ -z "$ARM_FILE" ] || [ -z "$INTEL_FILE" ]; then
-            echo "Unable to locate macOS release artifacts for ${{ steps.tag.outputs.tag }}"
+          shopt -s nullglob
+          arm_dmgs=(/tmp/recordbyme-release/*-arm64.dmg)
+          intel_dmgs=(/tmp/recordbyme-release/*-x64.dmg)
+          if (( ${#arm_dmgs[@]} != 1 || ${#intel_dmgs[@]} != 1 )); then
+            echo "Expected one published DMG per architecture for ${{ steps.tag.outputs.tag }}"
             exit 1
           fi
+          ARM_FILE=${arm_dmgs[0]}
+          INTEL_FILE=${intel_dmgs[0]}
 
           SHA_ARM=$(sha256sum "$ARM_FILE" | awk '{print $1}')
           SHA_INTEL=$(sha256sum "$INTEL_FILE" | awk '{print $1}')
@@ -124,14 +126,14 @@ jobs:
           sed -i "s#__ARM_FILE__#${{ steps.sha.outputs.arm_file }}#g" Casks/recordbyme.rb
           sed -i "s#__INTEL_FILE__#${{ steps.sha.outputs.intel_file }}#g" Casks/recordbyme.rb
 
-          if git diff --quiet; then
+          git add Casks/recordbyme.rb
+          if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Casks/recordbyme.rb
           git commit -m "chore(cask): update recordbyme to ${{ steps.tag.outputs.tag }}"
           git push --force-with-lease origin "$BRANCH"
 
