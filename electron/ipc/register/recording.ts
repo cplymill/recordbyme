@@ -1889,7 +1889,9 @@ export function registerRecordingHandlers(
 		try {
 			await fs.writeFile(filePath, data, { flag: "wx" });
 		} catch (error) {
-			if ((error as NodeJS.ErrnoException).code !== "EEXIST") await fs.rm(filePath, {force: true}).catch(() => {});
+			if ((error as NodeJS.ErrnoException).code !== "EEXIST") {
+				await fs.rm(filePath, { force: true }).catch(() => undefined);
+			}
 			throw error;
 		}
 		return filePath;
