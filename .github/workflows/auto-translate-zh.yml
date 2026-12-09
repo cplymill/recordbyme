@@ -43,7 +43,8 @@ jobs:
           source: en
           lang: zh
           files: README.md
-          filename_template: "{{ base }}.zh-CN{{ ext }}"
+          filename_template: README.zh-CN.md
+          instructions: Use Simplified Chinese. Preserve file paths, link destinations, commands, and literal UI labels.
 
       - uses: stefanzweifel/git-auto-commit-action@v5
         if: steps.source.outputs.translate == 'true'

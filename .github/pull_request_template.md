@@ -1,44 +1,12 @@
-# Pull Request Template
+## What changed?
 
-## Description
-<!-- Briefly describe the purpose of this PR. -->
+<!-- Describe the problem, the change, and any related issue. -->
 
-## Motivation
-<!-- Explain why this change is needed. What problem does it solve? -->
+## Verification
 
-## Type of Change
-- [ ] New Feature
-- [ ] Bug Fix
-- [ ] Refactor / Code Cleanup
-- [ ] Documentation Update
-- [ ] Other (please specify)
+<!-- Give the tested platform, build or version, and commands or manual steps. For a recording, audio, or video change, include what you observed in the editor preview and an exported file. Attach a shareable sample or screenshot when it explains the change. -->
 
-## Related Issue(s)
-<!-- Link to any related issue(s) (e.g., #123) -->
+## Release notes
 
-## Screenshots / Video
-<!-- Include screenshots or a short video demonstrating the change. If the change adds a new UI feature, attach an image. If it adds functionality best shown via video, embed a video. -->
-
-**Screenshot** (if applicable):
-
-```markdown
-![Screenshot Description](path/to/screenshot.png)
-```
-
-**Video** (wherever possible):
-
-```html
-<video src="path/to/video.mp4" controls width="600"></video>
-```
-
-## Testing Guide
-<!-- Describe how reviewers can test the changes. Include steps, commands, or environment setup. -->
-
-## Checklist
-- [ ] I have performed a self-review of my code.
-- [ ] I have added any necessary screenshots or videos.
-- [ ] I have linked related issue(s) and updated the changelog if applicable.
-
----
-*Thank you for contributing!*
+<!-- For a user-visible change, give one sentence the maintainer can use in GitHub Releases. -->
 
