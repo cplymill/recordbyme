@@ -53,7 +53,7 @@ export interface TimelineEditorProps {
 	clipRegions?: ClipRegion[];
 	onClipSplit?: (splitMs: number) => void;
 	onClipSpanChange?: (id: string, span: Span) => void;
-	onClipDelete?: (id: string) => void;
+	onClipDelete: (id: string) => void;
 	selectedClipId?: string | null;
 	onSelectClip?: (id: string | null) => void;
 	annotationRegions?: AnnotationRegion[];
@@ -356,6 +356,7 @@ const TimelineEditor = forwardRef<TimelineEditorHandle, TimelineEditorProps>(
 			resolveCaptionSpanAtMs,
 		} = useTimelineEditorRuntime({
 			ref,
+			timelineContainerRef,
 			videoDuration,
 			totalMs,
 			currentTimeMs,

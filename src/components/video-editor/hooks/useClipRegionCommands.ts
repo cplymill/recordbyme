@@ -88,9 +88,9 @@ export function useClipRegionCommands({
 			setClipRegions((current) =>
 				current.flatMap((clip) => (clip.id === target.id ? [left, right] : [clip])),
 			);
-			if (selectedClipId === target.id) setSelectedClipId(leftId);
+			handleSelectClip(leftId);
 		},
-		[clipRegions, nextClipIdRef, selectedClipId, setClipRegions, setSelectedClipId],
+		[clipRegions, handleSelectClip, nextClipIdRef, setClipRegions],
 	);
 
 	const handleClipSpanChange = useCallback(

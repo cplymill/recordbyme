@@ -219,7 +219,7 @@ export function EditorPreviewPanel(props: Props) {
 									timeline.setAudioRegions((items) =>
 										items.map((item) =>
 											item.id === id
-												? { ...item, audioPath: path, endMs, sourceOffsetMs: 0, sourceDurationMs: endMs - item.startMs }
+												? { ...item, audioPath: path, unfilteredAudioPath: undefined, endMs, sourceOffsetMs: 0, sourceDurationMs: endMs - item.startMs }
 												: item,
 										),
 									)

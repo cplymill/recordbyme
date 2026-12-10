@@ -10,12 +10,17 @@ Download the Windows x64 setup file ending in `.exe` and run it. Start **Record 
 
 ![Windows editor with the Export button at top right, Record voice-over under the preview, and a clip on the timeline](media/windows-editor.png)
 
+## Remove part of a video
+
+Move the playhead to a cut and select **Split Clip** (scissors), or press **C** with the timeline focused. The piece to the left of the cut is selected. Press **Delete** or **Backspace** to remove it, or click a different piece first. To cut out a middle section, split at both ends and delete the middle piece. Use **Ctrl+Z** to undo.
+
 ## Add a voice-over or edit recorded audio
 
 - **Record a take.** Move the playhead to the start of the passage on an empty part of the narration track. Select **Record voice-over** beneath the preview, speak as the video plays, then select **Stop voice-over**. Listen to the take. **Keep take** adds it to the timeline, **Redo** records it again, and **Discard** drops it.
 - **Edit the original audio separately.** Select the video clip, then **Add Layer → Audio → Detach recording audio**. The available tracks depend on what the recording contains. A recording with one mixed audio stream yields one editable track. Select an audio clip to adjust its volume or trim it at the playhead from the same Audio menu.
 - **Lower background sound during speech.** Select the background audio clip, enable **Lower audio while I speak**, then adjust **Lower volume by** while previewing the passage. This needs a kept voice-over or a detached, separately recorded microphone track.
 - **See more tracks.** Use **Expand Timeline** above the timeline when editing multiple clips.
+- **Reduce steady fan or HVAC noise.** Select a kept voice-over or a detached **Microphone** clip. In its Audio controls, turn on **Reduce fan and HVAC noise**. Once processing finishes, play the same passage and switch the filter off to compare. The original microphone file is preserved. Preview and MP4 export use the version you choose.
 
 ## Save, reopen, and share
 

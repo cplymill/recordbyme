@@ -1,6 +1,7 @@
 import type { ComponentProps, Dispatch, SetStateAction } from "react";
 import type { AspectRatio } from "@/utils/aspectRatioUtils";
 import { isSpeechSource } from "../audio/narrationRegion";
+import { useMicrophoneNoiseReduction } from "../audio/useMicrophoneNoiseReduction";
 import type { useVideoEditorAudio } from "../audio/useVideoEditorAudio";
 import type { useAutoCaptionController } from "../captions/useAutoCaptionController";
 import type { useAnnotationRegionCommands } from "../hooks/useAnnotationRegionCommands";
@@ -78,6 +79,7 @@ export function useEditorSettingsPanelProps(input: Input): ComponentProps<typeof
 	const selectedAudio = timeline.audioRegions.find(
 		(region) => region.id === timeline.selectedAudioId,
 	);
+	const microphoneNoise = useMicrophoneNoiseReduction(selectedAudio, timeline.setAudioRegions);
 
 	return {
 		panelMode: "editor",
@@ -107,6 +109,7 @@ export function useEditorSettingsPanelProps(input: Input): ComponentProps<typeof
 		onSourceAudioTrackVolumeChange: audio.onSelectedClipSourceAudioTrackVolumeChange,
 		onSourceAudioTrackNormalizeChange: audio.onSelectedClipSourceAudioTrackNormalizeChange,
 		selectedAudioId: timeline.selectedAudioId,
+		...microphoneNoise,
 		duckingAmount: selectedAudio && !isSpeechSource(selectedAudio) ? selectedAudio.duckingAmount ?? 0 : undefined,
 		hasVoiceOver: timeline.audioRegions.some(isSpeechSource),
 		onDuckingChange: audioCommands.handleDuckingChange,

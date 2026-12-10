@@ -34,6 +34,15 @@ describe("resolveVideoUrl", () => {
 });
 
 describe("normalizeProjectEditor", () => {
+	it("preserves the original mic source and trim when a filtered clip is reopened", () => {
+		const clip = {
+			id: "audio-1", startMs: 500, endMs: 1500, sourceOffsetMs: 200,
+			audioPath: "/recordings/cleaned.wav", unfilteredAudioPath: "/recordings/take.mic.wav",
+			isMicrophone: true, volume: 0.8,
+		};
+		expect(normalizeProjectEditor({ audioRegions: [clip] }).audioRegions[0]).toMatchObject(clip);
+	});
+
 	it("defaults to 8% on macOS and square corners elsewhere", () => {
 		expect(getDefaultBorderRadiusPercent("MacIntel")).toBe(8);
 		expect(getDefaultBorderRadiusPercent("Win32")).toBe(0);

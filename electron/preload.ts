@@ -543,6 +543,7 @@ contextBridge.exposeInMainWorld("electronAPI", {
 	joinAudio: (parts: Parameters<Window["electronAPI"]["joinAudio"]>[0]) => ipcRenderer.invoke("join-audio", parts),
 	detachRecordingAudio: (path: string, start: number, end: number, speed: number) => ipcRenderer.invoke("detach-recording-audio", path, start, end, speed),
 	saveNarration: (bytes: ArrayBuffer) => ipcRenderer.invoke("save-narration", bytes),
+	reduceMicrophoneNoise: (filePath: string) => ipcRenderer.invoke("reduce-microphone-noise", filePath),
 	storeRecordedVideo: (videoData: ArrayBuffer, fileName: string) => {
 		return ipcRenderer.invoke("store-recorded-video", videoData, fileName);
 	},

@@ -534,6 +534,8 @@ export type {
 } from "@/components/video-editor/audio/audioTypes";
 
 export interface AudioRegion {
+	/** Dry source to restore when fan noise reduction is switched off. */
+	unfilteredAudioPath?: string;
 	duckingAmount?: number;
 	isVoiceOver?: boolean;
 	isMicrophone?: boolean;

@@ -535,6 +535,9 @@ interface SettingsPanelProps {
 	onClipDelete?: (id: string) => void;
 	selectedAudioId?: string | null;
 	duckingAmount?: number;
+	microphoneNoiseReduction?: boolean;
+	reducingMicrophoneNoise?: boolean;
+	onMicrophoneNoiseReductionChange?: (enabled: boolean) => void;
 	hasVoiceOver?: boolean;
 	onDuckingChange?: (amount: number) => void;
 	selectedAudioVolume?: number | null;
@@ -998,6 +1001,7 @@ export function SettingsPanel({
 	onClipDelete,
 	selectedAudioId,
 	duckingAmount, hasVoiceOver, onDuckingChange,
+	microphoneNoiseReduction, reducingMicrophoneNoise, onMicrophoneNoiseReductionChange,
 	selectedAudioVolume,
 	selectedAudioNormalize,
 	onAudioVolumeChange,
@@ -3003,6 +3007,7 @@ export function SettingsPanel({
 					<button
 						type="button"
 						onClick={() => {
+							onMicrophoneNoiseReductionChange?.(false);
 							onAudioVolumeChange?.(1);
 							onAudioNormalizeChange?.(false);
 							onDuckingChange?.(0);
@@ -3023,6 +3028,14 @@ export function SettingsPanel({
 					formatValue={(v) => `${Math.round(v * 100)}%`}
 					parseInput={(text) => parseFloat(text.replace(/%$/, "")) / 100}
 				/>
+				{microphoneNoiseReduction !== undefined && (
+					<div className="flex items-center justify-between gap-2 rounded-lg bg-foreground/[0.03] p-2.5 text-xs">
+						<label htmlFor="microphone-fan-noise">Reduce fan and HVAC noise</label>
+						{reducingMicrophoneNoise && <span role="status">Processing…</span>}
+						<Switch id="microphone-fan-noise" checked={microphoneNoiseReduction}
+							disabled={reducingMicrophoneNoise} onCheckedChange={onMicrophoneNoiseReductionChange} />
+					</div>
+				)}
 				{duckingAmount !== undefined && (
 					<div className="flex flex-col gap-2 rounded-lg bg-foreground/[0.03] p-2.5">
 						<label htmlFor="lower-during-voiceover" className="flex cursor-pointer items-center justify-between gap-2 text-xs">

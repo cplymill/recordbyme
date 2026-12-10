@@ -156,6 +156,7 @@ export function useTimelineSelection({
 	const handleSelectClip = useCallback(
 		(id: string | null) => {
 			setSelectAllBlocksActive(false);
+			setSelectedKeyframeId(null);
 			onSelectClip?.(id);
 		},
 		[onSelectClip],

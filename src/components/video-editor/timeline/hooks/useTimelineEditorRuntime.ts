@@ -24,6 +24,7 @@ import { useTimelineSelection } from "./useTimelineSelection";
 
 interface UseTimelineEditorRuntimeParams {
 	ref: ForwardedRef<TimelineEditorHandle>;
+	timelineContainerRef: RefObject<HTMLDivElement>;
 	videoDuration: number;
 	totalMs: number;
 	currentTimeMs: number;
@@ -74,6 +75,7 @@ interface UseTimelineEditorRuntimeParams {
 
 export function useTimelineEditorRuntime({
 	ref,
+	timelineContainerRef,
 	videoDuration,
 	totalMs,
 	currentTimeMs,
@@ -233,7 +235,9 @@ export function useTimelineEditorRuntime({
 			return;
 		}
 		onClipSplit(currentTimeMs);
-	}, [videoDuration, totalMs, currentTimeMs, onClipSplit]);
+		setSelectedKeyframeId(null);
+		setSelectAllBlocksActive(false);
+	}, [videoDuration, totalMs, currentTimeMs, onClipSplit, setSelectedKeyframeId, setSelectAllBlocksActive]);
 
 	const { handleAddAudio } = useTimelineAudioActions({
 		timeline: { videoDuration, totalMs, currentTimeMs },
@@ -292,7 +296,10 @@ export function useTimelineEditorRuntime({
 		() => ({
 			addZoom: handleAddZoom,
 			suggestZooms: handleSuggestZooms,
-			splitClip: handleSplitClip,
+			splitClip: () => {
+				handleSplitClip();
+				timelineContainerRef.current?.focus({ preventScroll: true });
+			},
 			addAnnotation: handleAddAnnotation,
 			addAudio: handleAddAudio,
 			keyframes,
@@ -304,6 +311,7 @@ export function useTimelineEditorRuntime({
 			handleSuggestZooms,
 			handleSplitClip,
 			keyframes,
+			timelineContainerRef,
 		],
 	);
 
