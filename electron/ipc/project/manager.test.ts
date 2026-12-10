@@ -202,21 +202,23 @@ describe("local media path policy", () => {
 		await expect(resolveApprovedLocalMediaPath(videoPath)).resolves.toBeNull();
 	});
 
-	it("approves editor audioRegions audioPath entries when loading a project", async () => {
+	it("restores access to both active and original audio files when loading a project", async () => {
 		const downloadsPath = path.join(tempRoot, "Downloads");
 		const videoPath = path.join(tempPath, "recording.mp4");
 		const audioPath = path.join(downloadsPath, "music.ogg");
+		const originalPath = path.join(downloadsPath, "recording.mic.wav");
 		const projectPath = path.join(tempPath, "recording.recordly");
 		await fs.mkdir(downloadsPath, { recursive: true });
 		await fs.writeFile(videoPath, "test-video");
 		await fs.writeFile(audioPath, "test-audio");
+		await fs.writeFile(originalPath, "original-audio");
 		await fs.writeFile(
 			projectPath,
 			JSON.stringify({
 				version: 1,
 				videoPath,
 				editor: {
-					audioRegions: [{ id: "a1", startMs: 0, endMs: 1000, audioPath, volume: 1 }],
+					audioRegions: [{ id: "a1", startMs: 0, endMs: 1000, audioPath, unfilteredAudioPath: originalPath, volume: 1 }],
 				},
 			}),
 			"utf-8",
@@ -228,5 +230,6 @@ describe("local media path policy", () => {
 		const result = await loadProjectFromPath(projectPath);
 		expect(result.success).toBe(true);
 		await expect(resolveApprovedLocalMediaPath(audioPath)).resolves.toBe(resolvedAudioPath);
+		await expect(resolveApprovedLocalMediaPath(originalPath)).resolves.toBe(await fs.realpath(originalPath));
 	});
 });

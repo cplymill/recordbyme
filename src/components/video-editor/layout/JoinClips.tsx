@@ -51,6 +51,7 @@ async function joinAudio(left: AudioRegion, right: AudioRegion): Promise<AudioRe
 	return {
 		...left,
 		audioPath: path,
+		unfilteredAudioPath: undefined,
 		isMicrophone: isMicrophone(left) && isMicrophone(right),
 		isVoiceOver: isNarration(left) && isNarration(right),
 		endMs,

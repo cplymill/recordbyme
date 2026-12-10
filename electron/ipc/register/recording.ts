@@ -36,6 +36,7 @@ import {
 	writeCursorTelemetry,
 } from "../cursor/telemetry";
 import { getFfmpegBinaryPath } from "../ffmpeg/binary";
+import { reduceMicrophoneNoise } from "../recording/microphoneNoiseReduction";
 import { getMonitorHandles } from "../monitorResolver";
 import {
 	ensureNativeCaptureHelperBinary,
@@ -1875,6 +1876,12 @@ export function registerRecordingHandlers(
 			await Promise.all(created.map(file => fs.rm(file, { force: true }).catch(() => undefined)));
 			throw error;
 		}
+	});
+
+	ipcMain.handle("reduce-microphone-noise", async (_, source: string) => {
+		const input = typeof source === "string" && await resolveApprovedLocalMediaPath(source);
+		if (!input) throw new Error("Reopen the project to access the microphone recording.");
+		return reduceMicrophoneNoise(input, path.join(app.getPath("userData"), "recording-audio"), getFfmpegBinaryPath());
 	});
 
 	ipcMain.handle("save-narration", async (_, bytes: ArrayBuffer) => {

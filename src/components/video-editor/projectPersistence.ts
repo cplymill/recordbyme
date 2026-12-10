@@ -701,6 +701,10 @@ export function normalizeProjectEditor(editor: Partial<ProjectEditorState>): Pro
 						sourceOffsetMs: isFiniteNumber(region.sourceOffsetMs) ? Math.max(0, Math.round(region.sourceOffsetMs)) : undefined,
 						sourceDurationMs: isFiniteNumber(region.sourceDurationMs) ? Math.max(endMs - startMs + (region.sourceOffsetMs || 0), Math.round(region.sourceDurationMs)) : undefined,
 						audioPath: typeof region.audioPath === "string" ? region.audioPath : "",
+						unfilteredAudioPath:
+							typeof region.unfilteredAudioPath === "string" && region.unfilteredAudioPath.trim()
+								? region.unfilteredAudioPath
+								: undefined,
 						duckingAmount: isFiniteNumber(region.duckingAmount) ? clamp(region.duckingAmount, 0, 1) : undefined,
 						isMicrophone: region.isMicrophone === true || undefined,
 						isVoiceOver: region.isVoiceOver === true || undefined,
