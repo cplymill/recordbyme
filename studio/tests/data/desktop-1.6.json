@@ -1,0 +1,296 @@
+{
+  "version": 2,
+  "projectId": "native-compatibility",
+  "videoPath": "screen.mp4",
+  "editor": {
+    "wallpaper": "/wallpapers/tahoe-light.jpg",
+    "shadowIntensity": 0.67,
+    "backgroundBlur": 0,
+    "zoomMotionBlur": 0.35,
+    "zoomMotionBlurTuning": {
+      "panVelocityThreshold": 0,
+      "zoomVelocityThreshold": 0,
+      "maxDirectionalBlurPx": 41.8,
+      "maxRadialBlurStrength": 1,
+      "panResponsePerSecond": 11,
+      "zoomResponsePerSecond": 9,
+      "zoomSafeZoneRadiusPx": 6
+    },
+    "zoomTemporalMotionBlur": 0.35,
+    "zoomMotionBlurSampleCount": 13,
+    "zoomMotionBlurShutterFraction": 0.94,
+    "connectZooms": true,
+    "zoomInDurationMs": 200,
+    "zoomInOverlapMs": 500,
+    "zoomOutDurationMs": 200,
+    "connectedZoomGapMs": 1500,
+    "connectedZoomDurationMs": 1000,
+    "zoomInEasing": "recordly",
+    "zoomOutEasing": "recordly",
+    "connectedZoomEasing": "glide",
+    "showCursor": true,
+    "loopCursor": false,
+    "cursorStyle": "windows11",
+    "cursorClickEffect": "ripple",
+    "cursorClickEffectColor": "#2563EB",
+    "cursorClickEffectScale": 1,
+    "cursorClickEffectOpacity": 1,
+    "cursorClickEffectDurationMs": 600,
+    "cursorSize": 2.5,
+    "cursorSmoothing": 0.67,
+    "cursorSpringStiffnessMultiplier": 1.35,
+    "cursorSpringDampingMultiplier": 0.79,
+    "cursorSpringMassMultiplier": 1.29,
+    "cameraSpringStiffnessMultiplier": 1,
+    "cameraSpringDampingMultiplier": 1.13,
+    "cameraSpringMassMultiplier": 1.12,
+    "zoomSmoothness": 0.5,
+    "zoomClassicMode": false,
+    "cursorMotionBlur": 0.6,
+    "cursorClickBounce": 2,
+    "cursorClickBounceDuration": 350,
+    "cursorSway": 0.4,
+    "borderRadius": 6,
+    "padding": {
+      "top": 20,
+      "bottom": 20,
+      "left": 20,
+      "right": 20,
+      "linked": true
+    },
+    "cropRegion": {
+      "x": 0,
+      "y": 0,
+      "width": 1,
+      "height": 1
+    },
+    "zoomRegions": [
+      {
+        "id": "zoom-1",
+        "startMs": 325,
+        "endMs": 1700,
+        "depth": 2,
+        "focus": {
+          "cx": 0.4,
+          "cy": 0.65
+        },
+        "mode": "manual"
+      }
+    ],
+    "trimRegions": [],
+    "clipRegions": [
+      {
+        "id": "clip-1",
+        "startMs": 0,
+        "endMs": 650,
+        "speed": 1,
+        "muted": false,
+        "showSourceAudio": true
+      },
+      {
+        "id": "clip-2",
+        "startMs": 1100,
+        "endMs": 2000,
+        "speed": 1,
+        "muted": false,
+        "showSourceAudio": true
+      }
+    ],
+    "autoFullTrackClipId": null,
+    "autoFullTrackClipEndMs": null,
+    "speedRegions": [],
+    "annotationRegions": [
+      {
+        "id": "annotation-1",
+        "startMs": 300,
+        "endMs": 1760,
+        "type": "text",
+        "content": "Record By Me",
+        "textContent": "Record By Me",
+        "position": {
+          "x": 43,
+          "y": 67
+        },
+        "size": {
+          "width": 55,
+          "height": 18
+        },
+        "style": {
+          "color": "#ffffff",
+          "backgroundColor": "transparent",
+          "fontSize": 28,
+          "fontFamily": "Segoe UI",
+          "fontWeight": "bold",
+          "fontStyle": "italic",
+          "textDecoration": "underline",
+          "textAlign": "center",
+          "borderRadius": 8
+        },
+        "zIndex": 1,
+        "blurIntensity": 20,
+        "trackIndex": 0
+      },
+      {
+        "id": "annotation-2",
+        "startMs": 1250,
+        "endMs": 1680,
+        "type": "figure",
+        "content": "",
+        "position": {
+          "x": 50,
+          "y": 50
+        },
+        "size": {
+          "width": 30,
+          "height": 20
+        },
+        "style": {
+          "color": "#ffffff",
+          "backgroundColor": "transparent",
+          "fontSize": 32,
+          "fontFamily": "\"SF Pro Display\", \"SF Pro Text\", \"Helvetica Neue\", sans-serif",
+          "fontWeight": "bold",
+          "fontStyle": "normal",
+          "textDecoration": "none",
+          "textAlign": "center",
+          "borderRadius": 8
+        },
+        "zIndex": 2,
+        "figureData": {
+          "arrowDirection": "up-right",
+          "color": "#00DDCC",
+          "strokeWidth": 5
+        },
+        "blurIntensity": 20,
+        "trackIndex": 1
+      },
+      {
+        "id": "annotation-3",
+        "startMs": 1200,
+        "endMs": 1375,
+        "type": "blur",
+        "content": "",
+        "position": {
+          "x": 50,
+          "y": 50
+        },
+        "size": {
+          "width": 30,
+          "height": 20
+        },
+        "style": {
+          "color": "#ffffff",
+          "backgroundColor": "transparent",
+          "fontSize": 32,
+          "fontFamily": "\"SF Pro Display\", \"SF Pro Text\", \"Helvetica Neue\", sans-serif",
+          "fontWeight": "bold",
+          "fontStyle": "normal",
+          "textDecoration": "none",
+          "textAlign": "center",
+          "borderRadius": 8
+        },
+        "zIndex": 3,
+        "blurIntensity": 14,
+        "blurColor": "#0000FF",
+        "trackIndex": 2
+      }
+    ],
+    "audioRegions": [
+      {
+        "id": "a-1",
+        "startMs": 50,
+        "endMs": 1920,
+        "sourceOffsetMs": 50,
+        "sourceDurationMs": 2000,
+        "audioPath": "screen.mp4",
+        "duckingAmount": 0.5,
+        "volume": 0.86,
+        "normalize": true,
+        "trackIndex": 0
+      }
+    ],
+    "autoCaptions": [
+      {
+        "id": "c-1",
+        "startMs": 1100,
+        "endMs": 1850,
+        "text": "After cut",
+        "words": [
+          {
+            "text": "After",
+            "startMs": 1100,
+            "endMs": 1500
+          },
+          {
+            "text": "cut",
+            "startMs": 1510,
+            "endMs": 1850,
+            "leadingSpace": true
+          }
+        ]
+      }
+    ],
+    "autoCaptionSettings": {
+      "enabled": true,
+      "timelineQuickAdd": true,
+      "language": "auto",
+      "fontFamily": "\"SF Pro Text\", \"SF Pro Display\", \"Helvetica Neue\", sans-serif",
+      "fontSize": 30,
+      "bottomOffset": 3,
+      "maxWidth": 62,
+      "maxRows": 2,
+      "animationStyle": "pop",
+      "boxRadius": 17.5,
+      "textColor": "#FFFFFF",
+      "inactiveTextColor": "#A3A3A3",
+      "backgroundOpacity": 0.9
+    },
+    "webcam": {
+      "enabled": true,
+      "sourcePath": "screen.mp4",
+      "mirror": false,
+      "cropRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "positionPreset": "custom",
+      "positionX": 0.81,
+      "positionY": 0.05,
+      "corner": "bottom-right",
+      "size": 40,
+      "width": 20,
+      "height": 24,
+      "reactToZoom": true,
+      "roundness": 100,
+      "shadow": 0.3,
+      "timeOffsetMs": 67,
+      "margin": 24
+    },
+    "sourceAudioTrackSettingsByClip": {
+      "clip-2": {
+        "mixed": {
+          "volume": 0.5,
+          "normalize": true
+        }
+      }
+    },
+    "defaultSourceAudioTrackSettings": {
+      "mixed": {
+        "volume": 0.91,
+        "normalize": false
+      }
+    },
+    "aspectRatio": "16:9",
+    "exportEncodingMode": "balanced",
+    "exportBackendPreference": "auto",
+    "exportPipelineModel": "modern",
+    "exportQuality": "source",
+    "mp4FrameRate": 60,
+    "exportFormat": "mp4",
+    "gifFrameRate": 15,
+    "gifLoop": true,
+    "gifSizePreset": "medium"
+  }
+}

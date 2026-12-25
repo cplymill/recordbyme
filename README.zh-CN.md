@@ -1,23 +1,75 @@
-# Record By Me
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/res-producer-dark.svg">
+    <img src="docs/media/res-producer-light.svg" width="370" alt="RES Producer — Record. Edit. Stream.">
+  </picture>
+</p>
 
-在 Windows 上录制屏幕、添加旁白，并分别编辑系统声音和麦克风音轨。安装包包含录屏器和编辑器。
+<p align="center">
+  <a href="https://cplymill.github.io/recordbyme/">产品导览</a> ·
+  <a href="docs/using-record-by-me.md">首次录制</a> ·
+  <a href="docs/studio.md">直播指南</a> ·
+  <a href="docs/avatar-v1.md">制作虚拟形象</a> ·
+  <a href="docs/lexicon.md">自定义界面用语</a> ·
+  <a href="README.md" lang="en">English</a>
+</p>
 
-**[下载 Windows x64 版](https://github.com/cplymill/recordbyme/releases/latest)** · [首次录制指南（英文）](docs/using-record-by-me.md)
+# RES Producer Windows 版
 
-[English](README.md) · [简体中文](README.zh-CN.md)
+**Windows 应用和安装程序已用 Rust 完全重写。** 你可以录制屏幕、剪辑视频，也可以同时在 YouTube 和 Twitch 直播。直播时可在本地保留一份 MP4，切换到自带音频的休息视频，或把摄像头画面和虚拟形象放到画面的任意位置。
 
-![Windows 版编辑器中的示例片段、预览区下方的旁白录制按钮和时间线](docs/media/windows-editor.png)
+**[下载 Windows x64 版 Preview 7](https://github.com/cplymill/recordbyme/releases/download/v2.0.0-preview.7/RESProducer-2.0.0-preview.7-windows-x64.exe)** · [发行说明和 SHA-256](https://github.com/cplymill/recordbyme/releases/tag/v2.0.0-preview.7) · [Rust 源码 ZIP](https://github.com/cplymill/recordbyme/releases/download/v2.0.0-preview.7/RESProducer-2.0.0-preview.7-source.zip)
 
-## 开始使用
+> 此预览版安装程序（52.5 MB）未经数字签名。安装一次即可使用全部三个工具。旧版桌面应用请参阅 [Record By Me 1.x 版本](https://github.com/cplymill/recordbyme/releases/tag/v1.6.0)和 [1.x 使用指南（英文）](https://github.com/cplymill/recordbyme/blob/81a96258def6ffb3d8fb5edc42bec0f9a783ee8e/docs/using-record-by-me.md)。
 
-1. 从发布页下载安装程序并运行。打开 Record By Me，选择要录制的屏幕或窗口，再选择是否录制系统声音和麦克风。
-2. 单击录制按钮。停止录制后，在编辑器中回放并剪辑。把播放头移到要开始配音的位置，单击 **Record voice-over**。录音结束后，单击 **Keep take** 保留这段旁白。
-3. 按 **Ctrl+S** 保存 `.recordly` 项目。项目会引用原始媒体文件，请保留原始视频以及使用到的音频和摄像头文件，并保持其路径不变。通过 **Export** 导出带声音的 MP4 或无声的 GIF。
+[![工作室预览中的落日和左下角的 Orbit，右侧有混音器和两个直播平台，下方有五个场景](docs/media/native-studio.png)](docs/media/native-studio.png)
 
-## 开发
+## 录制合成画面，或保留独立轨道
 
-使用 `npm ci` 安装依赖，使用 `npm run dev` 启动编辑器，使用 `npm run build:win` 构建 Windows 安装程序。我使用 OpenAI Codex 和其他 AI 工具辅助开发、调试和测试。[开发环境与贡献指南（英文）](CONTRIBUTING.md)
+| 入口 | 适用场景 | 录制或导出结果 |
+| --- | --- | --- |
+| [直播工作室](docs/studio.md) | 直播、演示或录下观众看到的画面 | 合成画面和混合后的立体声音轨。可分别控制录制和直播。 |
+| [快速录制](docs/using-record-by-me.md#record-a-screen-or-window) | 录制后再调整旁白、电脑声音或摄像头位置 | 屏幕视频 MP4 和独立的配套文件。请把它们放在一起。 |
+| [视频编辑器](docs/using-record-by-me.md#edit-a-take) | 剪辑录制内容、导入视频或继续编辑已保存的项目 | 支持剪切、变速、缩放、图层、本地字幕、旁白和 MP4 或 GIF 导出。 |
 
-## 项目来源与许可证
+![快速录制工具栏中的捕获来源、声音、麦克风、摄像头和倒计时](docs/media/native-quick.png)
 
-Record By Me 是 Recordly 的独立分支。Recordly 由 webadderall 创建，并由 Recordly 贡献者共同开发，最初源自 Siddharth Vaddem 的 OpenScreen。本分支增加了 Windows 音频同步修复、旁白录制和独立音轨编辑功能。Record By Me 采用 GNU Affero General Public License v3.0 only，并保留 OpenScreen 原始版权声明及 MIT 许可。[许可证](LICENSE.md) · [Recordly 原版文档与贡献者致谢](https://github.com/webadderallorg/Recordly/tree/v1.4.0)
+[![视频编辑器中的分段视频、字幕轨道、缩放和旁白控件](docs/media/native-editor.png)](docs/media/native-editor.png)
+
+## 设置直播
+
+- **同时推流。** 选择 [YouTube、Twitch 或两个平台](docs/studio.md#stream-to-youtube-or-twitch)。开播前可以先在本地检查画面和声音。只有你主动选择保存时，推流密钥才会写入 Windows 凭据管理器。
+- **自定义开场和休息画面。** 按 **F5** 显示「即将开始」，按 **F4** 显示「稍后回来」。两个场景可分别设置标题、图片或[循环视频](docs/studio.md#set-up-starting-soon-and-be-right-back)。视频可播放自带音频，此时麦克风和电脑声音保持静音。
+- **自定义出镜方式。** 拖动摄像头或虚拟形象即可调整位置和大小。可从 20 个内置角色中选择，也可以导入图片或制作包含四种表情的 `.rbm.png` 文件。**Illustrated** 显示绘制的表情，**Live face** 会让观众看到你真实的眼睛和嘴巴。
+
+| [虚拟形象库](docs/avatar-v1.md#try-one-in-a-minute) | [带音频的开场视频](docs/studio.md#set-up-starting-soon-and-be-right-back) |
+| --- | --- |
+| [![包括 Orbit 和 Miso 在内的 20 个内置角色](docs/media/native-avatars.png)](docs/media/native-avatars.png) | [![工作室播放开场视频，麦克风和电脑声音已静音](docs/media/windows-clip-audio.png)](docs/media/windows-clip-audio.png) |
+
+[制作虚拟形象](docs/avatar-v1.md) · [图文指南 PDF](docs/RES-Producer-Avatar-Guide.pdf) · [Miso 示例文件](docs/media/Miso.rbm.png) · [设置眼睛和嘴巴的位置](docs/media/native-avatar-position.png)
+
+## 重写后有什么变化
+
+Windows 应用和安装程序**不包含 Recordly 的应用代码、美术素材或语言文件**。原生版本使用自行开发的 Rust 界面、录制与编辑引擎、直播工具、鼠标指针、39 个背景和独立的语言词表。媒体处理可调用 Windows 媒体服务和兼容的硬件编码器。无需安装独立的 FFmpeg、FFprobe 或 Whisper 可执行程序。
+
+- **语言。** 从十种内置语言中选择，或通过「设置 → 语言 → 编辑词表」[修改按钮文字或添加语言](docs/lexicon.md)。
+- **旧项目。** 打开 `.recordly` 或 `.openscreen` 项目后，按 **Ctrl+Shift+S** 另存一份副本。旧版内置指针和背景会显示新图案。请保留原始媒体和配套文件。
+- **安装。** 一个 Windows x64 安装程序即可安装直播工作室、快速录制和视频编辑器。它会升级此前的原生预览版。旧版桌面应用可以保留。
+
+## 在 Windows 上构建
+
+安装适用于 Windows x64 MSVC 的稳定版 Rust、带有 C++ 工具链的 Visual Studio 生成工具和 Windows SDK。在原生工作区根目录运行以下命令。
+
+```powershell
+cargo fetch --locked --target x86_64-pc-windows-msvc
+cargo test --release --locked --offline
+cargo run --release --locked --offline --bin package -- windows
+```
+
+安装程序位于 `release/native-<version>/`。[构建和测试](studio/README.md) · [Rust 源码导览与兼容性](docs/rust-migration.md) · [参与贡献](CONTRIBUTING.md)。详细指南为英文。
+
+## 项目历史与许可证
+
+本仓库最初从 [Recordly](https://github.com/webadderallorg/Recordly/tree/v1.4.0) © 2026 webadderall 及贡献者派生。Recordly 源自 OpenScreen © 2025 Siddharth Vaddem。仓库中保留了早期桌面代码，以便进行兼容性测试。原生 Windows 应用和独立的 Rust 源码包均不包含这些旧代码。
+
+RES Producer 曾用名为 Record By Me。截至 2026 年 12 月 25 日，主要改动包括用 Rust 重写、双平台直播、自定义场景、虚拟形象和可编辑词表。我使用 OpenAI Codex 和其他 AI 工具辅助开发、调试和测试。[AGPL-3.0-only 与原 OpenScreen MIT 声明](LICENSE.md)

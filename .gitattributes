@@ -10,10 +10,14 @@
 *.ico binary
 *.jpeg binary
 *.jpg binary
+*.mkv binary
 *.mov binary
 *.mp3 binary
 *.mp4 binary
+*.mts binary
 *.node binary
+*.onnx binary
+*.opus binary
 *.pdf binary
 *.png binary
 *.ttf binary

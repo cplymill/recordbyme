@@ -1,0 +1,4 @@
+# Keep setup, the uninstaller and the application usable on a fresh PC
+# without redistributing the previous speech helper's Visual C++ DLLs.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

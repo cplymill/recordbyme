@@ -1,8 +1,27 @@
 # In-app announcements
 
+## RES Producer for Windows
+
+The 2.x Windows app shows text notices under **Settings → About and updates**. It reads [announcements.json](../../announcements.json) on the default branch during an update check. A notice needs a unique `id`, a `title` and a `body`. Use `audience` set to `all` or `editor`. Scope version-specific instructions with `minVersion` or `maxVersion`, since earlier clients read the same feed. The native app ignores media, buttons and presentation settings.
+
+For a Windows 2.0 preview notice, use this example inside the `announcements` array. Replace the ID when publishing a new message so that an earlier dismissal does not hide it.
+
+```json
+{
+  "id": "res-lexicon-example",
+  "minVersion": "2.0.0-preview.6",
+  "audience": "all",
+  "title": "Customize your controls",
+  "body": "Open Settings and choose Edit lexicon to change button names.",
+  "maxImpressions": 2
+}
+```
+
+## Earlier Record By Me desktop releases
+
 Record By Me can show dismissible announcements in the editor as a popup, carousel slide, lightweight live notification, or header banner. Popups can contain images or video; notifications and banners are text-only with optional buttons.
 
-## Remote announcements
+### Remote announcements
 
 Edit [`announcements.json`](../../announcements.json) on the fork's default branch (the client reads GitHub `HEAD`) to publish an announcement without releasing a new app version. Released clients check the raw GitHub file at most once every six hours per running app instance. Fetch failures are silent and never block startup.
 
@@ -32,7 +51,7 @@ Edit [`announcements.json`](../../announcements.json) on the fork's default bran
 			"minVersion": "1.4.0",
 			"media": {
 				"type": "image",
-				"url": "https://example.com/recordly-1.4-banner.jpg",
+				"url": "https://example.com/desktop-1.4-banner.jpg",
 				"alt": "Preview of the new editor controls"
 			},
 			"action": {
@@ -41,7 +60,7 @@ Edit [`announcements.json`](../../announcements.json) on the fork's default bran
 			}
 		},
 		{
-			"id": "recordly-maintenance-notice",
+			"id": "desktop-maintenance-notice",
 			"title": "Quick service notice",
 			"body": "A new Windows installer is available from GitHub Releases.",
 			"presentation": "notification",
@@ -51,7 +70,7 @@ Edit [`announcements.json`](../../announcements.json) on the fork's default bran
 			"endsAt": "2026-09-06T00:00:00Z"
 		},
 		{
-			"id": "recordly-editor-banner",
+			"id": "desktop-editor-banner",
 			"title": "Try the new editor",
 			"body": "The redesigned timeline is now available.",
 			"presentation": "banner",
@@ -86,7 +105,7 @@ Supported fields:
 
 Set `RECORDLY_ANNOUNCEMENTS_URL` before launching the app to use a different HTTPS feed. Set it to `off` to disable remote announcements.
 
-## Announcements bundled with an update
+### Announcements bundled with an update
 
 Add typed entries to [the bundled announcement list](../../src/content/announcements.ts). Bundled items use the same schema and are available offline. This is useful when a message should ship atomically with a new release.
 

@@ -1,14 +1,21 @@
 name: Feature request
-description: Suggest an improvement to Record By Me.
+description: Suggest an improvement to RES Producer.
 title: "[Feature] "
 labels: ["enhancement", "feature-request"]
 body:
+  - type: markdown
+    attributes:
+      value: This report is public. Please leave out stream keys and other private information.
   - type: dropdown
     id: area
     attributes:
       label: Which part of the app would change?
       options:
         - Recording
+        - Studio scenes or audio mixer
+        - Streaming to YouTube or Twitch
+        - Camera or avatar
+        - Languages or lexicon
         - Editor or timeline
         - Audio or voice-over
         - Project management
@@ -28,4 +35,3 @@ body:
     attributes:
       label: What would help?
       description: Describe the outcome you want and any workaround you currently use.
-

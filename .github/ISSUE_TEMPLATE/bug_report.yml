@@ -1,13 +1,16 @@
 name: Bug report
-description: Report a problem with recording, editing, playback, or export.
+description: Report a problem with capture, streaming, avatars, editing or export.
 title: "[Bug] "
 labels: ["bug", "triage"]
 body:
+  - type: markdown
+    attributes:
+      value: This report is public. Please leave out stream keys and other private information.
   - type: input
     id: app-version
     attributes:
-      label: Record By Me version
-      description: Include the release version or the commit for a development build.
+      label: RES Producer or Record By Me version
+      description: In the Windows preview, open Settings → About and updates. For older releases, include the version or commit.
     validations:
       required: true
   - type: input
@@ -21,9 +24,14 @@ body:
     id: stage
     attributes:
       label: Where does the problem occur?
+      description: Select all the places where you can reproduce the problem.
       multiple: true
       options:
-        - Recorder or original recording
+        - Quick Record or original recording
+        - Studio scenes or audio mixer
+        - Streaming to YouTube or Twitch
+        - Camera or avatar
+        - Languages or lexicon
         - Editor preview
         - Saved or reopened project
         - MP4 export
@@ -48,5 +56,4 @@ body:
     id: sample
     attributes:
       label: Optional sample
-      description: A short recording or screenshot that you can share publicly can help reproduce the problem.
-
+      description: Share only public examples. Hide stream keys, account details, private paths and other people’s faces.

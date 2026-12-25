@@ -1,38 +1,89 @@
-# Your first Windows recording
+# Your first recording in RES Producer
 
-Download the Windows x64 setup file ending in `.exe` and run it. Start **Record By Me** from the Start menu. [Windows release downloads](https://github.com/cplymill/recordbyme/releases/latest)
+This guide covers the **Windows 2.x preview**. For the previous desktop version, see the [Record By Me 1.x guide](https://github.com/cplymill/recordbyme/blob/81a96258def6ffb3d8fb5edc42bec0f9a783ee8e/docs/using-record-by-me.md).
+
+Run the **RES Producer** Windows x64 installer once. The **RES Producer** folder in the Start menu has three shortcuts to the same application.
+
+- **RES Producer** opens Studio. Use it for a finished picture with a camera, [built-in or custom avatar](avatar-v1.md) or custom scenes, and for [YouTube and Twitch streaming](studio.md).
+- **Quick Record** opens a floating toolbar. Choose this when you want to adjust the camera, pointer, system sound and microphone separately after recording.
+- **Video Editor** opens your projects and recordings. You can also drop a video or project file on this window.
+
+The installer updates earlier native previews in place. Your older desktop installation and recordings can stay in place. Settings for the native preview are separate. It can reuse your existing recordings folder and recent projects.
+
+In **Settings**, use **Language → Edit lexicon** to [rename controls or add a language](lexicon.md). To see your changes, save the text file, choose **Check file** and restart all app windows.
+
+Older projects with built-in pointers or backgrounds display new designs. Custom artwork stays linked to its original file. To check the version and read about the rewrite, open **Settings → About and updates**.
+
+Recording and playback use Windows media components. On a Windows N edition, install the [Media Feature Pack](https://support.microsoft.com/en-us/windows/experience/platform-variants/media-feature-pack-for-windows-n) and restart before opening the app.
 
 ## Record a screen or window
 
-1. Use the source selector on the recording toolbar. Choose a screen or a visible window. Keep the selected window open while you record.
-2. Enable **system audio** for sound playing on the computer. Enable the **microphone** and choose an input for your voice. You can use either or both. To pick where new recordings are stored, open **More → Recordings Path**.
-3. Select **Record**, perform the steps you want to capture, then select **Stop**. Play the result in the editor. For an existing clip, use **More → Open video file** from the recording toolbar.
+![Quick Record toolbar with source, system audio, microphone, camera, delay, Record and Studio buttons](media/native-quick.png)
 
-![Windows editor with the Export button at top right, Record voice-over under the preview, and a clip on the timeline](media/windows-editor.png)
+1. Open **Quick Record**. Choose a display or a visible window. Check the brief outline around it. A single window keeps the rest of the desktop out of the picture.
+2. Select **Sound** for audio playing through an output device. Select **Mic** for your voice. Both start off. Microphone filters can reduce steady noise and speaker echo or even out voice volume. Speaker echo reduction uses the selected system sound as a reference.
+3. To include a webcam, select **Camera**. A floating preview helps you frame the shot. The editor uses a separate camera file so you can change its position, crop, mirror and timing later.
+4. Select the timer to choose a countdown or start immediately. The gear lets you change the recordings folder, resolution, frame rate, capture protection and whether the editor opens automatically.
+5. Select **Record**. Pause and resume with **Ctrl+Alt+P**. Stop and save with **Ctrl+Alt+R**. These system-wide shortcuts apply during a take. If another program uses them, use the toolbar or right-click the notification icon in the Windows taskbar.
 
-## Remove part of a video
+**What to keep.** The screen MP4 plays outside the editor. Keep its matching audio, camera, pointer and session files alongside it for editing. A saved project references these files. Share the exported video when you only want to send the finished result.
 
-Move the playhead to a cut and select **Split Clip** (scissors), or press **C** with the timeline focused. The piece to the left of the cut is selected. Press **Delete** or **Backspace** to remove it, or click a different piece first. To cut out a middle section, split at both ends and delete the middle piece. Use **Ctrl+Z** to undo.
+If Quick Record was interrupted, open **Video Editor** and look for **Interrupted recording**. Choose **Recover copy**. The editor leaves the original fragments in place. Very short captures may not contain a decodable frame. Review picture, sound and duration before removing any original files.
 
-## Add a voice-over or edit recorded audio
+## Edit a take
 
-- **Record a take.** Move the playhead to the start of the passage on an empty part of the narration track. Select **Record voice-over** beneath the preview, speak as the video plays, then select **Stop voice-over**. Listen to the take. **Keep take** adds it to the timeline, **Redo** records it again, and **Discard** drops it.
-- **Edit the original audio separately.** Select the video clip, then **Add Layer → Audio → Detach recording audio**. The available tracks depend on what the recording contains. A recording with one mixed audio stream yields one editable track. Select an audio clip to adjust its volume or trim it at the playhead from the same Audio menu.
-- **Lower background sound during speech.** Select the background audio clip, enable **Lower audio while I speak**, then adjust **Lower volume by** while previewing the passage. This needs a kept voice-over or a detached, separately recorded microphone track.
-- **See more tracks.** Use **Expand Timeline** above the timeline when editing multiple clips.
-- **Reduce steady fan or HVAC noise.** Select a kept voice-over or a detached **Microphone** clip. In its Audio controls, turn on **Reduce fan and HVAC noise**. Once processing finishes, play the same passage and switch the filter off to compare. The original microphone file is preserved. Preview and MP4 export use the version you choose.
+![Video editor with three pieces of a sample recording, captions and a zoom on the timeline](media/native-editor.png)
 
-## Save, reopen, and share
+Open **Video Editor**, choose **Open file**, or press **Ctrl+O**. Choose a video or a saved `.recordly` or `.openscreen` project. When trying an older project for the first time, use **Ctrl+Shift+S** to keep a separate copy.
 
-| What you want to do | How |
+Use the tools down the left side to adjust the frame, pointer, camera, captions, clips, zooms, layers and audio. In a smaller window, hover over an icon for its name. Press **F11** to enlarge the preview and **Esc** to return to the same tool and selection. If you assigned **F11** to another action, use the arrows on the playback bar instead.
+
+| Goal | Steps |
 | --- | --- |
-| Keep editing later | Press **Ctrl+S**, name the project when prompted, and save it. The `.recordly` file stores the edits and references to the source media. |
-| Reopen your work | Choose **More → Open project** on the recording toolbar, or use the folder button at the top left of the editor. Select the saved project. |
-| Back up a project | Keep the project file, original video, and any webcam, narration, detached audio, or imported media used in it. Preserve their paths. Reopen the project and check playback before removing an original. |
-| Share a video | Choose **Export** at the top right and select **MP4 Video** for picture and audio. Select **GIF Animation** for a silent animation. When the export finishes, choose **Show In Folder** to find the file. |
+| Remove a section | Select the video and point to the first cut on the timeline. Press **C**. Split again at the other end, select the middle piece and press **Delete**. **Ctrl+Z** undoes the change. |
+| Rejoin a split | Select either piece and choose **Join previous** or **Join next** in the clip controls. The pieces must touch, refer to consecutive footage and have matching playback and audio settings. |
+| Speed up a clip | Select it and choose a playback speed. A slower clip needs room before the following one. |
+| Follow the pointer | In Quick Record, enable editable pointer capture before recording. In the editor choose **Add layer → Suggest zooms**, or press **Z** for a zoom you position yourself. |
+| Highlight a detail | Choose **Add layer** and select text, image, arrow or blur. Adjust the layer in the preview and drag its timeline ends to change the duration. |
+| Reframe the picture | Use **Canvas** for the aspect ratio, padding, background, crop, shadow and rounded corners. The camera controls are separate. |
+| Reuse a look | Save a named **Preset**. To stop copying the last saved style to new recordings, turn off **Reuse saved styles on new recordings** in Preferences. |
 
-## If audio is missing or out of sync
+The timeline shows the original positions of cuts. Playback and export skip the removed sections. To see more tracks at once, use **Expand tracks**.
 
-1. Play the **original recording**, then listen to the same moment in the **editor preview** and in an **exported MP4**. Note where the issue first appears, which audio source is affected, and whether the offset stays constant or grows over time.
-2. If voice or system sound is missing in the original, make a short recording with the intended input enabled. If it only goes missing after editing, check the relevant clip volume and any **Lower audio while I speak** setting. For a missing voice-over, verify that you selected **Keep take**.
-3. If a project reports a missing video after files were moved, restore the source to its original path and reopen the project. For a reproducible problem, include the app version, Windows build, recording source, and preview/export results in a [bug report](https://github.com/cplymill/recordbyme/issues/new?template=bug_report.yml).
+## Add narration and edit sound
+
+**Record a voice-over.** Move the playhead to your starting point and choose a microphone in the Audio panel. Select **Record voice-over**, speak as the video plays, then choose **Stop voice-over**. Play the take. **Keep take** places it on the timeline. **Redo** records another take, and **Discard** drops it.
+
+**Adjust original tracks.** Select the video clip and choose **Add layer → Detach recording audio**. Quick Record can provide separate microphone and system audio tracks. A Studio recording has one stereo mix. Select an audio region to change its volume or trim it. Detached sound follows its video through cuts and speed changes. Moving or duplicating a sound gives it independent timing.
+
+**Join sounds.** Select an audio clip and choose **Join previous** or **Join next**. Clips must share a track and the same background reduction setting. Joining closes a gap on continuous video and preserves timing across removed video. If the files or levels differ, keep the new `Joined-*.wav` files with the project. Undo restores the separate clips.
+
+**Clean up speech.** Choose a kept voice-over or a detached microphone track and enable **Reduce fan and HVAC noise**. The original file stays intact. To reduce a background track during narration, select the background audio, turn on **Lower audio while I speak** and adjust **Lower volume by**.
+
+## Add captions
+
+Open **Captions** and enable **Show captions**. Add a cue manually, import an SRT or WebVTT file, or generate captions on this PC. The app runs speech recognition locally in Rust. You can reuse a compatible Whisper GGML model (`.bin`) or download the Small model once, about 488 MB. The audio stays on the computer. After the model is available, you can generate captions offline.
+
+Select a caption to correct its text or change the start and end times in seconds. **Split** uses a nearby word boundary. **Merge next** joins the next caption in time order. Use **Save SRT file** or **Save VTT file** to write just the subtitles. Both use the timing of the edited video.
+
+With **Quick add on timeline** on, hover over an empty space in the Captions row to preview a new cue. Click to add it and change its text. The new cue ends before the next one starts.
+
+## Save, reopen and share
+
+1. Press **Ctrl+S** to save an editable project. Back up the project file, the original recording and companion files, and any imported backgrounds, narration, images, custom pointers or audio. Keep their paths intact.
+2. Press **Ctrl+E** or choose **Export**. Select **MP4 video** for a movie with audio, or **GIF animation** for a silent animation. Choose a size and frame rate. MP4 and GIF remember their own frame rates. Check the output dimensions and duration above the export button. If you have captions, choose whether to put them on the picture or save separate subtitle files.
+3. Give the export a new filename. Use **Show in folder** to find the result. Check the exported file before sharing it.
+
+**F1** opens editor help. The gear opens preferences, including theme, language, keyboard shortcuts, the recordings folder and **About and updates**. Checks while idle are optional. A downloaded installer is verified and left for you to launch after closing the app.
+
+## Move a project
+
+Keep the recording, webcam, audio and session files together. If a saved project asks for the missing video, select the original screen recording in its new folder. The editor reconnects matching recording files and keeps your camera placement and timing. Save a new project to remember the new paths.
+
+For a missing soundtrack or voice-over, select an affected audio clip and choose **Relink audio file**. Select the original audio in its new location. This updates all cuts that use the same file. Press **Ctrl+Z** to undo. If the original camera video is missing, use **Choose camera video** in the camera controls.
+
+## If a recording sounds wrong
+
+- Listen to the original MP4, the same moment in the editor, and the export. Note which version first develops the problem and whether the delay grows over time.
+- Check the selected Windows devices and meters, clip mute and volume, background reduction and whether the voice-over was kept. Restore missing companion files to their original location.
+- For a repeatable issue, include the app version, Windows build, recording source and preview/export results in a [bug report](https://github.com/cplymill/recordbyme/issues/new?template=bug_report.yml). Leave out keys, personal footage and private paths.

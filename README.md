@@ -1,25 +1,75 @@
-<p align="center"><img src="public/app-icons/recordbyme-128.png" width="96" alt="Record By Me logo" /></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/res-producer-dark.svg">
+    <img src="docs/media/res-producer-light.svg" width="370" alt="RES Producer — Record. Edit. Stream.">
+  </picture>
+</p>
 
-# Record By Me
+<p align="center">
+  <a href="https://cplymill.github.io/recordbyme/">Product tour</a> ·
+  <a href="docs/using-record-by-me.md">First recording</a> ·
+  <a href="docs/studio.md">Streaming guide</a> ·
+  <a href="docs/avatar-v1.md">Make an avatar</a> ·
+  <a href="docs/lexicon.md">Change the language</a> ·
+  <a href="README.zh-CN.md" lang="zh-CN">简体中文</a>
+</p>
 
-Record your screen on Windows, add a voice-over, and edit system audio and microphone tracks independently. The installer includes the recorder and editor.
+# RES Producer for Windows
 
-**[Download for Windows x64](https://github.com/cplymill/recordbyme/releases/latest)** · [Make your first recording](docs/using-record-by-me.md)
+**A complete Rust rewrite of the Windows app and installer.** Record a screen, edit your take, or stream to YouTube and Twitch at the same time. You can keep a local MP4 while live, switch to a break clip with its own sound, and put a webcam or animated avatar anywhere in the picture.
 
-[English](README.md) · [简体中文](README.zh-CN.md)
+**[Download Preview 7 for Windows x64](https://github.com/cplymill/recordbyme/releases/download/v2.0.0-preview.7/RESProducer-2.0.0-preview.7-windows-x64.exe)** · [Release notes and SHA-256](https://github.com/cplymill/recordbyme/releases/tag/v2.0.0-preview.7) · [Rust source ZIP](https://github.com/cplymill/recordbyme/releases/download/v2.0.0-preview.7/RESProducer-2.0.0-preview.7-source.zip)
 
-![Record By Me on Windows with a sample clip, the voice-over button beneath the preview, and the editing timeline](docs/media/windows-editor.png)
+> This 52.5 MB preview installer is unsigned. Install it once for all three tools. For the previous desktop app, see [Record By Me 1.x releases](https://github.com/cplymill/recordbyme/releases/tag/v1.6.0) and the [1.x user guide](https://github.com/cplymill/recordbyme/blob/81a96258def6ffb3d8fb5edc42bec0f9a783ee8e/docs/using-record-by-me.md).
 
-## Getting started
+[![RES Producer Studio showing a sunset with Orbit in the lower left, the audio mixer, five scenes and two streaming destinations](docs/media/native-studio.png)](docs/media/native-studio.png)
 
-1. Run the Windows installer. Open Record By Me, choose a screen or window, and select the system audio and microphone inputs you want to capture.
-2. Select **Record**, then **Stop** to open the editor. To narrate a passage, move the playhead, select **Record voice-over**, and choose **Keep take** after recording.
-3. Press **Ctrl+S** to save your editable `.recordly` project. Keep the original video, audio, and webcam files at their existing paths. Use **Export** for an MP4 with audio or a silent GIF.
+## Record a finished scene or keep the tracks separate
 
-## Development
+| Start in | Best for | What you get |
+| --- | --- | --- |
+| [Studio](docs/studio.md) | Live shows, demos and recording exactly what viewers see | One composed picture and a stereo mix. Record and stream independently. |
+| [Quick Record](docs/using-record-by-me.md#record-a-screen-or-window) | Adjusting narration, desktop sound or camera placement later | A screen MP4 and separate companion files to keep alongside it. |
+| [Video Editor](docs/using-record-by-me.md#edit-a-take) | Editing a take, an imported video or a saved project | Cuts, speed changes, zooms, layers, local captions, voice-over and MP4 or GIF export. |
 
-Install dependencies with `npm ci`, start the editor with `npm run dev`, and build the Windows installer with `npm run build:win`. I use OpenAI Codex and other AI tools to help develop, debug, and test Record By Me. [Setup and contributing](CONTRIBUTING.md)
+![The Quick Record toolbar with source, sound, microphone, webcam and timer controls](docs/media/native-quick.png)
+
+[![Video Editor with a split recording, caption track, zoom and voice-over controls](docs/media/native-editor.png)](docs/media/native-editor.png)
+
+## Set up a broadcast
+
+- **Send one scene to two channels.** Choose [YouTube, Twitch or both](docs/studio.md#stream-to-youtube-or-twitch). Check the picture and audio locally before going live. Stream keys stay in the session unless you choose to save them in Windows Credential Manager.
+- **Give each break its own look and sound.** Use **F5** for Starting soon and **F4** for Be right back. Set a title, image or [looping video](docs/studio.md#set-up-starting-soon-and-be-right-back) for each. The clip plays its own audio while the live microphone and desktop audio stay muted.
+- **Choose what viewers see.** Drag and resize your webcam or avatar. Pick from 20 characters, import a picture or create a four-expression `.rbm.png`. **Illustrated** shows the artwork. **Live face** shows your actual eyes and mouth on the character.
+
+| [Avatar library](docs/avatar-v1.md#try-one-in-a-minute) | [Starting soon with clip audio](docs/studio.md#set-up-starting-soon-and-be-right-back) |
+| --- | --- |
+| [![Gallery of 20 illustrated characters including Orbit and Miso](docs/media/native-avatars.png)](docs/media/native-avatars.png) | [![Studio playing an opening clip with the desktop and microphone muted](docs/media/windows-clip-audio.png)](docs/media/windows-clip-audio.png) |
+
+[Make a custom avatar](docs/avatar-v1.md) · [Illustrated PDF](docs/RES-Producer-Avatar-Guide.pdf) · [Miso sample file](docs/media/Miso.rbm.png) · [Place the eyes and mouth](docs/media/native-avatar-position.png)
+
+## What changed in the rewrite
+
+The Windows app and installer contain **no Recordly application code, artwork or language files**. The native build uses its own Rust interface, recording and editing engines, streaming tools, pointer designs, 39 backgrounds and language catalog. It uses Windows media services and compatible hardware encoders. No separate FFmpeg, FFprobe or Whisper executable is installed.
+
+- **Language.** Choose from ten built-in languages or use **Settings → Language → Edit lexicon** to [rename a control or add a language](docs/lexicon.md).
+- **Older projects.** Open `.recordly` and `.openscreen` projects and press **Ctrl+Shift+S** to save a copy. Older built-in pointers and backgrounds now use new designs. Keep your original media and companion files.
+- **Installation.** One Windows x64 installer adds Studio, Quick Record and Video Editor. It upgrades earlier native previews. The older desktop app can stay installed.
+
+## Build on Windows
+
+Install stable Rust for Windows x64 MSVC, Visual Studio Build Tools with the C++ toolchain and the Windows SDK. From the native workspace root, run
+
+```powershell
+cargo fetch --locked --target x86_64-pc-windows-msvc
+cargo test --release --locked --offline
+cargo run --release --locked --offline --bin package -- windows
+```
+
+The installer appears in `release/native-<version>/`. [Build and test](studio/README.md) · [Rust source map and compatibility](docs/rust-migration.md) · [Contribute](CONTRIBUTING.md)
 
 ## Project history and license
 
-Record By Me is an independent fork of Recordly, created by webadderall and developed with the Recordly contributors. This fork adds Windows audio synchronization fixes, voice-over recording, and independent audio track editing. Recordly began as a fork of OpenScreen by Siddharth Vaddem. Record By Me uses the GNU Affero General Public License v3.0 only and includes the original OpenScreen copyright and MIT notice. [License](LICENSE.md) · [Original Recordly documentation and acknowledgements](https://github.com/webadderallorg/Recordly/tree/v1.4.0)
+This repository began as a fork of [Recordly](https://github.com/webadderallorg/Recordly/tree/v1.4.0) © 2026 webadderall and contributors, based on OpenScreen © 2025 Siddharth Vaddem. The earlier desktop code remains here for compatibility work. It is excluded from the native Windows application and standalone Rust source archive.
+
+RES Producer was previously called Record By Me. Changes through December 25, 2026 include the Rust rewrite, dual streaming, custom scenes, avatars and an editable lexicon. I use OpenAI Codex and other AI tools for development, debugging and testing. [AGPL-3.0-only and original OpenScreen MIT notice](LICENSE.md)

@@ -13,11 +13,22 @@ jobs:
         id: tag
         shell: bash
         run: |
-          TAG=$(gh api repos/${{ github.repository }}/releases/latest --jq '.tag_name')
+          set -euo pipefail
+          TAG=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq '.tag_name')
+          # A preview can finish the release workflow without publishing a stable build.
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_run" ]]; then
+            STABLE_SHA=$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAG" --jq '.sha')
+            if [[ "$RUN_SHA" != "$STABLE_SHA" ]]; then
+              echo "Skipping WinGet. This run does not match the latest stable release."
+              exit 0
+            fi
+          fi
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
         env:
+          RUN_SHA: ${{ github.event.workflow_run.head_sha }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: vedantmgoyal9/winget-releaser@v2
+        if: steps.tag.outputs.tag != ''
         with:
           identifier: CPlymill.RecordByMe
           installers-regex: 'windows\-x64\.exe$'

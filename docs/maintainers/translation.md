@@ -1,4 +1,8 @@
-# Translating Record By Me
+# Translating RES Producer
+
+For Windows 2.x, [edit your personal lexicon](../lexicon.md) to try out wording without a build. For shared changes, edit the matching English key in `studio/assets/labels.txt`. Keep all columns in header order and test with `cargo test --release --locked --offline --bin recordbyme -- style::labels`. Check changes in the smallest affected window as well as at normal size.
+
+## Earlier desktop client
 
 The language menu reads `SUPPORTED_LOCALES`. The same configuration lists the seven namespaces. The repository also contains a Russian (`ru`) locale folder that is checked for key parity and is currently outside the language menu. [Language configuration](../../src/i18n/config.ts) · [Locale files](../../src/i18n/locales/)
 

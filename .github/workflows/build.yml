@@ -1,8 +1,13 @@
-
-name: Build Electron App
+name: Build RES Producer
 
 on:
   workflow_dispatch:
+    inputs:
+      legacy_artifacts:
+        description: Also build the legacy macOS and Linux applications
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -12,64 +17,70 @@ permissions:
 
 jobs:
   build-windows:
+    name: Windows x64 (Rust)
     runs-on: windows-latest
+    timeout-minutes: 60
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Check out the Rust workspace and data
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
-          node-version: '22'
-
-      - name: Install dependencies
-        run: npm ci --ignore-scripts
-
-      - name: Install bundled FFmpeg binary
-        run: node node_modules/ffmpeg-static/install.js
-
-      - name: Verify bundled FFmpeg binary
-        run: |
-          node -e "const fs=require('node:fs'); const ffmpeg=require('ffmpeg-static'); if (typeof ffmpeg !== 'string' || !fs.existsSync(ffmpeg)) { throw new Error('Bundled ffmpeg-static binary is missing: ' + ffmpeg); } console.log('Using bundled ffmpeg binary: ' + ffmpeg);"
-
-      - name: Install app dependencies
-        run: npx electron-builder install-app-deps
-
-      - name: Build Windows app
-        shell: pwsh
-        run: |
-          npm run build:platform-native-helpers
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          npx tsc
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          npx vite build
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          npx electron-builder --win dir nsis --x64 --publish never
-
-      - name: Smoke test packaged Windows paths
-        run: npm run smoke:packaged-binaries
-
-      - name: Generate Windows artifact checksums
-        run: npm run checksums:release -- SHA256SUMS-windows.txt
-
-      - name: Attest Windows artifacts
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.cargo/config.toml
+            /Cargo.toml
+            /Cargo.lock
+            /LICENSE.md
+            /studio/
+            /docs/rust-migration.md
+            /docs/studio.md
+            /docs/avatar-v1.md
+            /docs/media/Miso.rbm.png
+            /docs/media/native-avatars.png
+            /docs/media/native-avatar-creator.png
+            /docs/media/native-live-face.png
+            /docs/media/native-avatar-position.png
+            /docs/media/native-avatar-background.png
+            /docs/RES-Producer-Avatar-Guide.pdf
+            /docs/using-record-by-me.md
+            /docs/media/native-editor.png
+            /docs/media/native-lexicon.png
+            /docs/media/native-studio.png
+            /docs/media/native-quick.png
+            /docs/media/windows-clip-audio.png
+            /docs/media/windows-scene-settings.png
+            /docs/lexicon.md
+      - name: Fetch locked Rust dependencies
+        run: cargo fetch --locked --target x86_64-pc-windows-msvc
+      - name: Test native recording, streaming, editing and setup
+        run: cargo test --release --locked --offline
+      - name: Build and verify the Windows installer
+        run: cargo run --release --locked --offline --bin package -- windows
+      - name: Archive the standalone Rust workspace
+        run: cargo run --release --locked --offline --bin package -- source
+      - name: Attest the installer and source
         uses: actions/attest@v4
         with:
-          subject-checksums: release/SHA256SUMS-windows.txt
-
-      - name: Upload Windows build
+          subject-path: |
+            release/native-*/RESProducer-*-windows-x64.exe
+            release/native-source/RESProducer-*-source.zip
+      - name: Upload the Windows installer
         uses: actions/upload-artifact@v4
         with:
           name: windows-x64-release
-          path: |
-            release/*.exe
-            release/*.blockmap
-            release/latest*.yml
-            release/SHA256SUMS*.txt
+          path: release/native-*/RESProducer-*-windows-x64.exe
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload source for developers
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-source
+          path: release/native-source/RESProducer-*-source.zip
           if-no-files-found: error
           retention-days: 30
 
   build-macos:
+    if: inputs.legacy_artifacts
     runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
@@ -142,6 +153,7 @@ jobs:
           retention-days: 30
 
   build-linux:
+    if: inputs.legacy_artifacts
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code

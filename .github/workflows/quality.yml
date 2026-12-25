@@ -15,8 +15,51 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  studio:
+    name: Native Windows application
+    runs-on: windows-latest
+    timeout-minutes: 50
+    steps:
+      - name: Check out the Rust workspace and data
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.cargo/config.toml
+            /Cargo.toml
+            /Cargo.lock
+            /LICENSE.md
+            /studio/
+            /docs/rust-migration.md
+            /docs/studio.md
+            /docs/avatar-v1.md
+            /docs/media/Miso.rbm.png
+            /docs/media/native-avatars.png
+            /docs/media/native-avatar-creator.png
+            /docs/media/native-live-face.png
+            /docs/media/native-avatar-position.png
+            /docs/media/native-avatar-background.png
+            /docs/RES-Producer-Avatar-Guide.pdf
+            /docs/using-record-by-me.md
+            /docs/media/native-editor.png
+            /docs/media/native-lexicon.png
+            /docs/media/native-studio.png
+            /docs/media/native-quick.png
+            /docs/media/windows-clip-audio.png
+            /docs/media/windows-scene-settings.png
+            /docs/lexicon.md
+      - name: Fetch locked Rust dependencies
+        run: cargo fetch --locked --target x86_64-pc-windows-msvc
+      - name: Check Rust formatting
+        run: cargo fmt --all --check
+      - name: Check all native targets
+        run: cargo clippy --release --locked --offline --all-targets --all-features -- -D warnings
+      - name: Test native recording, streaming, editing and setup
+        run: cargo test --release --locked --offline
+
   quality:
-    name: Repository quality
+    name: Legacy project compatibility
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:

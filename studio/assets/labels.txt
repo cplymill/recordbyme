@@ -1,0 +1,741 @@
+en|es|fr|de|it|nl|ko|pt-BR|zh-CN|zh-TW
+Theme|Tema|Thème|Design|Tema|Thema|테마|Tema|主题|主題
+Light|Claro|Clair|Hell|Chiaro|Licht|밝게|Claro|浅色|淺色
+Dark|Oscuro|Sombre|Dunkel|Scuro|Donker|어둡게|Escuro|深色|深色
+System|Sistema|Système|System|Sistema|Systeem|시스템|Sistema|跟随系统|跟隨系統
+Preferences|Preferencias|Préférences|Einstellungen|Preferenze|Voorkeuren|환경 설정|Preferências|首选项|偏好設定
+Video editor|Editor de vídeo|Éditeur vidéo|Videoeditor|Editor video|Video-editor|동영상 편집기|Editor de vídeo|视频编辑器|影片編輯器
+Quick Record|Grabación rápida|Capture rapide|Schnellaufnahme|Registrazione rapida|Snel opnemen|빠른 녹화|Gravação rápida|快速录制|快速錄製
+Recordings folder|Carpeta de grabaciones|Dossier des vidéos|Aufnahmeordner|Cartella registrazioni|Opnamemap|녹화 폴더|Pasta de gravações|录制文件夹|錄製資料夾
+Change folder|Cambiar carpeta|Changer de dossier|Ordner ändern|Cambia cartella|Map wijzigen|폴더 변경|Alterar pasta|更改文件夹|變更資料夾
+Reduce background noise|Reducir ruido de fondo|Réduire le bruit de fond|Rauschen mindern|Riduci rumore di fondo|Achtergrondruis verminderen|배경 소음 줄이기|Reduzir ruído de fundo|降低背景噪音|降低背景雜音
+Reduce speaker echo|Reducir eco|Réduire l’écho|Echo reduzieren|Riduci eco|Echo verminderen|스피커 반향 줄이기|Reduzir eco|减少扬声器回声|減少喇叭回音
+Even out voice volume|Nivelar la voz|Égaliser la voix|Stimme ausgleichen|Uniforma la voce|Stemvolume egaliseren|음성 크기 균일화|Nivelar a voz|均衡人声音量|平衡人聲音量
+Turn all off|Desactivar todo|Tout désactiver|Alles aus|Disattiva tutto|Alles uit|모두 끄기|Desativar tudo|全部关闭|全部關閉
+Dismiss|Cerrar|Fermer|Schließen|Chiudi|Sluiten|닫기|Fechar|关闭|關閉
+Projects and recordings|Proyectos y grabaciones|Projets et vidéos|Projekte und Aufnahmen|Progetti e registrazioni|Projecten en opnamen|프로젝트 및 녹화|Projetos e gravações|项目和录制|專案與錄製
+Edit last take|Editar la última|Modifier la prise|Letzte bearbeiten|Modifica ultima|Laatste bewerken|최근 녹화 편집|Editar última|编辑上次录制|編輯上次錄製
+Output settings|Ajustes de salida|Paramètres de sortie|Ausgabe|Impostazioni di uscita|Uitvoerinstellingen|출력 설정|Configurações de saída|输出设置|輸出設定
+Saving|Guardando|Enregistrement|Speichern|Salvataggio|Opslaan|저장 중|Salvando|正在保存|儲存中
+Stop rec|Parar|Arrêter|Stopp|Ferma|Stop|정지|Parar|停止录制|停止錄製
+End test|Fin de prueba|Fin du test|Test beenden|Fine test|Test stoppen|테스트 종료|Fim do teste|结束测试|結束測試
+End stream|Finalizar|Terminer|Beenden|Termina|Stop stream|방송 종료|Encerrar|结束直播|結束直播
+Go live|Emitir|En direct|Live gehen|In diretta|Ga live|방송 시작|Ao vivo|开始直播|開始直播
+Starting|Iniciando|Démarrage|Starten|Avvio|Starten|시작 중|Iniciando|正在启动|啟動中
+Waiting for video|Esperando el vídeo|En attente de la vidéo|Warte auf Video|In attesa del video|Wachten op video|영상 대기 중|Aguardando vídeo|等待视频|等待影片
+What would you like to share?|¿Qué quieres compartir?|Que voulez-vous partager ?|Was möchtest du teilen?|Cosa vuoi condividere?|Wat wil je delen?|무엇을 공유할까요?|O que deseja compartilhar?|您想分享什么？|您想分享什麼？
+Screen or window|Pantalla o ventana|Écran ou fenêtre|Bildschirm/Fenster|Schermo o finestra|Scherm of venster|화면 또는 창|Tela ou janela|屏幕或窗口|螢幕或視窗
+Camera|Cámara|Caméra|Kamera|Camera|Camera|카메라|Câmera|摄像头|攝影機
+Scenes|Escenas|Scènes|Szenen|Scene|Scènes|장면|Cenas|场景|場景
+Starting soon|Empezamos pronto|Bientôt en direct|Gleich geht’s los|Iniziamo tra poco|Zo beginnen we|곧 시작합니다|Começamos em breve|即将开始|即將開始
+Be right back|Ahora vuelvo|De retour bientôt|Gleich zurück|Torno subito|Zo terug|잠시 후 돌아옵니다|Volto já|马上回来|馬上回來
+Screen + camera|Pantalla + cámara|Écran + caméra|Bild + Kamera|Schermo + camera|Scherm + camera|화면 + 카메라|Tela + câmera|屏幕和摄像头|螢幕與攝影機
+Recordings|Grabaciones|Vidéos|Aufnahmen|Registrazioni|Opnamen|녹화|Gravações|录制文件|錄製檔案
+Sources|Fuentes|Sources|Quellen|Sorgenti|Bronnen|소스|Fontes|来源|來源
+Avatar|Avatar|Avatar|Avatar|Avatar|Avatar|아바타|Avatar|虚拟形象|虛擬人偶
+Camera position|Posición de cámara|Position caméra|Kameraposition|Posizione camera|Camerapositie|카메라 위치|Posição da câmera|摄像头位置|攝影機位置
+Choose a screen or window|Elige pantalla o ventana|Choisir un écran ou une fenêtre|Bildschirm oder Fenster wählen|Scegli schermo o finestra|Kies scherm of venster|화면 또는 창 선택|Escolha tela ou janela|选择屏幕或窗口|選擇螢幕或視窗
+Voice only|Solo voz|Voix seule|Nur Stimme|Solo voce|Alleen stem|음성만|Somente voz|仅语音|僅語音
+Camera off|Cámara apagada|Caméra désactivée|Kamera aus|Camera spenta|Camera uit|카메라 꺼짐|Câmera desligada|摄像头已关闭|攝影機已關閉
+Audio mixer|Mezclador de audio|Mixage audio|Audiomixer|Mixer audio|Audiomixer|오디오 믹서|Mixer de áudio|混音器|混音器
+Desktop audio|Audio del sistema|Son du bureau|Desktop-Audio|Audio desktop|Systeemgeluid|데스크톱 오디오|Áudio do sistema|桌面音频|桌面音訊
+Choose|Elegir|Choisir|Wählen|Scegli|Kiezen|선택|Escolher|选择|選擇
+Unmute|Activar sonido|Activer le son|Ton an|Riattiva audio|Dempen opheffen|음소거 해제|Ativar som|取消静音|取消靜音
+Choose device|Elegir dispositivo|Choisir l’appareil|Gerät auswählen|Scegli dispositivo|Apparaat kiezen|장치 선택|Escolher dispositivo|选择设备|選擇裝置
+Muted|Silencio|Muet|Stumm|Muto|Gedempt|음소거|Mudo|已静音|靜音
+Clip audio|Audio del clip|Son du clip|Clip-Audio|Audio clip|Clipgeluid|클립 오디오|Áudio do clipe|片段音频|片段音訊
+Listen on this PC|Escuchar en este PC|Écouter sur ce PC|Hier mithören|Ascolta sul PC|Hier beluisteren|이 PC에서 듣기|Ouvir neste PC|在此电脑上监听|在此電腦上監聽
+Restart clip|Reiniciar clip|Relancer le clip|Clip neu starten|Riavvia clip|Clip herstarten|클립 다시 시작|Reiniciar clipe|重新播放片段|重新播放片段
+Destinations|Destinos|Destinations|Ziele|Destinazioni|Bestemmingen|송출 대상|Destinos|直播平台|串流平台
+Set key|Añadir clave|Définir la clé|Key setzen|Chiave|Sleutel|키 설정|Definir chave|设置密钥|設定金鑰
+Saved|Guardado|Enregistré|Gespeichert|Salvato|Opgeslagen|저장됨|Salvo|已保存|已儲存
+Ready|Listo|Prêt|Bereit|Pronto|Gereed|준비됨|Pronto|就绪|就緒
+Screen + cam|Pantalla + cámara|Écran + caméra|Bild + Kamera|Schermo + camera|Scherm + camera|화면 + 카메라|Tela + câmera|屏幕和摄像头|螢幕與攝影機
+Screen + avatar|Pantalla + avatar|Écran + avatar|Bild + Avatar|Schermo + avatar|Scherm + avatar|화면 + 아바타|Tela + avatar|屏幕和虚拟形象|螢幕與虛擬人偶
+Customize scenes|Personalizar escenas|Personnaliser les scènes|Szenen anpassen|Personalizza scene|Scènes aanpassen|장면 사용자 지정|Personalizar cenas|自定义场景|自訂場景
+YouTube stream key|Clave de YouTube|Clé de flux YouTube|YouTube-Streamkey|Chiave YouTube|YouTube-streamsleutel|YouTube 스트림 키|Chave do YouTube|YouTube 直播密钥|YouTube 串流金鑰
+Twitch stream key|Clave de Twitch|Clé de flux Twitch|Twitch-Streamkey|Chiave Twitch|Twitch-streamsleutel|Twitch 스트림 키|Chave da Twitch|Twitch 直播密钥|Twitch 串流金鑰
+Stop streaming?|¿Finalizar la emisión?|Arrêter le direct ?|Stream beenden?|Terminare la diretta?|Stream stoppen?|방송을 종료할까요?|Encerrar transmissão?|结束直播？|結束直播？
+Close Studio?|¿Cerrar Studio?|Fermer Studio ?|Studio schließen?|Chiudere Studio?|Studio sluiten?|Studio를 닫을까요?|Fechar Studio?|关闭 Studio？|關閉 Studio？
+Close dialog|Cerrar ventana|Fermer la fenêtre|Dialog schließen|Chiudi finestra|Venster sluiten|대화 상자 닫기|Fechar janela|关闭对话框|關閉對話方塊
+Stop and close|Detener y cerrar|Arrêter et fermer|Stoppen und schließen|Ferma e chiudi|Stoppen en sluiten|중지 후 닫기|Parar e fechar|停止并关闭|停止並關閉
+Stop streaming|Finalizar emisión|Arrêter le direct|Stream beenden|Termina diretta|Stream stoppen|방송 종료|Encerrar transmissão|结束直播|結束直播
+Use an avatar|Usar un avatar|Utiliser un avatar|Avatar verwenden|Usa un avatar|Avatar gebruiken|아바타 사용|Usar um avatar|使用虚拟形象|使用虛擬人偶
+Refresh devices and windows|Actualizar dispositivos y ventanas|Actualiser les appareils et fenêtres|Geräte und Fenster aktualisieren|Aggiorna dispositivi e finestre|Apparaten en vensters vernieuwen|장치 및 창 새로 고침|Atualizar dispositivos e janelas|刷新设备和窗口|重新整理裝置與視窗
+Overlay size and position|Tamaño y posición|Taille et position|Größe und Position|Dimensioni e posizione|Formaat en positie|오버레이 크기와 위치|Tamanho e posição|叠加层大小和位置|疊加層大小與位置
+Top left|Arriba a la izquierda|En haut à gauche|Oben links|In alto a sinistra|Linksboven|왼쪽 위|Superior esquerdo|左上|左上
+Top right|Arriba a la derecha|En haut à droite|Oben rechts|In alto a destra|Rechtsboven|오른쪽 위|Superior direito|右上|右上
+Bottom left|Abajo a la izquierda|En bas à gauche|Unten links|In basso a sinistra|Linksonder|왼쪽 아래|Inferior esquerdo|左下|左下
+Bottom right|Abajo a la derecha|En bas à droite|Unten rechts|In basso a destra|Rechtsonder|오른쪽 아래|Inferior direito|右下|右下
+Paste stream key|Pegar clave de emisión|Coller la clé du flux|Streamkey einfügen|Incolla chiave|Streamsleutel plakken|스트림 키 붙여넣기|Colar chave da transmissão|粘贴直播密钥|貼上串流金鑰
+Paste a replacement key|Pegar clave nueva|Coller la nouvelle clé|Neuen Key einfügen|Incolla nuova chiave|Nieuwe sleutel plakken|새 키 붙여넣기|Colar nova chave|粘贴新密钥|貼上新金鑰
+Remember in Windows Credential Manager|Guardar en el Administrador de credenciales de Windows|Mémoriser dans le Gestionnaire d’identification Windows|In der Windows-Anmeldeinformationsverwaltung speichern|Salva in Gestione credenziali di Windows|Bewaren in Windows Referentiebeheer|Windows 자격 증명 관리자에 저장|Salvar no Gerenciador de Credenciais do Windows|保存在 Windows 凭据管理器中|儲存在 Windows 認證管理員
+Use key|Usar clave|Utiliser la clé|Key verwenden|Usa chiave|Sleutel gebruiken|키 사용|Usar chave|使用密钥|使用金鑰
+Remove key|Quitar clave|Supprimer la clé|Key entfernen|Rimuovi chiave|Sleutel verwijderen|키 삭제|Remover chave|移除密钥|移除金鑰
+Twitch bandwidth test only|Solo probar ancho de banda en Twitch|Test de débit Twitch uniquement|Nur Twitch-Bandbreitentest|Solo test di banda Twitch|Alleen Twitch-bandbreedtetest|Twitch 대역폭 테스트만|Somente teste de banda da Twitch|仅测试 Twitch 带宽|僅測試 Twitch 頻寬
+Desktop audio and microphone|Audio del sistema y micrófono|Bureau et micro|Desktop und Mikrofon|Desktop e microfono|Systeemgeluid en microfoon|시스템 소리 및 마이크|Sistema e microfone|桌面音频和麦克风|桌面音訊與麥克風
+Desktop audio only|Solo audio del sistema|Bureau seul|Nur Desktop-Audio|Solo audio desktop|Alleen systeemgeluid|시스템 소리만|Somente áudio do sistema|仅桌面音频|僅桌面音訊
+Microphone only|Solo micrófono|Micro seul|Nur Mikrofon|Solo microfono|Alleen microfoon|마이크만|Somente microfone|仅麦克风|僅麥克風
+No audio enabled|Sin audio|Sans son|Kein Audio|Senza audio|Geen geluid|오디오 꺼짐|Sem áudio|未启用音频|未啟用音訊
+Select at least one destination.|Elige al menos un destino.|Sélectionnez au moins une destination.|Mindestens ein Ziel wählen.|Scegli almeno una destinazione.|Kies minstens één bestemming.|송출 대상을 하나 이상 선택하세요.|Escolha pelo menos um destino.|至少选择一个直播平台。|請至少選擇一個串流平台。
+Start Twitch test|Probar Twitch|Tester Twitch|Twitch-Test starten|Testa Twitch|Twitch-test starten|Twitch 테스트 시작|Testar Twitch|开始 Twitch 测试|開始 Twitch 測試
+Send to YouTube and Twitch|Emitir en YouTube y Twitch|Diffuser sur YouTube et Twitch|Auf YouTube und Twitch senden|Trasmetti su YouTube e Twitch|Naar YouTube en Twitch streamen|YouTube와 Twitch에 송출|Transmitir no YouTube e na Twitch|推流到 YouTube 和 Twitch|串流至 YouTube 與 Twitch
+Send to Twitch|Emitir en Twitch|Diffuser sur Twitch|Auf Twitch senden|Trasmetti su Twitch|Naar Twitch streamen|Twitch에 송출|Transmitir na Twitch|推流到 Twitch|串流至 Twitch
+Send to YouTube|Emitir en YouTube|Diffuser sur YouTube|Auf YouTube senden|Trasmetti su YouTube|Naar YouTube streamen|YouTube에 송출|Transmitir no YouTube|推流到 YouTube|串流至 YouTube
+Start stream|Iniciar emisión|Lancer le direct|Stream starten|Avvia diretta|Stream starten|방송 시작|Iniciar transmissão|开始直播|開始直播
+Select source|Elegir fuente|Choisir une source|Quelle wählen|Scegli sorgente|Kies bron|소스 선택|Escolher fonte|选择来源|選擇來源
+System sound|Sonido del sistema|Son du système|Systemton|Audio di sistema|Systeemgeluid|시스템 소리|Som do sistema|系统声音|系統聲音
+On|Activado|Activé|Ein|Attivo|Aan|켬|Ativado|开启|開啟
+Preparing|Preparando|Préparation|Vorbereiten|Preparazione|Voorbereiden|준비 중|Preparando|准备中|準備中
+Stop & save|Parar y guardar|Arrêter et sauver|Stopp & sichern|Ferma e salva|Stop en sla op|중지 및 저장|Parar e salvar|停止并保存|停止並儲存
+Stop and save|Parar y guardar|Arrêter et enregistrer|Stoppen und speichern|Ferma e salva|Stoppen en opslaan|중지 및 저장|Parar e salvar|停止并保存|停止並儲存
+Start recording after|Iniciar después de|Démarrer après|Aufnahme starten nach|Inizia dopo|Begin na|녹화 시작 대기 시간|Iniciar após|延迟录制|延遲錄製
+3 seconds|3 segundos|3 secondes|3 Sekunden|3 secondi|3 seconden|3초|3 segundos|3 秒|3 秒
+5 seconds|5 segundos|5 secondes|5 Sekunden|5 secondi|5 seconden|5초|5 segundos|5 秒|5 秒
+10 seconds|10 segundos|10 secondes|10 Sekunden|10 secondi|10 seconden|10초|10 segundos|10 秒|10 秒
+Discard the current take?|¿Descartar la toma actual?|Supprimer la prise actuelle ?|Aktuelle Aufnahme verwerfen?|Scartare la ripresa attuale?|Huidige opname weggooien?|현재 녹화를 버릴까요?|Descartar a gravação atual?|放弃当前录制？|捨棄目前錄製？
+Keep recording|Seguir grabando|Continuer|Weiter aufnehmen|Continua a registrare|Doorgaan met opnemen|녹화 계속|Continuar gravando|继续录制|繼續錄製
+Discard and restart|Descartar y reiniciar|Supprimer et recommencer|Verwerfen und neu starten|Scarta e ricomincia|Weggooien en opnieuw starten|버리고 다시 시작|Descartar e reiniciar|放弃并重新开始|捨棄並重新開始
+Discard take|Descartar toma|Supprimer la prise|Aufnahme verwerfen|Scarta ripresa|Opname weggooien|녹화 버리기|Descartar gravação|放弃录制|捨棄錄製
+Edit last recording|Editar última grabación|Modifier la dernière vidéo|Letzte Aufnahme bearbeiten|Modifica ultima registrazione|Laatste opname bewerken|최근 녹화 편집|Editar última gravação|编辑上次录制|編輯上次錄製
+Open folder|Abrir carpeta|Ouvrir le dossier|Ordner öffnen|Apri cartella|Map openen|폴더 열기|Abrir pasta|打开文件夹|開啟資料夾
+Displays|Pantallas|Écrans|Bildschirme|Schermi|Schermen|디스플레이|Telas|显示器|顯示器
+Floating preview|Vista flotante|Aperçu flottant|Schwebende Vorschau|Anteprima mobile|Zwevend voorbeeld|플로팅 미리보기|Prévia flutuante|悬浮预览|浮動預覽
+Editor & library|Editor y archivos|Éditeur et fichiers|Editor und Dateien|Editor e file|Editor en bestanden|편집기 및 파일|Editor e arquivos|编辑器和文件|編輯器與檔案
+Open video or project|Abrir vídeo o proyecto|Ouvrir une vidéo ou un projet|Video oder Projekt öffnen|Apri video o progetto|Video of project openen|영상 또는 프로젝트 열기|Abrir vídeo ou projeto|打开视频或项目|開啟影片或專案
+Video size|Tamaño de vídeo|Taille vidéo|Videogröße|Dimensioni video|Videoformaat|영상 크기|Tamanho do vídeo|视频尺寸|影片大小
+Recording|Grabando|Enregistrement|Aufnahme|Registrazione|Opname|녹화|Gravação|录制|錄製
+Use hardware encoding when available|Usar codificación por hardware si es posible|Utiliser l’encodage matériel si disponible|Hardware-Encoder falls verfügbar|Usa codifica hardware se disponibile|Hardwarecodering indien beschikbaar|가능하면 하드웨어 인코딩 사용|Usar codificação por hardware se disponível|可用时使用硬件编码|可用時使用硬體編碼
+Hide toolbar from screen captures|Ocultar barra en las grabaciones|Masquer la barre dans les captures|Leiste in Aufnahmen ausblenden|Nascondi barra nelle registrazioni|Werkbalk verbergen in opnamen|화면 캡처에서 도구 모음 숨기기|Ocultar barra nas capturas|录制时隐藏工具栏|錄製時隱藏工具列
+Record editable cursor and clicks|Grabar cursor y clics editables|Enregistrer le curseur et les clics modifiables|Zeiger und Klicks bearbeitbar aufnehmen|Registra cursore e clic modificabili|Bewerkbare aanwijzer en klikken opnemen|편집 가능한 커서와 클릭 기록|Gravar cursor e cliques editáveis|录制可编辑的光标和点击|錄製可編輯的游標與點擊
+Open the editor after recording|Abrir el editor al terminar|Ouvrir l’éditeur après la capture|Editor nach Aufnahme öffnen|Apri editor dopo la registrazione|Editor openen na opname|녹화 후 편집기 열기|Abrir o editor após gravar|录制后打开编辑器|錄製後開啟編輯器
+Source size fits within 4096 × 2304, or the portrait equivalent.|Hasta 4096 × 2304, también en vertical.|Jusqu’à 4096 × 2304, aussi en portrait.|Bis 4096 × 2304, auch im Hochformat.|Fino a 4096 × 2304, anche in verticale.|Tot 4096 × 2304, ook in staand formaat.|최대 4096 × 2304, 세로 방향도 지원.|Até 4096 × 2304, inclusive na vertical.|最大 4096 × 2304，支持竖屏。|最大 4096 × 2304，支援直向。
+Ctrl+Alt+P pauses or resumes a take.|Ctrl+Alt+P pausa o reanuda.|Ctrl+Alt+P pour suspendre ou reprendre.|Ctrl+Alt+P pausiert oder setzt fort.|Ctrl+Alt+P per pausa o ripresa.|Ctrl+Alt+P pauzeert of hervat.|Ctrl+Alt+P로 일시 정지하거나 재개합니다.|Ctrl+Alt+P pausa ou continua.|Ctrl+Alt+P 暂停或继续录制。|Ctrl+Alt+P 暫停或繼續錄製。
+Ctrl+Alt+R stops and saves it.|Ctrl+Alt+R detiene y guarda.|Ctrl+Alt+R pour arrêter et enregistrer.|Ctrl+Alt+R stoppt und speichert.|Ctrl+Alt+R per fermare e salvare.|Ctrl+Alt+R stopt en slaat op.|Ctrl+Alt+R로 중지하고 저장합니다.|Ctrl+Alt+R para e salva.|Ctrl+Alt+R 停止并保存。|Ctrl+Alt+R 停止並儲存。
+Presets|Ajustes|Préréglages|Vorlagen|Preset|Sjablonen|프리셋|Predefinições|预设|預設
+Help|Ayuda|Aide|Hilfe|Aiuto|Help|도움말|Ajuda|帮助|說明
+Settings|Ajustes|Réglages|Einstellungen|Impostazioni|Instellingen|설정|Configurações|设置|設定
+Projects & recordings|Proyectos y grabaciones|Projets et vidéos|Projekte und Aufnahmen|Progetti e registrazioni|Projecten en opnamen|프로젝트 및 녹화|Projetos e gravações|项目和录制|專案與錄製
+Open file|Abrir archivo|Ouvrir un fichier|Datei öffnen|Apri file|Bestand openen|파일 열기|Abrir arquivo|打开文件|開啟檔案
+Record or go live|Grabar o emitir|Enregistrer ou diffuser|Aufnehmen oder live gehen|Registra o vai in diretta|Opnemen of live gaan|녹화 또는 방송|Gravar ou transmitir|录制或直播|錄製或直播
+Capture a screen or window|Capturar pantalla o ventana|Capturer un écran ou une fenêtre|Bildschirm oder Fenster aufnehmen|Registra schermo o finestra|Scherm of venster opnemen|화면 또는 창 녹화|Gravar uma tela ou janela|录制屏幕或窗口|錄製螢幕或視窗
+Continue a saved edit|Continuar editando|Continuer un montage|Bearbeitung fortsetzen|Riprendi un montaggio|Verder bewerken|저장한 편집 계속|Continuar uma edição|继续编辑已保存项目|繼續編輯已儲存的專案
+Open a project, drop a video here, or start a new recording.|Abre un proyecto, arrastra un vídeo o inicia una grabación.|Ouvrez un projet, déposez une vidéo ici ou créez une capture.|Öffne ein Projekt, ziehe ein Video hierher oder starte eine Aufnahme.|Apri un progetto, trascina qui un video o avvia una registrazione.|Open een project, sleep hier een video of start een opname.|프로젝트를 열거나 영상을 끌어 놓거나 새로 녹화하세요.|Abra um projeto, solte um vídeo aqui ou inicie uma gravação.|打开项目、拖入视频或开始新录制。|開啟專案、拖入影片或開始新錄製。
+Recent|Recientes|Récents|Zuletzt geöffnet|Recenti|Recent|최근 항목|Recentes|最近使用|最近使用
+Search recent files|Buscar archivos recientes|Chercher dans les fichiers récents|Zuletzt geöffnete Dateien suchen|Cerca tra i file recenti|Recente bestanden zoeken|최근 파일 검색|Pesquisar arquivos recentes|搜索最近文件|搜尋最近檔案
+Remove from recent list|Quitar de recientes|Retirer des fichiers récents|Aus Liste entfernen|Rimuovi dai recenti|Uit lijst verwijderen|최근 목록에서 제거|Remover dos recentes|从最近列表移除|從最近清單移除
+Your saved projects and recordings will appear here.|Aquí aparecen los proyectos y las grabaciones que guardes.|Vos projets et vidéos enregistrés apparaîtront ici.|Hier erscheinen deine Projekte und Aufnahmen.|Qui troverai progetti e registrazioni salvati.|Hier verschijnen opgeslagen projecten en opnamen.|저장한 프로젝트와 녹화가 여기에 표시됩니다.|Seus projetos e gravações aparecerão aqui.|保存的项目和录制文件将显示在这里。|儲存的專案與錄製檔案將顯示在此。
+No matching files.|No hay coincidencias.|Aucun fichier trouvé.|Keine passenden Dateien.|Nessun file corrispondente.|Geen overeenkomsten.|일치하는 파일이 없습니다.|Nenhum resultado.|没有匹配的文件。|沒有相符的檔案。
+Change|Cambiar|Changer|Ändern|Cambia|Wijzigen|변경|Alterar|更改|變更
+Frame and background|Marco y fondo|Cadre et fond|Rahmen und Hintergrund|Cornice e sfondo|Kader en achtergrond|프레임 및 배경|Moldura e fundo|边框和背景|邊框與背景
+Pointer and motion|Puntero y movimiento|Pointeur et mouvement|Zeiger und Bewegung|Puntatore e movimento|Aanwijzer en beweging|포인터 및 모션|Ponteiro e movimento|指针和运动|指標與動態
+Video clip|Clip de vídeo|Clip vidéo|Videoclip|Clip video|Videofragment|영상 클립|Clipe de vídeo|视频片段|影片片段
+Annotations|Anotaciones|Annotations|Anmerkungen|Annotazioni|Annotaties|주석|Anotações|标注|註解
+Preparing preview|Preparando vista previa|Préparation de l’aperçu|Vorschau wird erstellt|Preparazione anteprima|Voorbeeld voorbereiden|미리보기 준비 중|Preparando prévia|准备预览|準備預覽
+Stop voice-over|Detener narración|Arrêter la voix off|Kommentar stoppen|Ferma narrazione|Inspreken stoppen|내레이션 중지|Parar narração|停止旁白|停止旁白
+Keep take|Conservar|Garder la prise|Übernehmen|Conserva|Bewaren|녹음 유지|Manter|保留录音|保留錄音
+Listen|Escuchar|Écouter|Anhören|Ascolta|Luisteren|듣기|Ouvir|试听|試聽
+Discard|Descartar|Supprimer|Verwerfen|Scarta|Weggooien|버리기|Descartar|放弃|捨棄
+Record voice-over|Grabar narración|Enregistrer une voix off|Kommentar aufnehmen|Registra voce|Voice-over opnemen|내레이션 녹음|Gravar narração|录制旁白|錄製旁白
+Narrate|Narrar|Voix off|Einsprechen|Narra|Inspreken|내레이션|Narrar|旁白|旁白
+Previous marker|Marcador anterior|Repère précédent|Vorige Marke|Marcatore precedente|Vorige markering|이전 마커|Marcador anterior|上一个标记|上一個標記
+Next marker|Marcador siguiente|Repère suivant|Nächste Marke|Marcatore seguente|Volgende markering|다음 마커|Próximo marcador|下一个标记|下一個標記
+Loop playback|Repetir|Lire en boucle|Wiederholen|Ripeti|Herhalen|반복 재생|Repetir|循环播放|循環播放
+Mute preview|Silenciar vista previa|Couper le son de l’aperçu|Vorschau stummschalten|Silenzia anteprima|Voorbeeld dempen|미리보기 음소거|Silenciar prévia|预览静音|預覽靜音
+Focus preview|Ampliar vista previa|Agrandir l’aperçu|Vorschau vergrößern|Espandi anteprima|Voorbeeld vergroten|미리보기 확대|Ampliar prévia|放大预览|放大預覽
+Suggest zooms|Sugerir zooms|Proposer des zooms|Zooms vorschlagen|Suggerisci zoom|Zooms voorstellen|확대 제안|Sugerir zooms|建议缩放|建議縮放
+Audio file|Archivo de audio|Fichier audio|Audiodatei|File audio|Audiobestand|오디오 파일|Arquivo de áudio|音频文件|音訊檔案
+Marker|Marcador|Repère|Marke|Marcatore|Markering|마커|Marcador|标记|標記
+Video|Vídeo|Vidéo|Video|Video|Video|영상|Vídeo|视频|影片
+Layer|Capa|Calque|Ebene|Livello|Laag|레이어|Camada|图层|圖層
+Split clip|Dividir clip|Scinder le clip|Clip teilen|Dividi clip|Clip splitsen|클립 분할|Dividir clipe|分割片段|分割片段
+Add text|Añadir texto|Ajouter du texte|Text hinzufügen|Aggiungi testo|Tekst toevoegen|텍스트 추가|Adicionar texto|添加文字|新增文字
+Add marker|Añadir marcador|Ajouter un repère|Marke setzen|Aggiungi marcatore|Markering toevoegen|마커 추가|Adicionar marcador|添加标记|新增標記
+Delete selection|Eliminar selección|Supprimer la sélection|Auswahl löschen|Elimina selezione|Selectie verwijderen|선택 삭제|Excluir seleção|删除所选内容|刪除所選項目
+Play or pause|Reproducir o pausar|Lecture ou pause|Start und Pause|Riproduci o pausa|Afspelen of pauzeren|재생 또는 일시 정지|Reproduzir ou pausar|播放或暂停|播放或暫停
+Collapse|Contraer|Réduire|Einklappen|Comprimi|Inklappen|접기|Recolher|收起|收合
+Expand tracks|Ampliar pistas|Étendre pistes|Spuren öffnen|Espandi tracce|Sporen uitklappen|트랙 펼치기|Expandir faixas|展开轨道|展開軌道
+Fit|Ajustar|Ajuster|Anpassen|Adatta|Passend|맞춤|Ajustar|适应|符合
+Voice-over|Narración|Voix off|Kommentar|Voce narrante|Voice-over|내레이션|Narração|旁白|旁白
+Split here|Dividir aquí|Scinder ici|Hier teilen|Dividi qui|Hier splitsen|여기서 분할|Dividir aqui|在此分割|在此分割
+Trim to playhead|Recortar hasta el cursor|Rogner jusqu’à la tête|Bis Abspielkopf kürzen|Taglia fino alla testina|Tot afspeelkop bijsnijden|재생 헤드까지 자르기|Cortar até o cursor|裁剪到播放头|裁剪至播放頭
+Trim after playhead|Recortar tras el cursor|Rogner après la tête|Ab Abspielkopf kürzen|Taglia dopo la testina|Na afspeelkop bijsnijden|재생 헤드 이후 자르기|Cortar após o cursor|裁剪播放头之后|裁剪播放頭之後
+Duplicate layer|Duplicar capa|Dupliquer le calque|Ebene duplizieren|Duplica livello|Laag dupliceren|레이어 복제|Duplicar camada|复制图层|複製圖層
+My image|Mi imagen|Mon image|Mein Bild|La mia immagine|Mijn afbeelding|내 이미지|Minha imagem|我的图片|我的圖片
+Remove speaking image|Quitar imagen al hablar|Retirer l’image de parole|Sprechbild entfernen|Rimuovi immagine parlante|Spreekafbeelding verwijderen|말할 때 이미지 제거|Remover imagem de fala|移除说话图片|移除說話圖片
+Add speaking image (optional)|Añadir imagen al hablar (opcional)|Image de parole (facultatif)|Sprechbild hinzufügen (optional)|Immagine per il parlato (facoltativa)|Spreekafbeelding toevoegen (optioneel)|말할 때 이미지 추가 (선택 사항)|Adicionar imagem de fala (opcional)|添加说话图片（可选）|新增說話圖片（選用）
+Choose a character or load a PNG or JPEG.|Elige un personaje o abre un PNG o JPEG.|Choisissez un personnage ou une image PNG ou JPEG.|Wähle eine Figur oder lade ein PNG- oder JPEG-Bild.|Scegli un personaggio o carica un PNG o JPEG.|Kies een personage of open een PNG of JPEG.|캐릭터 또는 PNG, JPEG 이미지를 선택하세요.|Escolha um personagem ou um PNG ou JPEG.|选择角色或加载 PNG 或 JPEG 图片。|選擇角色或載入 PNG 或 JPEG 圖片。
+Face tracking|Seguimiento facial|Suivi du visage|Gesichtsverfolgung|Tracciamento viso|Gezichtsvolging|얼굴 추적|Rastreamento facial|面部跟踪|臉部追蹤
+Checking cameras|Buscando cámaras|Recherche de caméras|Kamerasuche|Ricerca camere|Camera’s zoeken|카메라 확인 중|Procurando câmeras|正在检查摄像头|正在檢查攝影機
+Start camera tracking|Activar seguimiento|Démarrer le suivi|Tracking starten|Avvia tracciamento|Cameravolging starten|카메라 추적 시작|Iniciar rastreamento|启动摄像头跟踪|開始攝影機追蹤
+Use avatar|Usar avatar|Utiliser l’avatar|Avatar verwenden|Usa avatar|Avatar gebruiken|아바타 사용|Usar avatar|使用虚拟形象|使用虛擬人偶
+Your camera controls head movement on this PC. Only the avatar appears in the video.|Tu cámara controla la cabeza en este PC. Solo se ve el avatar.|La caméra suit les mouvements de tête sur ce PC. Seul l’avatar apparaît dans la vidéo.|Die Kamera erfasst Kopfbewegungen auf diesem PC. Nur der Avatar erscheint im Video.|La camera segue la testa su questo PC. Nel video compare solo l’avatar.|De camera volgt je hoofd op deze pc. Alleen de avatar verschijnt in beeld.|이 PC에서 카메라로 머리 움직임을 추적합니다. 영상에는 아바타만 표시됩니다.|A câmera acompanha sua cabeça neste PC. Apenas o avatar aparece no vídeo.|摄像头在本机跟踪头部动作。视频中只显示虚拟形象。|攝影機在本機追蹤頭部動作。影片中只會顯示虛擬人偶。
+Replace video or image|Cambiar vídeo o imagen|Remplacer la vidéo ou l’image|Video oder Bild ersetzen|Sostituisci video o immagine|Video of afbeelding vervangen|영상 또는 이미지 교체|Substituir vídeo ou imagem|替换视频或图片|替換影片或圖片
+Choose video or image|Elegir vídeo o imagen|Choisir une vidéo ou une image|Video oder Bild wählen|Scegli video o immagine|Video of afbeelding kiezen|영상 또는 이미지 선택|Escolher vídeo ou imagem|选择视频或图片|選擇影片或圖片
+Mute clip audio|Silenciar clip|Couper le son du clip|Clip stummschalten|Silenzia clip|Clip dempen|클립 음소거|Silenciar clipe|片段静音|片段靜音
+Use built-in animation|Usar animación integrada|Utiliser l’animation intégrée|Integrierte Animation verwenden|Usa animazione integrata|Ingebouwde animatie gebruiken|기본 애니메이션 사용|Usar animação integrada|使用内置动画|使用內建動畫
+Optional subtitle or channel name|Subtítulo o canal opcional|Sous-titre ou chaîne (facultatif)|Untertitel oder Kanal (optional)|Sottotitolo o canale facoltativo|Ondertitel of kanaalnaam (optioneel)|부제목 또는 채널 이름 (선택)|Legenda ou canal opcional|可选副标题或频道名|副標題或頻道名稱（選用）
+Mint|Menta|Menthe|Mint|Menta|Mint|민트|Menta|薄荷|薄荷
+Violet|Violeta|Violet|Violett|Viola|Violet|보라|Violeta|紫色|紫色
+Sunset|Ocaso|Crépuscule|Abendrot|Tramonto|Zonsondergang|노을|Pôr do sol|日落|日落
+Reset this scene|Restablecer escena|Réinitialiser la scène|Szene zurücksetzen|Ripristina scena|Scène herstellen|장면 초기화|Redefinir cena|重置场景|重設場景
+Save and preview|Guardar y ver|Enregistrer et voir|Sichern und ansehen|Salva e visualizza|Bewaren en bekijken|저장 후 미리보기|Salvar e visualizar|保存并预览|儲存並預覽
+The video loops with its own sound. Your desktop and microphone stay muted.|El vídeo se repite con su propio audio. El sistema y el micrófono se silencian.|La vidéo tourne en boucle avec son propre son. Le bureau et le micro restent muets.|Das Video läuft in Schleife mit eigenem Ton. Desktop und Mikrofon bleiben stumm.|Il video si ripete con il proprio audio. Desktop e microfono restano muti.|De video herhaalt met eigen geluid. Systeemgeluid en microfoon blijven gedempt.|영상이 자체 소리와 함께 반복됩니다. 컴퓨터 소리와 마이크는 음소거됩니다.|O vídeo se repete com o próprio som. O sistema e o microfone ficam mudos.|视频和原声循环播放。桌面音频和麦克风保持静音。|影片和原音循環播放，桌面音訊與麥克風保持靜音。
+Switch with F1 – F5|Cambiar con F1 – F5|Changer avec F1 – F5|Wechseln mit F1 – F5|Cambia con F1 – F5|Wissel met F1 – F5|F1 – F5로 전환|Alternar com F1 – F5|用 F1 – F5 切换|以 F1 – F5 切換
+Drag overlay to move  ·  Drag corner to resize|Arrastra la imagen o su esquina|Déplacer l’image ou tirer le coin|Bild oder Ecke ziehen|Trascina l’immagine o l’angolo|Sleep het beeld of de hoek|화면이나 모서리를 드래그하세요|Arraste a imagem ou o canto|拖动移动，拖动角点调整大小|拖曳移動，拖曳角落調整大小
+Choose a scene to record|Elige una escena para grabar|Choisissez une scène à enregistrer|Szene zum Aufnehmen wählen|Scegli una scena da registrare|Kies een scène om op te nemen|녹화할 장면 선택|Escolha uma cena para gravar|选择要录制的场景|選取要錄製的場景
+Review and end streaming|Revisar y finalizar la emisión|Vérifier et terminer le direct|Stream prüfen und beenden|Controlla e termina la diretta|Stream controleren en stoppen|방송 확인 및 종료|Revisar e encerrar transmissão|检查并结束直播|檢查並結束直播
+Choose destinations before sending|Elige los destinos antes de emitir|Choisissez les destinations avant de diffuser|Vor dem Senden Ziele wählen|Scegli le destinazioni prima di trasmettere|Kies eerst de bestemmingen|방송 전에 전송 대상 선택|Escolha os destinos antes de transmitir|先选择直播平台|請先選擇直播平台
+Stop outputs to customize your scenes|Detén la grabación y la emisión para personalizar las escenas|Arrêtez l’enregistrement et le direct pour modifier les scènes|Zum Bearbeiten der Szenen Aufnahme und Stream beenden|Interrompi registrazione e diretta per personalizzare le scene|Stop opname en stream om scènes te wijzigen|장면을 편집하려면 녹화와 방송을 중지하세요|Pare a gravação e a transmissão para editar as cenas|请先停止录制和直播再编辑场景|請先停止錄製和直播再編輯場景
+Customize Starting soon and Be right back|Personaliza las escenas de inicio y pausa|Personnaliser les scènes de début et de pause|Start- und Pausenszene anpassen|Personalizza le scene di inizio e pausa|Begin- en pauzescène aanpassen|시작 및 휴식 장면 꾸미기|Personalizar as cenas de início e pausa|自定义即将开始和暂时离开场景|自訂即將開始和暫時離開場景
+Could not open the recordings folder.|No se pudo abrir la carpeta de grabaciones.|Impossible d’ouvrir le dossier des enregistrements.|Aufnahmeordner konnte nicht geöffnet werden.|Impossibile aprire la cartella delle registrazioni.|Kan de opnamemap niet openen.|녹화 폴더를 열 수 없습니다.|Não foi possível abrir a pasta de gravações.|无法打开录制文件夹。|無法開啟錄製資料夾。
+Check the channel dashboard for public status|Comprueba la visibilidad en el panel del canal|Vérifiez la visibilité dans le tableau de bord de la chaîne|Sichtbarkeit im Kanal-Dashboard prüfen|Controlla la visibilità nella dashboard del canale|Controleer de zichtbaarheid in het kanaaldashboard|채널 대시보드에서 공개 상태 확인|Confira a visibilidade no painel do canal|在频道控制台查看公开状态|在頻道資訊主頁查看公開狀態
+Mic + desktop muted|Micrófono y sistema silenciados|Micro et système coupés|Mikrofon und System stumm|Microfono e sistema disattivati|Microfoon en systeem gedempt|마이크와 시스템 음소거|Microfone e sistema sem som|麦克风和系统已静音|麥克風與系統已靜音
+Unmute clip|Activar sonido del clip|Réactiver le son du clip|Clip-Ton an|Riattiva audio clip|Clipgeluid aan|클립 음소거 해제|Ativar som do clipe|取消片段静音|取消片段靜音
+Mute clip|Silenciar clip|Couper le son du clip|Clip stummschalten|Silenzia clip|Clip dempen|클립 음소거|Silenciar clipe|片段静音|片段靜音
+Volume in recordings and streams|Volumen en grabaciones y emisiones|Volume de l’enregistrement et du direct|Lautstärke in Aufnahme und Stream|Volume di registrazioni e dirette|Volume in opnamen en streams|녹화 및 방송 음량|Volume nas gravações e transmissões|录制和直播音量|錄製及直播音量
+Play through the default Windows output. Viewers hear the clip either way.|Reproduce por la salida predeterminada de Windows. El público oirá el clip en ambos casos.|Écoute via la sortie Windows par défaut. Le public entend le clip dans les deux cas.|Über den Windows-Standardausgang hören. Das Publikum hört den Clip in jedem Fall.|Ascolta dall’uscita predefinita di Windows. Il pubblico sentirà comunque la clip.|Luister via de standaarduitgang van Windows. Kijkers horen de clip hoe dan ook.|Windows 기본 출력으로 듣습니다. 시청자는 이 설정과 관계없이 클립 소리를 듣습니다.|Ouça pela saída padrão do Windows. O público ouve o clipe em ambos os casos.|通过 Windows 默认输出监听。无论是否监听，观众都能听到片段声音。|透過 Windows 預設輸出監聽。無論是否監聽，觀眾都能聽到片段聲音。
+Stop all outputs and finish saving any recording before closing.|Detén las emisiones y espera a que la grabación se guarde antes de cerrar.|Terminez les directs et attendez la fin de l’enregistrement avant de fermer.|Streams beenden und Aufnahme fertig speichern, bevor du schließt.|Termina le dirette e attendi il salvataggio della registrazione prima di chiudere.|Stop de streams en wacht tot de opname is opgeslagen voordat je afsluit.|모든 방송을 끝내고 녹화 저장이 완료된 후 닫으세요.|Encerre as transmissões e aguarde a gravação ser salva antes de fechar.|请结束所有直播，等录制文件保存完成后再关闭。|請結束所有直播，等錄製檔案儲存完成後再關閉。
+This ends all streams. The local recording will continue.|Se terminarán todas las emisiones. La grabación local continuará.|Tous les directs s’arrêteront. L’enregistrement local continuera.|Alle Streams enden. Die lokale Aufnahme läuft weiter.|Tutte le dirette termineranno. La registrazione locale continuerà.|Alle streams stoppen. De lokale opname gaat door.|모든 방송이 종료됩니다. 로컬 녹화는 계속됩니다.|Todas as transmissões serão encerradas. A gravação local continuará.|所有直播都将结束，本地录制将继续。|所有直播都將結束，本機錄製會繼續。
+This disconnects Studio from all active streaming destinations.|Studio se desconectará de todos los destinos activos.|Studio se déconnectera de toutes les plateformes actives.|Studio trennt die Verbindung zu allen aktiven Streaming-Zielen.|Studio si disconnetterà da tutte le destinazioni attive.|Studio verbreekt de verbinding met alle actieve streambestemmingen.|Studio가 방송 중인 모든 플랫폼과의 연결을 끊습니다.|O Studio será desconectado de todos os destinos ativos.|Studio 将断开与所有直播平台的连接。|Studio 將中斷與所有直播平台的連線。
+Changing an on-air source switches to a silent break. Pick a scene to resume.|Al cambiar la fuente en directo se activa una pausa sin sonido. Elige una escena para continuar.|Changer de source en direct active une pause sans son. Choisissez une scène pour reprendre.|Ein Quellenwechsel im Stream aktiviert eine stumme Pause. Zum Fortsetzen eine Szene wählen.|Cambiando sorgente in diretta si passa a una pausa senza audio. Scegli una scena per riprendere.|Een bronwissel tijdens de stream start een stille pauze. Kies een scène om door te gaan.|방송 중 소스를 바꾸면 무음 휴식 장면으로 전환됩니다. 계속하려면 장면을 선택하세요.|Trocar a fonte ao vivo ativa uma pausa sem som. Escolha uma cena para retomar.|直播时更改来源会切换到静音暂停画面。请选择场景继续。|直播時變更來源會切換到靜音暫停畫面。請選擇場景繼續。
+Select one window to keep the rest of your desktop private.|Selecciona una ventana para mantener privado el resto del escritorio.|Sélectionnez une fenêtre pour masquer le reste du bureau.|Ein einzelnes Fenster wählen, um den restlichen Desktop auszublenden.|Scegli una finestra per nascondere il resto del desktop.|Kies één venster om de rest van je bureaublad privé te houden.|창 하나를 선택하면 다른 바탕 화면 내용은 보이지 않습니다.|Escolha uma janela para manter o restante da área de trabalho privado.|只选一个窗口，保护桌面上其他内容的隐私。|只選擇一個視窗，保護桌面上其他內容的隱私。
+Records everything playing through the selected output, including notifications.|Graba todo el sonido de la salida elegida, incluidas las notificaciones.|Enregistre tous les sons de cette sortie, y compris les notifications.|Nimmt alle Töne des gewählten Ausgangs auf, auch Benachrichtigungen.|Registra tutto l’audio dell’uscita selezionata, incluse le notifiche.|Neemt alle geluiden op de gekozen uitgang op, inclusief meldingen.|알림음을 포함해 선택한 출력의 모든 소리를 녹음합니다.|Grava todo o som da saída escolhida, incluindo notificações.|录制所选输出设备播放的所有声音，包括通知音。|錄製所選輸出裝置播放的所有聲音，包括通知音。
+No screens or windows available.|No hay pantallas ni ventanas disponibles.|Aucun écran ni fenêtre disponible.|Keine Bildschirme oder Fenster verfügbar.|Nessuno schermo o finestra disponibile.|Geen schermen of vensters beschikbaar.|사용 가능한 화면이나 창이 없습니다.|Nenhuma tela ou janela disponível.|没有可用的屏幕或窗口。|沒有可用的螢幕或視窗。
+No camera found. Connect a webcam and refresh.|No se encontró ninguna cámara. Conecta una y actualiza la lista.|Aucune caméra détectée. Branchez une webcam et actualisez.|Keine Kamera gefunden. Webcam anschließen und aktualisieren.|Nessuna videocamera trovata. Collega una webcam e aggiorna.|Geen camera gevonden. Sluit een webcam aan en vernieuw.|카메라가 없습니다. 웹캠을 연결하고 새로 고치세요.|Nenhuma câmera encontrada. Conecte uma webcam e atualize.|未找到摄像头。请连接后刷新。|找不到攝影機。請連接後重新整理。
+No device available. Check Windows Sound, then refresh.|No hay dispositivos. Revisa el sonido de Windows y actualiza la lista.|Aucun périphérique. Vérifiez les paramètres audio de Windows et actualisez.|Kein Gerät verfügbar. Windows-Sound prüfen und aktualisieren.|Nessun dispositivo. Controlla l’audio di Windows e aggiorna.|Geen apparaat beschikbaar. Controleer Windows-geluid en vernieuw.|사용 가능한 장치가 없습니다. Windows 소리 설정을 확인하고 새로 고치세요.|Nenhum dispositivo disponível. Confira o som do Windows e atualize.|没有可用设备。请检查 Windows 声音设置后刷新。|沒有可用裝置。請檢查 Windows 音效設定後重新整理。
+Stop recording and streaming to change the quality.|Detén la grabación y la emisión para cambiar la calidad.|Arrêtez l’enregistrement et le direct pour changer la qualité.|Zum Ändern der Qualität Aufnahme und Stream beenden.|Interrompi registrazione e diretta per cambiare qualità.|Stop de opname en stream om de kwaliteit te wijzigen.|화질을 변경하려면 녹화와 방송을 중지하세요.|Pare a gravação e a transmissão para mudar a qualidade.|请先停止录制和直播再更改画质。|請先停止錄製和直播再變更畫質。
+One quality preset for the MP4 and both streams.|Una calidad para el MP4 y ambas emisiones.|Une qualité commune au MP4 et aux deux directs.|Ein Qualitätsprofil für MP4 und beide Streams.|Una qualità per il file MP4 e per entrambe le dirette.|Eén kwaliteitsinstelling voor MP4 en beide streams.|MP4 및 두 방송에 같은 화질 적용|Uma qualidade para o MP4 e ambas as transmissões.|MP4 和两个直播平台共用同一画质预设。|MP4 和兩個直播平台共用同一畫質預設。
+Checking hardware encoders…|Comprobando codificadores de hardware…|Vérification des encodeurs matériels…|Hardware-Encoder werden geprüft…|Verifica encoder hardware…|Hardware-encoders controleren…|하드웨어 인코더 확인 중…|Verificando codificadores de hardware…|正在检查硬件编码器…|正在檢查硬體編碼器…
+Change it under More → Recordings Path.|Cámbiala en Más → Ruta de grabaciones.|Modifiez-le dans Plus → Dossier des enregistrements.|Unter Mehr → Aufnahmeordner ändern.|Cambia in Altro → Percorso registrazioni.|Wijzig via Meer → Opnamemap.|더 보기 → 녹화 경로에서 변경하세요.|Altere em Mais → Pasta de gravações.|可在更多 → 录制路径中更改。|可在更多 → 錄製路徑中變更。
+Copy the stream key from YouTube Studio’s Live Control Room. Set visibility there before starting.|Copia la clave en la Sala de control en directo de YouTube Studio. Configura allí la visibilidad antes de empezar.|Copiez la clé du flux dans la salle de contrôle du direct de YouTube Studio. Réglez la visibilité avant de commencer.|Streamschlüssel aus dem Live Control Room in YouTube Studio kopieren. Dort vor dem Start die Sichtbarkeit einstellen.|Copia la chiave dalla cabina di regia di YouTube Studio. Imposta lì la visibilità prima di iniziare.|Kopieer de streamsleutel uit de live regiekamer van YouTube Studio. Stel daar eerst de zichtbaarheid in.|YouTube Studio 라이브 관제실에서 스트림 키를 복사하세요. 시작하기 전에 공개 범위를 설정하세요.|Copie a chave na Sala de controle ao vivo do YouTube Studio. Defina a visibilidade lá antes de começar.|从 YouTube 工作室的直播控制室复制直播密钥。开始前请在那里设置公开范围。|從 YouTube 工作室的直播控制室複製串流金鑰。開始前請在該處設定公開範圍。
+Copy your primary stream key from the Twitch Creator Dashboard under Settings → Stream.|Copia la clave principal en el panel de creador de Twitch, en Configuración → Transmisión.|Copiez la clé principale du tableau de bord des créateurs Twitch, dans Paramètres → Stream.|Primären Streamschlüssel im Twitch-Creator-Dashboard unter Einstellungen → Stream kopieren.|Copia la chiave principale dalla dashboard autore di Twitch in Impostazioni → Stream.|Kopieer je primaire streamsleutel in het Twitch-creatordashboard onder Instellingen → Stream.|Twitch 스트리머 대시보드에서 설정 → 방송으로 이동해 기본 스트림 키를 복사하세요.|Copie a chave principal no painel do criador da Twitch em Configurações → Transmissão.|在 Twitch 创作者仪表板的设置 → 直播中复制主直播密钥。|在 Twitch 實況主儀表板的設定 → 實況中複製主要串流金鑰。
+Switch to Be right back before opening your dashboard to protect your key.|Activa la escena de pausa antes de abrir el panel para proteger la clave.|Passez à la scène de pause avant d’ouvrir le tableau de bord pour protéger la clé.|Vor dem Öffnen des Dashboards zur Pausenszene wechseln, um den Schlüssel zu schützen.|Passa alla pausa prima di aprire la dashboard per proteggere la chiave.|Schakel eerst naar de pauzescène om je sleutel te beschermen als je het dashboard opent.|키가 노출되지 않도록 대시보드를 열기 전에 휴식 장면으로 전환하세요.|Mude para a cena de pausa antes de abrir o painel para proteger a chave.|打开控制台前请切换至暂时离开场景，避免密钥泄露。|開啟儀表板前請切換至暫時離開場景，避免金鑰外洩。
+Leave unchecked to keep the key only until Studio closes.|Déjalo sin marcar para conservar la clave solo hasta que cierres Studio.|Laissez décoché pour garder la clé seulement jusqu’à la fermeture de Studio.|Nicht aktivieren, um den Schlüssel nur bis zum Schließen von Studio zu behalten.|Lascia deselezionato per conservare la chiave solo fino alla chiusura di Studio.|Laat dit uit om de sleutel alleen te bewaren totdat Studio sluit.|선택하지 않으면 Studio를 닫을 때까지만 키가 유지됩니다.|Deixe desmarcado para manter a chave só até fechar o Studio.|不勾选时，密钥仅保留到关闭 Studio。|未勾選時，金鑰只保留到關閉 Studio。
+Use just the Twitch key beginning with live_.|Usa solo la clave de Twitch que empieza por live_.|Utilisez uniquement la clé Twitch commençant par live_.|Nur den mit live_ beginnenden Twitch-Schlüssel verwenden.|Usa solo la chiave Twitch che inizia con live_.|Gebruik alleen de Twitch-sleutel die met live_ begint.|live_로 시작하는 Twitch 키만 사용하세요.|Use apenas a chave da Twitch que começa com live_.|仅输入以 live_ 开头的 Twitch 密钥。|請只輸入以 live_ 開頭的 Twitch 金鑰。
+Enter only the YouTube key, without a server URL.|Introduce solo la clave de YouTube, sin la URL del servidor.|Saisissez uniquement la clé YouTube, sans l’URL du serveur.|Nur den YouTube-Schlüssel ohne Server-URL eingeben.|Inserisci solo la chiave YouTube, senza URL del server.|Voer alleen de YouTube-sleutel in, zonder server-URL.|서버 URL 없이 YouTube 키만 입력하세요.|Insira só a chave do YouTube, sem a URL do servidor.|只输入 YouTube 密钥，不含服务器网址。|請只輸入 YouTube 金鑰，不含伺服器網址。
+Could not save the key. Uncheck Remember to use it for this session.|No se pudo guardar la clave. Desmarca Recordar para usarla en esta sesión.|Échec de l’enregistrement de la clé. Décochez Mémoriser pour l’utiliser cette fois.|Schlüssel konnte nicht gespeichert werden. Speichern für diese Sitzung deaktivieren.|Impossibile salvare la chiave. Deseleziona Ricorda per usarla in questa sessione.|Kan sleutel niet opslaan. Schakel Onthouden uit om deze voor deze sessie te gebruiken.|키를 저장할 수 없습니다. 저장을 해제하면 이번 세션에서만 사용합니다.|Não foi possível salvar a chave. Desmarque Lembrar para usá-la nesta sessão.|无法保存密钥。请取消勾选记住密钥，仅在本次使用。|無法儲存金鑰。請取消勾選記住金鑰，僅供本次使用。
+Could not remove the previously saved key.|No se pudo borrar la clave anterior.|Impossible de supprimer l’ancienne clé.|Alter Schlüssel konnte nicht entfernt werden.|Impossibile eliminare la chiave precedente.|Kan vorige sleutel niet verwijderen.|이전 키를 삭제할 수 없습니다.|Não foi possível remover a chave anterior.|无法删除以前保存的密钥。|無法刪除先前儲存的金鑰。
+Could not remove the saved key.|No se pudo borrar la clave guardada.|Impossible de supprimer la clé enregistrée.|Gespeicherter Schlüssel konnte nicht entfernt werden.|Impossibile eliminare la chiave salvata.|Kan opgeslagen sleutel niet verwijderen.|저장된 키를 삭제할 수 없습니다.|Não foi possível remover a chave salva.|无法删除已保存的密钥。|無法刪除已儲存的金鑰。
+Waiting for the scene clip.|Esperando el clip de la escena.|En attente du clip de scène.|Warte auf Szenenclip.|In attesa della clip della scena.|Wachten op scèneclip.|장면 클립 대기 중입니다.|Aguardando o clipe da cena.|正在等待场景片段。|正在等候場景片段。
+Choose a source or use Starting soon or Be right back.|Elige una fuente o una escena de inicio o pausa.|Choisissez une source ou une scène de début ou de pause.|Quelle, Start- oder Pausenszene wählen.|Scegli una sorgente o una scena di inizio o pausa.|Kies een bron of de begin- of pauzescène.|소스 또는 시작이나 휴식 장면을 선택하세요.|Escolha uma fonte ou cena de início ou pausa.|请选择来源、即将开始或暂时离开。|請選擇來源、即將開始或暫時離開。
+Sends to Twitch Inspector with live viewing disabled.|Envía a Twitch Inspector sin público en directo.|Envoie à Twitch Inspector sans diffusion au public.|Sendet an Twitch Inspector ohne öffentliche Wiedergabe.|Invia a Twitch Inspector senza mostrare la diretta al pubblico.|Stuurt naar Twitch Inspector zonder livepubliek.|시청자에게 방송하지 않고 Twitch Inspector로 전송합니다.|Envia ao Twitch Inspector sem exibição ao vivo.|仅发送至 Twitch Inspector，不向观众直播。|只傳送至 Twitch Inspector，不對觀眾直播。
+The channel may go live immediately. Check visibility and stream status on each dashboard.|El canal puede emitir de inmediato. Revisa la visibilidad y el estado en cada panel.|Le direct peut démarrer immédiatement. Vérifiez la visibilité et l’état sur chaque plateforme.|Der Kanal kann sofort live gehen. Sichtbarkeit und Status in jedem Dashboard prüfen.|La diretta può iniziare subito. Controlla visibilità e stato in ogni dashboard.|Het kanaal kan direct live gaan. Controleer zichtbaarheid en status op elk dashboard.|즉시 생방송이 시작될 수 있습니다. 각 대시보드에서 공개 범위와 방송 상태를 확인하세요.|O canal pode entrar ao vivo na hora. Confira a visibilidade e o status em cada painel.|频道可能立即开播。请在各平台控制台确认公开范围和直播状态。|頻道可能立即開播。請在各平台儀表板確認公開範圍和直播狀態。
+Switch to Be right back before opening a file picker.|Cambia a la escena de pausa antes de elegir archivos.|Passez à la scène de pause avant de choisir un fichier.|Vor der Dateiauswahl zur Pausenszene wechseln.|Passa alla pausa prima di selezionare un file.|Kies de pauzescène voordat je bestanden opent.|파일을 선택하기 전에 휴식 장면으로 전환하세요.|Mude para a cena de pausa antes de escolher um arquivo.|选择文件前请切换到暂时离开场景。|選擇檔案前請切換至暫時離開場景。
+No camera  ·  Voice only|Sin cámara · Solo voz|Sans caméra · Voix seule|Ohne Kamera · Nur Stimme|Senza fotocamera · Solo voce|Geen camera · Alleen stem|카메라 없음 · 음성만|Sem câmera · Só voz|无摄像头 · 仅声音|無攝影機 · 僅聲音
+Refresh cameras|Actualizar cámaras|Actualiser les caméras|Kameras aktualisieren|Aggiorna videocamere|Camera’s vernieuwen|카메라 새로 고침|Atualizar câmeras|刷新摄像头|重新整理攝影機
+Turn on your microphone in Audio mixer to animate speech.|Activa el micrófono en el mezclador para animar el habla.|Activez le micro dans le mixeur pour animer la parole.|Mikrofon im Audiomixer für die Sprechbewegung aktivieren.|Attiva il microfono nel mixer per animare la voce.|Zet de microfoon aan in de audiomixer om de mond te laten bewegen.|입 모양을 움직이려면 오디오 믹서에서 마이크를 켜세요.|Ative o microfone no mixer para animar a fala.|在混音器中开启麦克风以驱动口型。|在混音器中開啟麥克風以驅動嘴型。
+Changing the camera switches to a silent break. Pick a scene to resume.|Al cambiar de cámara se activa una pausa sin sonido. Elige una escena para continuar.|Changer de caméra active une pause sans son. Choisissez une scène pour reprendre.|Ein Kamerawechsel startet eine stumme Pause. Zum Fortsetzen Szene wählen.|Cambiare videocamera attiva una pausa senza audio. Scegli una scena per riprendere.|Een camerawissel start een stille pauze. Kies een scène om door te gaan.|카메라를 바꾸면 무음 휴식 장면으로 전환됩니다. 계속하려면 장면을 선택하세요.|Trocar a câmera ativa uma pausa sem som. Escolha uma cena para retomar.|更换摄像头会切换到静音暂停画面。请选择场景继续。|變更攝影機會切換到靜音暫停畫面。請選擇場景繼續。
+The image fills the scene without stretching. Audio stays off.|La imagen llena la escena sin deformarse y sin sonido.|L’image remplit la scène sans déformation ni son.|Das Bild füllt die Szene unverzerrt und ohne Ton.|L’immagine riempie la scena senza distorsioni e senza audio.|De afbeelding vult de scène zonder vervorming of geluid.|왜곡 없이 이미지로 장면을 채웁니다. 소리는 꺼집니다.|A imagem preenche a cena sem distorção e sem som.|图片将等比填满场景，保持静音。|圖片會等比例填滿場景，並保持靜音。
+Studio remembers the file location on this PC. Keep the file there for your next stream.|Studio guarda la ubicación del archivo. Déjalo ahí para la próxima emisión.|Studio mémorise l’emplacement du fichier. Gardez-le ici pour le prochain direct.|Studio merkt sich den Speicherort. Datei bis zum nächsten Stream dort lassen.|Studio ricorda il percorso del file. Lascialo lì per la prossima diretta.|Studio onthoudt de bestandslocatie. Laat het daar staan voor de volgende stream.|Studio가 파일 위치를 기억합니다. 다음 방송을 위해 파일을 옮기지 마세요.|O Studio lembra o local do arquivo. Mantenha-o lá para a próxima transmissão.|Studio 会记住本机文件位置。请保留原文件以便下次直播使用。|Studio 會記住本機檔案位置。請保留原檔案以便下次直播使用。
+Use a looping video, a still image, or customize the built-in animation below.|Usa un vídeo en bucle, una imagen o personaliza la animación incluida.|Utilisez une vidéo en boucle, une image ou personnalisez l’animation intégrée.|Video in Schleife oder Standbild verwenden oder die integrierte Animation anpassen.|Usa un video in loop, un’immagine o personalizza l’animazione integrata.|Gebruik een herhalende video, een afbeelding of pas de animatie hieronder aan.|반복 영상이나 이미지를 사용하거나 아래 기본 애니메이션을 꾸미세요.|Use um vídeo em loop, uma imagem ou personalize a animação abaixo.|可使用循环视频、静态图片，或自定义下方的内置动画。|可使用循環影片、靜態圖片，或自訂下方的內建動畫。
+Keyboard shortcuts and settings|Atajos y ajustes|Raccourcis et réglages|Tastenkürzel und Einstellungen|Scorciatoie e impostazioni|Sneltoetsen en instellingen|단축키 및 설정|Atalhos e configurações|快捷键和设置|快速鍵與設定
+Interrupted recording|Grabación interrumpida|Enregistrement interrompu|Unterbrochene Aufnahme|Registrazione interrotta|Onderbroken opname|중단된 녹화|Gravação interrompida|录制中断|錄製中斷
+Recover copy|Recuperar copia|Récupérer une copie|Kopie retten|Recupera copia|Kopie herstellen|사본 복구|Recuperar cópia|恢复副本|復原副本
+Detach recording audio|Separar audio de la grabación|Détacher le son de l’enregistrement|Aufnahmeton trennen|Separa audio registrato|Opnamegeluid loskoppelen|녹화 오디오 분리|Separar áudio da gravação|分离录制音频|分離錄製音訊
+Add or remove a marker|Añadir o quitar marcador|Ajouter ou retirer un marqueur|Markierung setzen oder entfernen|Aggiungi o rimuovi marcatore|Markering toevoegen of verwijderen|마커 추가 또는 제거|Adicionar ou remover marcador|添加或删除标记|新增或移除標記
+Suggest zooms from cursor activity|Sugerir zooms según el cursor|Suggérer des zooms selon le curseur|Zooms anhand der Mausbewegung vorschlagen|Suggerisci zoom dal cursore|Zoom voorstellen op basis van cursor|커서 동작으로 확대 추천|Sugerir zoom com base no cursor|根据光标活动建议缩放|依游標活動建議縮放
+Snap to clips and playhead|Ajustar a clips y cabezal|Aligner sur les clips et la tête de lecture|An Clips und Abspielkopf einrasten|Aggancia alle clip e alla testina|Aan clips en afspeelkop vastklikken|클립 및 재생 헤드에 맞추기|Ajustar aos clipes e ao cursor|吸附到片段和播放头|貼齊片段與播放磁頭
+Zoom timeline out|Alejar línea de tiempo|Réduire la chronologie|Zeitleiste verkleinern|Riduci timeline|Tijdlijn uitzoomen|타임라인 축소|Diminuir linha do tempo|缩小时间轴|縮小時間軸
+Zoom timeline in|Acercar línea de tiempo|Agrandir la chronologie|Zeitleiste vergrößern|Ingrandisci timeline|Tijdlijn inzoomen|타임라인 확대|Ampliar linha do tempo|放大时间轴|放大時間軸
+Reset crop|Restablecer recorte|Réinitialiser le cadrage|Zuschnitt zurücksetzen|Reimposta ritaglio|Bijsnijden herstellen|자르기 초기화|Redefinir corte|重置裁剪|重設裁切
+Left (%)|Izquierda (%)|Gauche (%)|Links (%)|Sinistra (%)|Links (%)|왼쪽 (%)|Esquerda (%)|左 (%)|左 (%)
+Right (%)|Derecha (%)|Droite (%)|Rechts (%)|Destra (%)|Rechts (%)|오른쪽 (%)|Direita (%)|右 (%)|右 (%)
+Top (%)|Arriba (%)|Haut (%)|Oben (%)|Alto (%)|Boven (%)|위 (%)|Superior (%)|上 (%)|上 (%)
+Bottom (%)|Abajo (%)|Bas (%)|Unten (%)|Basso (%)|Onder (%)|아래 (%)|Inferior (%)|下 (%)|下 (%)
+Custom font…|Fuente personalizada…|Police personnalisée…|Eigene Schrift…|Font personalizzato…|Eigen lettertype…|사용자 글꼴…|Fonte personalizada…|自定义字体…|自訂字型…
+Remove from font list|Quitar de la lista de fuentes|Retirer de la liste des polices|Aus Schriftliste entfernen|Rimuovi dall’elenco dei font|Uit lettertypenlijst verwijderen|글꼴 목록에서 제거|Remover da lista de fontes|从字体列表移除|從字型清單移除
+Canvas|Lienzo|Toile|Leinwand|Tela|Canvas|캔버스|Tela|画布|畫布
+Source aspect ratio|Proporción original|Format d’origine|Originalformat|Proporzioni originali|Bronverhouding|원본 비율|Proporção original|原始宽高比|原始長寬比
+Custom aspect ratio|Proporción personalizada|Format personnalisé|Eigenes Seitenverhältnis|Proporzioni personalizzate|Aangepaste verhouding|사용자 지정 비율|Proporção personalizada|自定义宽高比|自訂長寬比
+Apply|Aplicar|Appliquer|Anwenden|Applica|Toepassen|적용|Aplicar|应用|套用
+Background color|Color del fondo|Couleur de fond|Hintergrundfarbe|Colore di sfondo|Achtergrondkleur|배경색|Cor de fundo|背景色|背景色
+Lagoon|Laguna|Lagon|Lagune|Laguna|Lagune|라군|Lagoa|潟湖|潟湖
+Deep blue|Azul profundo|Bleu profond|Tiefblau|Blu intenso|Diepblauw|진한 파랑|Azul profundo|深蓝|深藍
+Use image or video|Usar imagen o vídeo|Utiliser une image ou vidéo|Bild oder Video verwenden|Usa immagine o video|Afbeelding of video gebruiken|이미지 또는 영상 사용|Usar imagem ou vídeo|使用图片或视频|使用圖片或影片
+Background blur|Desenfoque del fondo|Flou d’arrière-plan|Hintergrundunschärfe|Sfocatura sfondo|Achtergrondonscherpte|배경 흐림|Desfoque do fundo|背景模糊|背景模糊
+Corner radius (%)|Radio de esquinas (%)|Rayon des angles (%)|Eckenradius (%)|Raggio angoli (%)|Hoekradius (%)|모서리 반경 (%)|Raio dos cantos (%)|圆角半径 (%)|圓角半徑 (%)
+Link padding|Vincular márgenes|Lier les marges|Abstände koppeln|Collega margini|Marges koppelen|여백 연결|Vincular margens|联动边距|連動邊距
+Top padding|Margen superior|Marge haute|Abstand oben|Margine alto|Bovenmarge|위쪽 여백|Margem superior|上边距|上邊距
+Bottom padding|Margen inferior|Marge basse|Abstand unten|Margine basso|Ondermarge|아래쪽 여백|Margem inferior|下边距|下邊距
+Left padding|Margen izquierdo|Marge gauche|Abstand links|Margine sinistro|Linkermarge|왼쪽 여백|Margem esquerda|左边距|左邊距
+Right padding|Margen derecho|Marge droite|Abstand rechts|Margine destro|Rechtermarge|오른쪽 여백|Margem direita|右边距|右邊距
+Reset frame|Restablecer marco|Réinitialiser le cadre|Rahmen zurücksetzen|Reimposta cornice|Kader herstellen|프레임 초기화|Redefinir moldura|重置边框|重設外框
+Show webcam|Mostrar cámara|Afficher la webcam|Webcam anzeigen|Mostra webcam|Webcam tonen|웹캠 표시|Mostrar webcam|显示摄像头|顯示攝影機
+Choose a camera recording to overlay on this video.|Elige la grabación de cámara que se superpondrá al vídeo.|Choisissez la vidéo de la caméra à superposer.|Kameravideo zum Einblenden auswählen.|Scegli la registrazione da sovrapporre al video.|Kies een cameraopname voor over deze video.|영상 위에 표시할 카메라 녹화 파일을 선택하세요.|Escolha a gravação da câmera para sobrepor ao vídeo.|选择要叠加在此视频上的摄像头录像。|選擇要疊加在此影片上的攝影機錄影。
+Choose camera video|Elegir vídeo de cámara|Choisir la vidéo de la caméra|Kameravideo wählen|Scegli video della webcam|Cameravideo kiezen|카메라 영상 선택|Escolher vídeo da câmera|选择摄像头视频|選擇攝影機影片
+Mirror horizontally|Reflejar horizontalmente|Miroir horizontal|Horizontal spiegeln|Specchia in orizzontale|Horizontaal spiegelen|좌우 반전|Espelhar na horizontal|水平镜像|水平鏡像
+Shrink during zooms|Reducir al hacer zoom|Réduire pendant les zooms|Beim Zoomen verkleinern|Riduci durante lo zoom|Verkleinen bij zoomen|확대 중 크기 줄이기|Reduzir ao ampliar|缩放时缩小|縮放時縮小
+Position|Posición|Position|Position|Posizione|Positie|위치|Posição|位置|位置
+Drag the camera on the preview or pick a position.|Arrastra la cámara en la vista previa o elige una posición.|Déplacez la caméra dans l’aperçu ou choisissez sa position.|Kamera in der Vorschau ziehen oder Position wählen.|Trascina la webcam sull’anteprima o scegli una posizione.|Sleep de camera in het voorbeeld of kies een positie.|미리보기에서 카메라를 드래그하거나 위치를 선택하세요.|Arraste a câmera na prévia ou escolha uma posição.|在预览中拖动摄像头画面，或选择位置。|在預覽中拖曳攝影機畫面，或選擇位置。
+Size (%)|Tamaño (%)|Taille (%)|Größe (%)|Dimensione (%)|Grootte (%)|크기 (%)|Tamanho (%)|大小 (%)|大小 (%)
+Independent dimensions|Dimensiones independientes|Dimensions indépendantes|Maße einzeln ändern|Dimensioni indipendenti|Losse afmetingen|가로세로 따로 설정|Dimensões independentes|独立调整宽高|分別調整寬高
+Width (%)|Ancho (%)|Largeur (%)|Breite (%)|Larghezza (%)|Breedte (%)|너비 (%)|Largura (%)|宽度 (%)|寬度 (%)
+Height (%)|Alto (%)|Hauteur (%)|Höhe (%)|Altezza (%)|Hoogte (%)|높이 (%)|Altura (%)|高度 (%)|高度 (%)
+Horizontal|Horizontal|Horizontal|Horizontal|Orizzontale|Horizontaal|가로|Horizontal|水平|水平
+Vertical|Vertical|Vertical|Vertikal|Verticale|Verticaal|세로|Vertical|垂直|垂直
+Margin|Margen|Marge|Rand|Margine|Marge|여백|Margem|边距|邊距
+Sync offset|Desfase de sincronía|Décalage de synchro|Zeitversatz|Ritardo di sincronia|Tijdverschuiving|동기화 오프셋|Ajuste de sincronia|同步偏移|同步偏移
+Crop camera|Recortar cámara|Recadrer la webcam|Webcam zuschneiden|Ritaglia webcam|Camera bijsnijden|카메라 자르기|Recortar câmera|裁剪摄像头画面|裁切攝影機畫面
+Remove camera|Quitar cámara|Retirer la webcam|Webcam entfernen|Rimuovi webcam|Camera verwijderen|카메라 제거|Remover câmera|移除摄像头|移除攝影機
+Bold|Negrita|Gras|Fett|Grassetto|Vet|굵게|Negrito|粗体|粗體
+Italic|Cursiva|Italique|Kursiv|Corsivo|Cursief|기울임꼴|Itálico|斜体|斜體
+Underline|Subrayado|Souligné|Unterstrichen|Sottolineato|Onderstrepen|밑줄|Sublinhado|下划线|底線
+Center|Centro|Centre|Mitte|Centro|Midden|가운데|Centro|居中|置中
+Text box radius|Radio del cuadro de texto|Arrondi du bloc de texte|Textrahmenradius|Raggio riquadro|Hoekradius tekstvak|텍스트 상자 반경|Raio da caixa de texto|文本框圆角|文字框圓角
+This video has no source audio.|Este vídeo no tiene audio de origen.|Cette vidéo ne contient pas de son.|Dieses Video hat keinen Originalton.|Il video non ha audio originale.|Deze video heeft geen bronaudio.|원본 영상에 오디오가 없습니다.|Este vídeo não tem áudio de origem.|此视频没有原始音频。|此影片沒有原始音訊。
+Recording audio|Audio de la grabación|Son de l’enregistrement|Aufnahmeton|Audio registrato|Opnamegeluid|녹화 오디오|Áudio da gravação|录制音频|錄製音訊
+Mute this clip|Silenciar este clip|Couper le son du clip|Diesen Clip stummschalten|Silenzia questa clip|Deze clip dempen|이 클립 음소거|Silenciar este clipe|此片段静音|將此片段靜音
+Show waveform|Mostrar forma de onda|Afficher la forme d’onde|Wellenform anzeigen|Mostra forma d’onda|Golfvorm tonen|파형 표시|Mostrar forma de onda|显示波形|顯示波形
+Apply levels to all clips|Aplicar niveles a todos los clips|Appliquer les niveaux à tous les clips|Pegel für alle Clips übernehmen|Applica livelli a tutte le clip|Niveaus op alle clips toepassen|모든 클립에 레벨 적용|Aplicar níveis a todos os clipes|将音量应用于所有片段|將音量套用至所有片段
+Trim start|Recortar inicio|Rogner le début|Anfang kürzen|Taglia inizio|Begin inkorten|시작 부분 자르기|Cortar início|裁剪开头|裁切開頭
+Trim end|Recortar final|Rogner la fin|Ende kürzen|Taglia fine|Einde inkorten|끝부분 자르기|Cortar fim|裁剪结尾|裁切結尾
+Add audio file|Añadir archivo de audio|Ajouter un fichier audio|Audiodatei hinzufügen|Aggiungi file audio|Audiobestand toevoegen|오디오 파일 추가|Adicionar arquivo de áudio|添加音频文件|新增音訊檔案
+Reduce fan and HVAC noise|Reducir ruido de ventilación|Réduire le bruit de ventilation|Lüftergeräusche reduzieren|Riduci rumore delle ventole|Ventilatorgeluid verminderen|팬과 냉난방기 소음 줄이기|Reduzir ruído de ventilação|降低风扇和空调噪音|降低風扇與空調噪音
+Lower audio while I speak|Bajar el audio cuando hablo|Baisser le son quand je parle|Ton beim Sprechen absenken|Abbassa l’audio quando parlo|Geluid verlagen als ik praat|말할 때 다른 소리 줄이기|Baixar o som quando eu falar|说话时降低音量|說話時降低音量
+Lower volume by|Bajar volumen en|Réduction du volume|Absenkung um|Riduci volume di|Volume verlagen met|음량 감소량|Reduzir volume em|音量降低幅度|音量降低幅度
+Uses speech in voice-overs and detached microphone tracks.|Detecta la voz de la narración y las pistas de micrófono separadas.|Détecte la voix off et la parole des pistes micro détachées.|Erkennt Sprache in Kommentaren und getrennten Mikrofonspuren.|Rileva la voce nella narrazione e nelle tracce microfono separate.|Gebruikt spraak uit voice-overs en losse microfoonsporen.|내레이션과 분리된 마이크 트랙의 음성을 감지합니다.|Detecta a voz das narrações e das faixas de microfone separadas.|检测旁白和分离麦克风轨道中的语音。|偵測旁白和分離麥克風音軌中的語音。
+Remove audio|Quitar audio|Retirer le son|Audio entfernen|Rimuovi audio|Audio verwijderen|오디오 제거|Remover áudio|移除音频|移除音訊
+Select an audio clip on the timeline to adjust it.|Selecciona un clip de audio en la línea de tiempo para ajustarlo.|Sélectionnez un clip audio dans la chronologie pour le régler.|Zum Anpassen einen Audioclip auf der Zeitleiste wählen.|Seleziona una clip audio nella timeline per regolarla.|Kies een audioclip op de tijdlijn om deze aan te passen.|조정할 오디오 클립을 타임라인에서 선택하세요.|Selecione um clipe de áudio na linha do tempo para ajustá-lo.|在时间轴上选择要调整的音频片段。|在時間軸選取要調整的音訊片段。
+Choose microphone|Elegir micrófono|Choisir un micro|Mikrofon wählen|Scegli microfono|Microfoon kiezen|마이크 선택|Escolher microfone|选择麦克风|選擇麥克風
+No microphones available.|No hay micrófonos.|Aucun micro disponible.|Kein Mikrofon verfügbar.|Nessun microfono disponibile.|Geen microfoons beschikbaar.|사용 가능한 마이크가 없습니다.|Nenhum microfone disponível.|没有可用的麦克风。|沒有可用的麥克風。
+Refresh microphones|Actualizar micrófonos|Actualiser les micros|Mikrofone aktualisieren|Aggiorna microfoni|Microfoons vernieuwen|마이크 새로 고침|Atualizar microfones|刷新麦克风|重新整理麥克風
+Mic cleanup|Limpieza de micrófono|Nettoyage du micro|Mikrofonfilter|Pulizia microfono|Microfoonfilters|마이크 보정|Limpeza do microfone|麦克风降噪|麥克風降噪
+Applies to the next take. Echo reduction uses only the editor’s playback.|Se aplicará a la próxima toma. La reducción de eco solo usa el sonido del editor.|S’applique à la prochaine prise. La réduction d’écho utilise uniquement le son de l’éditeur.|Gilt ab der nächsten Aufnahme. Echofilter nutzt nur die Editorwiedergabe.|Vale per la prossima ripresa. La riduzione dell’eco usa solo l’audio dell’editor.|Geldt voor de volgende opname. Echo-onderdrukking gebruikt alleen het editorgeluid.|다음 녹음부터 적용됩니다. 에코 감소에는 편집기 재생음만 사용합니다.|Vale para a próxima tomada. A redução de eco usa apenas o som do editor.|应用于下次录音。消除回声仅使用编辑器的播放声音。|套用至下次錄音。消除回音僅使用編輯器播放的聲音。
+Add a layer or select one on the timeline.|Añade una capa o elige una en la línea de tiempo.|Ajoutez un calque ou choisissez-le dans la chronologie.|Ebene hinzufügen oder in der Zeitleiste auswählen.|Aggiungi un livello o selezionalo nella timeline.|Voeg een laag toe of kies er een op de tijdlijn.|레이어를 추가하거나 타임라인에서 선택하세요.|Adicione uma camada ou escolha uma na linha do tempo.|添加图层，或在时间轴中选择一个图层。|新增圖層，或在時間軸選取圖層。
+Replace image|Reemplazar imagen|Remplacer l’image|Bild ersetzen|Sostituisci immagine|Afbeelding vervangen|이미지 교체|Substituir imagem|替换图片|取代圖片
+Up|Arriba|Haut|Oben|Su|Omhoog|위|Acima|向上|向上
+Up right|Arriba derecha|Haut droite|Oben rechts|Alto destra|Rechtsboven|오른쪽 위|Acima à direita|右上|右上
+Down right|Abajo derecha|Bas droite|Unten rechts|Basso destra|Rechtsonder|오른쪽 아래|Abaixo à direita|右下|右下
+Down|Abajo|Bas|Unten|Giù|Omlaag|아래|Abaixo|向下|向下
+Down left|Abajo izquierda|Bas gauche|Unten links|Basso sinistra|Linksonder|왼쪽 아래|Abaixo à esquerda|左下|左下
+Up left|Arriba izquierda|Haut gauche|Oben links|Alto sinistra|Linksboven|왼쪽 위|Acima à esquerda|左上|左上
+Stroke|Trazo|Trait|Strichstärke|Tratto|Lijn|선 굵기|Traço|描边|描邊
+Blur strength|Intensidad del desenfoque|Intensité du flou|Unschärfe|Intensità sfocatura|Vervaagsterkte|흐림 강도|Intensidade do desfoque|模糊强度|模糊強度
+Blur tint|Tinte del desenfoque|Teinte du flou|Unschärfefarbe|Tinta sfocatura|Vervaagkleur|흐림 색조|Cor do desfoque|模糊色调|模糊色調
+Drag this layer on the preview.|Arrastra la capa en la vista previa.|Déplacez le calque dans l’aperçu.|Ebene in der Vorschau ziehen.|Trascina il livello nell’anteprima.|Sleep de laag in het voorbeeld.|미리보기에서 레이어를 드래그하세요.|Arraste a camada na prévia.|在预览中拖动图层。|在預覽中拖曳圖層。
+Remove layer|Quitar capa|Supprimer le calque|Ebene entfernen|Rimuovi livello|Laag verwijderen|레이어 제거|Remover camada|移除图层|移除圖層
+Save your changes?|¿Guardar los cambios?|Enregistrer les modifications ?|Änderungen speichern?|Salvare le modifiche?|Wijzigingen opslaan?|변경 사항을 저장할까요?|Salvar alterações?|保存更改？|儲存變更嗎？
+Your video stays on disk. Save an editable project to keep your cuts, audio and effects.|El vídeo se queda en el disco. Guarda un proyecto editable para conservar los cortes, el audio y los efectos.|La vidéo reste sur le disque. Enregistrez un projet modifiable pour garder vos coupes, sons et effets.|Das Video bleibt gespeichert. Sichere Schnitte, Ton und Effekte in einem bearbeitbaren Projekt.|Il video resta sul disco. Salva un progetto modificabile per conservare tagli, audio ed effetti.|Je video blijft op schijf. Sla een bewerkbaar project op om je montage, audio en effecten te bewaren.|영상 파일은 그대로 유지됩니다. 자르기, 오디오, 효과를 보존하려면 프로젝트를 저장하세요.|O vídeo fica no disco. Salve um projeto editável para manter cortes, áudio e efeitos.|视频仍会保留在磁盘上。保存可编辑项目以保留剪辑、音频和效果。|影片仍會留在磁碟上。儲存可編輯的專案以保留剪輯、音訊和效果。
+Find your original video|Buscar el vídeo original|Retrouver la vidéo d’origine|Originalvideo suchen|Trova il video originale|Originele video zoeken|원본 영상 찾기|Encontrar vídeo original|查找原始视频|尋找原始影片
+Choose the recording that belongs to this project. You can then save a new project with the updated location.|Elige la grabación de este proyecto. Luego guarda un proyecto nuevo con la ubicación actualizada.|Sélectionnez l’enregistrement du projet, puis enregistrez un nouveau projet avec cet emplacement.|Aufnahme für dieses Projekt wählen. Danach ein neues Projekt mit dem aktuellen Speicherort sichern.|Scegli la registrazione del progetto, poi salva un nuovo progetto con il percorso aggiornato.|Kies de opname van dit project. Sla daarna een nieuw project op met de bijgewerkte locatie.|이 프로젝트의 녹화 파일을 선택하세요. 새 위치를 반영한 프로젝트를 저장할 수 있습니다.|Escolha a gravação deste projeto. Depois salve um novo projeto com o local atualizado.|选择此项目对应的录像，然后另存项目以更新文件位置。|選擇此專案對應的錄影，再另存專案以更新檔案位置。
+Locate video|Localizar vídeo|Localiser la vidéo|Video suchen|Trova video|Video zoeken|영상 찾기|Localizar vídeo|定位视频|尋找影片
+Enter a font family or paste a Google Fonts link.|Introduce una familia tipográfica o un enlace de Google Fonts.|Saisissez un nom de police ou collez un lien Google Fonts.|Schriftfamilie eingeben oder Google-Fonts-Link einfügen.|Inserisci il nome del font o incolla un link di Google Fonts.|Voer een lettertype in of plak een Google Fonts-link.|글꼴 이름을 입력하거나 Google Fonts 링크를 붙여넣으세요.|Digite uma família de fontes ou cole um link do Google Fonts.|输入字体名称或粘贴 Google Fonts 链接。|輸入字型名稱或貼上 Google Fonts 連結。
+Download the regular style to this PC for offline use.|Descarga el estilo normal para usarlo sin conexión en este PC.|Téléchargez le style normal pour l’utiliser hors ligne sur ce PC.|Normalschnitt zur Offline-Nutzung auf diesen PC laden.|Scarica lo stile normale su questo PC per l’uso offline.|Download de normale stijl voor offline gebruik op deze pc.|이 PC에 기본 스타일을 다운로드해 오프라인에서 사용하세요.|Baixe o estilo normal para usar neste PC sem conexão.|下载常规字重到本机以供离线使用。|下載標準字重至本機以供離線使用。
+Check the font name or link.|Comprueba el nombre o enlace de la fuente.|Vérifiez le nom ou le lien de la police.|Schriftname oder Link prüfen.|Controlla nome o link del font.|Controleer de naam of link.|글꼴 이름이나 링크를 확인하세요.|Confira o nome ou o link da fonte.|检查字体名称或链接。|請檢查字型名稱或連結。
+Download font|Descargar fuente|Télécharger la police|Schrift laden|Scarica font|Lettertype downloaden|글꼴 다운로드|Baixar fonte|下载字体|下載字型
+Delete the downloaded model?|¿Eliminar el modelo descargado?|Supprimer le modèle téléchargé ?|Geladenes Modell löschen?|Eliminare il modello scaricato?|Gedownload model verwijderen?|다운로드한 모델을 삭제할까요?|Excluir o modelo baixado?|删除已下载的模型？|刪除已下載的模型嗎？
+Remove Whisper Small from this app to free 488 MB. You can download it again. Your captions and other models will stay on this PC.|Elimina Whisper Small para liberar 488 MB. Podrás descargarlo de nuevo. Los subtítulos y otros modelos se conservarán.|Supprimer Whisper Small libère 488 Mo. Vous pourrez le télécharger de nouveau. Sous-titres et autres modèles seront conservés.|Whisper Small löschen und 488 MB freigeben. Ein erneuter Download ist möglich. Untertitel und andere Modelle bleiben erhalten.|Elimina Whisper Small per liberare 488 MB. Potrai riscaricarlo. Sottotitoli e altri modelli resteranno sul PC.|Verwijder Whisper Small om 488 MB vrij te maken. Je kunt het opnieuw downloaden. Ondertitels en andere modellen blijven bewaard.|Whisper Small을 삭제하면 488MB가 확보됩니다. 다시 다운로드할 수 있으며 자막과 다른 모델은 유지됩니다.|Remova o Whisper Small para liberar 488 MB. Você pode baixá-lo novamente. As legendas e outros modelos serão mantidos.|移除 Whisper Small 可释放 488 MB。以后可重新下载。字幕和其他模型会保留。|移除 Whisper Small 可釋放 488 MB。日後可重新下載。字幕和其他模型會保留。
+Back to editor|Volver al editor|Retour au montage|Zurück zum Editor|Torna all’editor|Terug naar editor|편집기로 돌아가기|Voltar ao editor|返回编辑器|返回編輯器
+Editing a recording|Editar una grabación|Monter un enregistrement|Aufnahme bearbeiten|Modificare una registrazione|Een opname bewerken|녹화 편집|Editar uma gravação|编辑录像|編輯錄影
+Trim and cut|Recortar y cortar|Rogner et couper|Kürzen und schneiden|Ritaglia e taglia|Inkorten en knippen|다듬기와 자르기|Aparar e cortar|修剪和剪切|修剪與剪下
+Drag a clip edge to trim. To remove a middle section, split at each end, select the middle piece and press Delete.|Arrastra el borde del clip para recortar. Para quitar una parte central, divide por ambos extremos, selecciona la parte central y pulsa Supr.|Faites glisser un bord pour rogner le clip. Pour retirer un passage, coupez à ses deux extrémités, sélectionnez-le et appuyez sur Suppr.|Zum Kürzen am Cliprand ziehen. Einen Abschnitt an beiden Enden teilen, markieren und Entf drücken.|Trascina un bordo per accorciare la clip. Per rimuovere una parte centrale, taglia alle due estremità, selezionala e premi Canc.|Sleep een cliprand om in te korten. Knip een middenstuk aan beide kanten los, selecteer het en druk op Delete.|클립 가장자리를 드래그해 다듬으세요. 중간 부분은 양 끝에서 분할한 후 선택하고 Delete를 누르세요.|Arraste a borda para aparar. Para remover um trecho, divida nas duas pontas, selecione o trecho e pressione Delete.|拖动片段边缘进行修剪。要移除中间部分，请在两端分割，选中间片段并按 Delete。|拖曳片段邊緣進行修剪。若要移除中段，請在兩端分割，選取中間片段並按 Delete。
+Show the details|Mostrar detalles|Montrer les détails|Details zeigen|Mostra i dettagli|Details tonen|세부 사항 표시|Mostrar detalhes|展示细节|顯示細節
+Add a zoom, then click the preview to set its focus. Drag a camera or annotation anywhere on the preview.|Añade un zoom y haz clic en la vista previa para enfocarlo. Arrastra la cámara o las anotaciones a cualquier lugar.|Ajoutez un zoom et cliquez dans l’aperçu pour le centrer. Déplacez caméra et annotations où vous voulez.|Zoom hinzufügen und zum Fokussieren in die Vorschau klicken. Kamera oder Anmerkung frei verschieben.|Aggiungi uno zoom e fai clic sull’anteprima per centrarlo. Trascina la webcam o le note dove vuoi.|Voeg een zoom toe en klik in het voorbeeld om te richten. Sleep de camera of annotatie naar elke plek.|확대를 추가하고 미리보기를 클릭해 중심을 지정하세요. 카메라와 주석은 원하는 곳으로 드래그할 수 있습니다.|Adicione um zoom e clique na prévia para definir o foco. Arraste a câmera e as anotações para onde quiser.|添加缩放后点击预览设置焦点。可将摄像头画面和标注拖到任意位置。|新增縮放後點選預覽設定焦點。可將攝影機畫面和註解拖曳至任何位置。
+Audio and narration|Audio y narración|Son et voix off|Ton und Kommentar|Audio e narrazione|Audio en voice-over|오디오와 내레이션|Áudio e narração|音频和旁白|音訊與旁白
+Choose a video clip and detach recording audio to edit each track. Record a voice-over over a free passage, then listen and keep or redo the take.|Elige un clip y separa el audio para editar cada pista. Graba la narración en un espacio libre, escúchala y guárdala o repítela.|Choisissez un clip et détachez son audio pour éditer chaque piste. Enregistrez la voix off sur un passage libre, écoutez puis gardez ou refaites la prise.|Clip wählen und Ton trennen, um Spuren einzeln zu bearbeiten. Kommentar in einer Lücke aufnehmen, anhören und behalten oder neu aufnehmen.|Scegli una clip e separa l’audio per modificare le tracce. Registra la voce in uno spazio libero, ascolta e conserva o ripeti la ripresa.|Kies een clip en koppel het geluid los om elk spoor te bewerken. Neem een voice-over op in vrije ruimte, luister en bewaar of herhaal de opname.|클립을 선택하고 오디오를 분리해 트랙별로 편집하세요. 빈 구간에 내레이션을 녹음하고 들어본 후 저장하거나 다시 녹음하세요.|Escolha um clipe e separe o áudio para editar cada faixa. Grave a narração em um trecho livre, ouça e mantenha ou refaça.|选择视频片段并分离录音即可单独编辑各音轨。在空白段录制旁白，试听后保留或重录。|選擇影片片段並分離錄音，就能分別編輯各音軌。在空白段錄製旁白，試聽後保留或重錄。
+Save and share|Guardar y compartir|Enregistrer et partager|Speichern und teilen|Salva e condividi|Opslaan en delen|저장 및 공유|Salvar e compartilhar|保存和分享|儲存與分享
+Ctrl+S saves an editable project. Keep your media files where they are. Ctrl+E exports an MP4 with sound or a silent GIF.|Ctrl+S guarda el proyecto editable. No muevas los archivos. Ctrl+E exporta un MP4 con sonido o un GIF sin sonido.|Ctrl+S enregistre le projet modifiable. Gardez les médias à leur place. Ctrl+E exporte un MP4 sonore ou un GIF muet.|Strg+S speichert das Projekt. Mediendateien am Speicherort lassen. Strg+E exportiert MP4 mit Ton oder GIF ohne Ton.|Ctrl+S salva il progetto modificabile. Non spostare i file. Ctrl+E esporta un MP4 con audio o una GIF senza audio.|Ctrl+S slaat het project op. Laat de media op hun plek. Ctrl+E exporteert een MP4 met geluid of een stille GIF.|Ctrl+S로 편집 가능한 프로젝트를 저장합니다. 미디어 파일은 옮기지 마세요. Ctrl+E로 소리가 있는 MP4 또는 무음 GIF를 내보냅니다.|Ctrl+S salva o projeto editável. Mantenha os arquivos no mesmo local. Ctrl+E exporta um MP4 com som ou um GIF sem som.|按 Ctrl+S 保存可编辑项目。请勿移动媒体文件。按 Ctrl+E 导出带声音的 MP4 或无声 GIF。|按 Ctrl+S 儲存可編輯專案。請勿移動媒體檔案。按 Ctrl+E 匯出有聲 MP4 或無聲 GIF。
+Got it|Entendido|Compris|Verstanden|Ho capito|Begrepen|확인|Entendi|知道了|知道了
+Export GIF…|Exportar GIF…|Exporter en GIF…|GIF exportieren…|Esporta GIF…|GIF exporteren…|GIF 내보내기…|Exportar GIF…|导出 GIF…|匯出 GIF…
+Export MP4…|Exportar MP4…|Exporter en MP4…|MP4 exportieren…|Esporta MP4…|MP4 exporteren…|MP4 내보내기…|Exportar MP4…|导出 MP4…|匯出 MP4…
+Export your edit|Exportar edición|Exporter le montage|Bearbeitung exportieren|Esporta montaggio|Montage exporteren|편집본 내보내기|Exportar edição|导出剪辑|匯出剪輯
+Silent animation|Animación sin sonido|Animation muette|Animation ohne Ton|Animazione muta|Animatie zonder geluid|무음 애니메이션|Animação sem som|无声动画|無聲動畫
+Original size|Tamaño original|Taille d’origine|Originalgröße|Dimensione originale|Originele grootte|원본 크기|Tamanho original|原始大小|原始大小
+H.264 video with AAC audio|Vídeo H.264 con audio AAC|Vidéo H.264 avec son AAC|H.264-Video mit AAC-Ton|Video H.264 con audio AAC|H.264-video met AAC-audio|H.264 영상 및 AAC 오디오|Vídeo H.264 com áudio AAC|H.264 视频和 AAC 音频|H.264 影片與 AAC 音訊
+Source resolution|Resolución original|Résolution d’origine|Quellauflösung|Risoluzione originale|Bronresolutie|원본 해상도|Resolução original|原始分辨率|原始解析度
+Encoding|Codificación|Encodage|Kodierung|Codifica|Codering|인코딩|Codificação|编码|編碼
+Balanced|Equilibrado|Équilibré|Ausgewogen|Bilanciata|Gebalanceerd|균형|Equilibrado|均衡|平衡
+Faster export|Exportación rápida|Export rapide|Schneller Export|Esporta più veloce|Snellere export|빠른 내보내기|Exportação rápida|快速导出|快速匯出
+Best quality|Mejor calidad|Qualité optimale|Beste Qualität|Qualità massima|Beste kwaliteit|최고 화질|Melhor qualidade|最佳画质|最佳畫質
+On video|Sobre el vídeo|Sur la vidéo|Im Video|Sul video|Op video|영상에 표시|No vídeo|嵌入视频|嵌入影片
+SRT file|Archivo SRT|Fichier SRT|SRT-Datei|File SRT|SRT-bestand|SRT 파일|Arquivo SRT|SRT 文件|SRT 檔案
+WebVTT file|Archivo WebVTT|Fichier WebVTT|WebVTT-Datei|File WebVTT|WebVTT-bestand|WebVTT 파일|Arquivo WebVTT|WebVTT 文件|WebVTT 檔案
+Show captions in the Captions panel to put them on the video.|Activa los subtítulos en su panel para mostrarlos en el vídeo.|Activez les sous-titres dans leur panneau pour les afficher sur la vidéo.|Im Untertitelfenster die Anzeige im Video aktivieren.|Attiva i sottotitoli nel pannello per mostrarli nel video.|Schakel ondertitels in het ondertitelpaneel in om ze op de video te tonen.|자막 패널에서 자막 표시를 켜면 영상에 자막이 표시됩니다.|Ative as legendas no painel para exibi-las no vídeo.|在字幕面板中开启显示字幕，即可嵌入视频。|在字幕面板中開啟顯示字幕，即可嵌入影片。
+Suggest zooms on new cursor recordings|Sugerir zooms al grabar el cursor|Suggérer des zooms sur les nouvelles captures du curseur|Zooms bei neuen Aufnahmen mit Mausspur vorschlagen|Suggerisci zoom nelle nuove registrazioni del cursore|Zoom voorstellen bij nieuwe cursoropnamen|새 커서 녹화에 확대 추천|Sugerir zoom em novas gravações do cursor|为新录制的光标轨迹建议缩放|為新錄製的游標軌跡建議縮放
+Reuse saved styles on new recordings|Reutilizar estilos en grabaciones nuevas|Réutiliser les styles pour les nouveaux enregistrements|Gesicherte Stile für neue Aufnahmen nutzen|Riusa stili salvati nelle nuove registrazioni|Stijlen voor nieuwe opnamen hergebruiken|새 녹화에 저장된 스타일 사용|Reutilizar estilos em novas gravações|新录像沿用已保存的样式|新錄影沿用已儲存的樣式
+Remember the frame, motion and export settings when you save or export. Existing projects keep their own settings.|Recuerda el marco, movimiento y exportación al guardar o exportar. Los proyectos existentes conservan sus ajustes.|Mémorise le cadre, le mouvement et l’export à chaque sauvegarde ou export. Les projets existants gardent leurs réglages.|Beim Speichern oder Exportieren Rahmen, Bewegung und Exportoptionen merken. Vorhandene Projekte behalten ihre Einstellungen.|Memorizza cornice, movimento ed esportazione quando salvi o esporti. I progetti esistenti mantengono le loro impostazioni.|Onthoud kader, beweging en export bij opslaan of exporteren. Bestaande projecten houden hun instellingen.|저장하거나 내보낼 때 프레임, 동작, 내보내기 설정을 기억합니다. 기존 프로젝트의 설정은 유지됩니다.|Lembre moldura, movimento e exportação ao salvar ou exportar. Projetos existentes mantêm suas próprias configurações.|保存或导出时记住边框、运动和导出设置。已有项目保留各自的设置。|儲存或匯出時記住外框、動態和匯出設定。現有專案保留各自的設定。
+Press a new key combination. Escape cancels.|Pulsa la nueva combinación. Esc cancela.|Appuyez sur la nouvelle combinaison. Échap pour annuler.|Neue Tastenkombination drücken. Esc bricht ab.|Premi la nuova combinazione. Esc per annullare.|Druk op de nieuwe toetsencombinatie. Esc annuleert.|새 단축키를 누르세요. Esc로 취소합니다.|Pressione a nova combinação. Esc cancela.|按下新的组合键。按 Esc 取消。|按下新的組合鍵。按 Esc 取消。
+Press keys…|Pulsa las teclas…|Appuyez sur les touches…|Tasten drücken…|Premi i tasti…|Druk op toetsen…|키를 누르세요…|Pressione as teclas…|按下按键…|按下按鍵…
+Reset shortcuts|Restablecer atajos|Réinitialiser les raccourcis|Kürzel zurücksetzen|Ripristina scorciatoie|Sneltoetsen herstellen|단축키 초기화|Redefinir atalhos|重置快捷键|重設快速鍵
+Ctrl+O opens a file. Ctrl+S saves. Ctrl+Shift+S saves a copy. Ctrl+E exports. Ctrl+Z and Ctrl+Y undo and redo.|Ctrl+O abre un archivo. Ctrl+S guarda. Ctrl+Shift+S guarda una copia. Ctrl+E exporta. Ctrl+Z deshace y Ctrl+Y rehace.|Ctrl+O ouvre. Ctrl+S enregistre. Ctrl+Maj+S enregistre une copie. Ctrl+E exporte. Ctrl+Z annule et Ctrl+Y rétablit.|Strg+O öffnet. Strg+S speichert. Strg+Umschalt+S speichert eine Kopie. Strg+E exportiert. Strg+Z macht rückgängig, Strg+Y wiederholt.|Ctrl+O apre. Ctrl+S salva. Ctrl+Maiusc+S salva una copia. Ctrl+E esporta. Ctrl+Z annulla e Ctrl+Y ripristina.|Ctrl+O opent. Ctrl+S slaat op. Ctrl+Shift+S bewaart een kopie. Ctrl+E exporteert. Ctrl+Z maakt ongedaan en Ctrl+Y herstelt.|Ctrl+O 열기, Ctrl+S 저장, Ctrl+Shift+S 사본 저장, Ctrl+E 내보내기, Ctrl+Z 실행 취소, Ctrl+Y 다시 실행.|Ctrl+O abre. Ctrl+S salva. Ctrl+Shift+S salva uma cópia. Ctrl+E exporta. Ctrl+Z desfaz e Ctrl+Y refaz.|Ctrl+O 打开，Ctrl+S 保存，Ctrl+Shift+S 另存副本，Ctrl+E 导出，Ctrl+Z 撤销，Ctrl+Y 重做。|Ctrl+O 開啟，Ctrl+S 儲存，Ctrl+Shift+S 另存副本，Ctrl+E 匯出，Ctrl+Z 復原，Ctrl+Y 重做。
+Style presets|Estilos predefinidos|Styles prédéfinis|Stilvorlagen|Stili predefiniti|Stijlvoorinstellingen|스타일 프리셋|Estilos predefinidos|样式预设|樣式預設
+Save the frame, camera placement, cursor, motion, caption style and export options for other recordings.|Guarda el marco, posición de cámara, cursor, movimiento, subtítulos y exportación para otras grabaciones.|Enregistrez cadre, position de la caméra, curseur, mouvement, style de sous-titres et export pour d’autres vidéos.|Rahmen, Kameraposition, Mauszeiger, Bewegung, Untertitelstil und Export für andere Aufnahmen speichern.|Salva cornice, posizione webcam, cursore, movimento, stile sottotitoli ed esportazione per altre registrazioni.|Bewaar kader, camerapositie, cursor, beweging, ondertitelstijl en export voor andere opnamen.|프레임, 카메라 위치, 커서, 동작, 자막 스타일, 내보내기 설정을 다른 녹화에 사용하도록 저장합니다.|Salve moldura, posição da câmera, cursor, movimento, estilo de legenda e opções de exportação para outras gravações.|保存边框、摄像头位置、光标、运动、字幕样式和导出选项，供其他录像使用。|儲存外框、攝影機位置、游標、動態、字幕樣式和匯出選項，供其他錄影使用。
+Preset name|Nombre del estilo|Nom du style|Vorlagenname|Nome preset|Naam voorinstelling|프리셋 이름|Nome da predefinição|预设名称|預設名稱
+Replace preset|Reemplazar estilo|Remplacer le style|Vorlage ersetzen|Sostituisci preset|Voorinstelling vervangen|프리셋 바꾸기|Substituir predefinição|替换预设|取代預設
+Save preset|Guardar estilo|Enregistrer le style|Vorlage speichern|Salva preset|Voorinstelling opslaan|프리셋 저장|Salvar predefinição|保存预设|儲存預設
+Remove preset|Eliminar estilo|Supprimer le style|Vorlage entfernen|Elimina preset|Voorinstelling wissen|프리셋 제거|Remover predefinição|移除预设|移除預設
+Recovered recording|Grabación recuperada|Enregistrement récupéré|Wiederhergestellte Aufnahme|Registrazione recuperata|Herstelde opname|복구된 녹화|Gravação recuperada|已恢复录像|已復原錄影
+Project saved.|Proyecto guardado.|Projet enregistré.|Projekt gespeichert.|Progetto salvato.|Project opgeslagen.|프로젝트가 저장되었습니다.|Projeto salvo.|项目已保存。|已儲存專案。
+This will remove the unsaved screen, camera and audio for this take.|Se perderán la pantalla, la cámara y el audio sin guardar de esta toma.|La capture, la webcam et le son non enregistrés de cette prise seront supprimés.|Ungesicherte Bildschirm-, Kamera- und Tonaufnahmen dieses Durchgangs werden verworfen.|La cattura dello schermo, la webcam e l’audio non salvati di questa ripresa saranno eliminati.|De niet-opgeslagen scherm-, camera- en geluidsopnamen van deze take worden verwijderd.|이번 녹화에서 저장하지 않은 화면, 카메라, 오디오가 삭제됩니다.|A captura, a câmera e o áudio não salvos desta tomada serão descartados.|将丢弃本次尚未保存的屏幕、摄像头和音频录制内容。|將捨棄本次尚未儲存的螢幕、攝影機與音訊錄製內容。
+No displays available.|No hay pantallas disponibles.|Aucun écran disponible.|Keine Bildschirme verfügbar.|Nessuno schermo disponibile.|Geen schermen beschikbaar.|사용 가능한 디스플레이가 없습니다.|Nenhuma tela disponível.|没有可用的显示器。|沒有可用的顯示器。
+No visible windows available.|No hay ventanas visibles.|Aucune fenêtre visible.|Keine sichtbaren Fenster.|Nessuna finestra visibile.|Geen zichtbare vensters.|표시된 창이 없습니다.|Nenhuma janela visível.|没有可见窗口。|沒有可見視窗。
+Choose the device you listen through. This records sound from every app that uses it.|Elige el dispositivo de escucha. Se grabará el sonido de todas las aplicaciones que lo usan.|Choisissez votre sortie audio. Le son de toutes les applications qui l’utilisent sera enregistré.|Wiedergabegerät wählen. Der Ton aller Apps auf diesem Gerät wird aufgenommen.|Scegli il dispositivo di ascolto. Verrà registrato l’audio di tutte le app che lo usano.|Kies je uitvoerapparaat. Alle apps die dit apparaat gebruiken worden opgenomen.|듣고 있는 출력 장치를 선택하세요. 이 장치를 사용하는 모든 앱의 소리가 녹음됩니다.|Escolha a saída de som. O áudio de todos os aplicativos que a usam será gravado.|请选择收听设备。使用该设备的所有应用的声音都会被录制。|請選擇收聽裝置。使用該裝置的所有程式聲音都會被錄製。
+Your microphone is saved as a separate track in the editor.|El micrófono se guarda como pista independiente en el editor.|Le micro est enregistré sur une piste séparée dans l’éditeur.|Der Mikrofonton wird im Editor als eigene Spur gespeichert.|Il microfono viene salvato su una traccia separata nell’editor.|De microfoon wordt als apart spoor in de editor opgeslagen.|마이크 소리는 편집기에서 별도 트랙으로 저장됩니다.|O microfone é salvo em uma faixa separada no editor.|麦克风声音会在编辑器中保存为单独的音轨。|麥克風聲音會在編輯器中儲存為獨立音軌。
+Echo reduction uses the selected system sound device. It stays off when system sound is off.|La reducción de eco usa el sonido del sistema. Si lo desactivas, también se desactiva la reducción de eco.|La réduction d’écho utilise la sortie système choisie. Elle est inactive si le son système est coupé.|Echofilter nutzt die gewählte Systemausgabe. Ohne Systemton bleibt er aus.|La riduzione dell’eco usa l’uscita di sistema selezionata. Resta disattivata senza audio di sistema.|Echo-onderdrukking gebruikt de gekozen systeemuitgang en is uit als systeemgeluid uitstaat.|에코 감소는 선택한 시스템 출력 장치를 사용합니다. 시스템 소리를 끄면 에코 감소도 꺼집니다.|A redução de eco usa a saída de sistema escolhida. Fica desligada se o som do sistema estiver desligado.|消除回声使用所选系统声音设备。关闭系统声音时，回声消除也会关闭。|消除回音使用所選的系統音效裝置。關閉系統音效時，回音消除也會關閉。
+No audio devices found. Connect a device and reopen this menu.|No hay dispositivos de audio. Conecta uno y vuelve a abrir el menú.|Aucun périphérique audio. Branchez-en un et rouvrez le menu.|Kein Audiogerät gefunden. Gerät anschließen und Menü erneut öffnen.|Nessun dispositivo audio. Collegane uno e riapri il menu.|Geen audioapparaten gevonden. Sluit er een aan en heropen dit menu.|오디오 장치를 연결하고 이 메뉴를 다시 여세요.|Nenhum dispositivo de áudio. Conecte um e reabra o menu.|未找到音频设备。请连接后重新打开此菜单。|找不到音訊裝置。請連接後重新開啟此選單。
+Your camera is recorded separately. Drag and resize it over the video in the editor.|La cámara se graba por separado. Muévela o cambia su tamaño en el editor.|La webcam est enregistrée séparément. Déplacez-la ou redimensionnez-la dans l’éditeur.|Die Kamera wird separat aufgenommen. Im Editor verschieben und skalieren.|La webcam viene registrata a parte. Spostala e ridimensionala nell’editor.|De camera wordt apart opgenomen. Verplaats en schaal deze in de editor.|카메라는 별도로 녹화됩니다. 편집기에서 영상 위로 드래그하고 크기를 조절하세요.|A câmera é gravada separadamente. Arraste e redimensione no editor.|摄像头单独录制。可在编辑器中拖动位置并调整大小。|攝影機會分開錄製。可在編輯器中拖曳及調整大小。
+No cameras available. Connect a camera and reopen this menu.|Sin cámaras. Conecta una y vuelve a abrir este menú.|Aucune caméra. Branchez-en une et rouvrez ce menu.|Keine Kamera. Kamera anschließen und Menü erneut öffnen.|Nessuna videocamera. Collegane una e riapri il menu.|Geen camera. Sluit er een aan en heropen dit menu.|카메라를 연결하고 이 메뉴를 다시 여세요.|Nenhuma câmera. Conecte uma e reabra este menu.|没有可用摄像头。连接后请重新打开此菜单。|沒有可用的攝影機。連接後請重新開啟此選單。
+Discard or restart this take|Descartar o reiniciar toma|Abandonner ou recommencer la prise|Aufnahme verwerfen oder neu starten|Scarta o ricomincia|Opname weggooien of herstarten|녹화 버리기 또는 다시 시작|Descartar ou reiniciar gravação|丢弃或重新录制|捨棄或重新錄製
+Show or hide the camera preview|Mostrar u ocultar cámara|Afficher ou masquer l’aperçu caméra|Kameravorschau ein- oder ausblenden|Mostra o nascondi anteprima webcam|Cameravoorbeeld tonen of verbergen|카메라 미리보기 표시 또는 숨기기|Mostrar ou ocultar prévia da câmera|显示或隐藏摄像头预览|顯示或隱藏攝影機預覽
+Connecting to your devices…|Conectando dispositivos…|Connexion aux périphériques…|Geräte werden verbunden…|Connessione ai dispositivi…|Apparaten verbinden…|장치 연결 중…|Conectando dispositivos…|正在连接设备…|正在連接裝置…
+Options, editor and recordings|Opciones, editor y grabaciones|Options, éditeur et enregistrements|Optionen, Editor und Aufnahmen|Opzioni, editor e registrazioni|Opties, editor en opnamen|옵션, 편집기 및 녹화|Opções, editor e gravações|选项、编辑器和录像|選項、編輯器與錄影
+Minimize|Minimizar|Réduire|Minimieren|Riduci|Minimaliseren|최소화|Minimizar|最小化|最小化
+Close Quick Record|Cerrar grabación rápida|Fermer l’enregistrement rapide|Schnellaufnahme schließen|Chiudi registrazione rapida|Snel opnemen sluiten|빠른 녹화 닫기|Fechar gravação rápida|关闭快速录制|關閉快速錄製
+Hide preview|Ocultar vista previa|Masquer l’aperçu|Vorschau ausblenden|Nascondi anteprima|Voorbeeld verbergen|미리보기 숨기기|Ocultar prévia|隐藏预览|隱藏預覽
+Connect nearby zooms|Conectar zooms cercanos|Relier les zooms proches|Nahe Zooms verbinden|Collega zoom vicini|Nabije zooms koppelen|인접한 확대 연결|Conectar zooms próximos|连接相邻缩放|連接相鄰縮放
+Lock zoom focus|Fijar el enfoque|Verrouiller le point de zoom|Zoomfokus sperren|Blocca il punto di zoom|Zoomfocus vergrendelen|확대 초점 고정|Fixar foco do zoom|锁定缩放焦点|鎖定縮放焦點
+Zoom in (ms)|Acercar (ms)|Zoom avant (ms)|Einzoomen (ms)|Ingrandisci (ms)|Inzoomen (ms)|확대 (ms)|Ampliar (ms)|放大 (ms)|放大 (ms)
+Start early (ms)|Adelanto (ms)|Avance (ms)|Vorlauf (ms)|Anticipo (ms)|Eerder starten (ms)|먼저 시작 (ms)|Antecipar (ms)|提前开始 (ms)|提前開始 (ms)
+Zoom out (ms)|Alejar (ms)|Zoom arrière (ms)|Auszoomen (ms)|Riduci (ms)|Uitzoomen (ms)|축소 (ms)|Reduzir (ms)|缩小 (ms)|縮小 (ms)
+Zoom in easing|Curva de acercamiento|Courbe du zoom avant|Kurve beim Einzoomen|Curva di ingrandimento|Inzoomcurve|확대 속도 곡선|Curva de ampliação|放大缓动|放大緩動
+Zoom out easing|Curva de alejamiento|Courbe du zoom arrière|Kurve beim Auszoomen|Curva di riduzione|Uitzoomcurve|축소 속도 곡선|Curva de redução|缩小缓动|縮小緩動
+Connect if within (ms)|Unir si están a menos de (ms)|Relier si l’écart est inférieur à (ms)|Verbinden bis (ms)|Collega entro (ms)|Koppelen binnen (ms)|연결 간격 (ms)|Conectar em até (ms)|连接间隔上限 (ms)|連接間隔上限 (ms)
+Pan duration (ms)|Duración del barrido (ms)|Durée du déplacement (ms)|Schwenkdauer (ms)|Durata panoramica (ms)|Beweegduur (ms)|이동 시간 (ms)|Duração do movimento (ms)|平移时长 (ms)|平移時間 (ms)
+Pan easing|Curva de barrido|Courbe de déplacement|Schwenkkurve|Curva panoramica|Bewegingscurve|이동 속도 곡선|Curva do movimento|平移缓动|平移緩動
+Smoothness|Suavidad|Fluidité|Sanftheit|Fluidità|Vloeiendheid|부드러움|Suavidade|平滑度|平滑度
+Motion blur|Desenfoque de movimiento|Flou de mouvement|Bewegungsunschärfe|Sfocatura movimento|Bewegingsonscherpte|모션 블러|Desfoque de movimento|运动模糊|動態模糊
+Advanced motion|Movimiento avanzado|Mouvement avancé|Erweiterte Bewegung|Movimento avanzato|Geavanceerde beweging|고급 동작|Movimento avançado|高级运动设置|進階動態設定
+Camera stiffness|Rigidez de cámara|Rigidité de la caméra|Kamerasteifigkeit|Rigidità camera|Camerastijfheid|카메라 강성|Rigidez da câmera|镜头刚度|鏡頭剛度
+Camera damping|Amortiguación de cámara|Amortissement caméra|Kameradämpfung|Smorzamento camera|Camerademping|카메라 감쇠|Amortecimento da câmera|镜头阻尼|鏡頭阻尼
+Camera mass|Masa de cámara|Masse de la caméra|Kameramasse|Massa camera|Cameramassa|카메라 질량|Massa da câmera|镜头质量|鏡頭質量
+Shutter fraction|Fracción de obturación|Fraction d’obturation|Verschlussanteil|Frazione otturatore|Sluiterfractie|셔터 비율|Fração de exposição|快门比例|快門比例
+Reset zoom settings|Restablecer zoom|Réinitialiser le zoom|Zoom zurücksetzen|Reimposta zoom|Zoom herstellen|확대 설정 초기화|Redefinir zoom|重置缩放|重設縮放
+Loop cursor motion|Repetir movimiento del cursor|Répéter le mouvement du curseur|Mausbewegung wiederholen|Ripeti movimento cursore|Cursorbeweging herhalen|커서 움직임 반복|Repetir movimento do cursor|循环光标运动|循環游標動作
+Color pointer|Colorear puntero|Colorer le pointeur|Zeiger färben|Colora puntatore|Aanwijzer kleuren|포인터 색상 적용|Colorir ponteiro|为指针着色|為指標著色
+Use custom pointer|Usar puntero personalizado|Pointeur personnalisé|Eigenen Zeiger verwenden|Usa puntatore personalizzato|Eigen aanwijzer gebruiken|사용자 포인터 사용|Usar ponteiro personalizado|使用自定义指针|使用自訂指標
+Pointer size|Tamaño del puntero|Taille du pointeur|Zeigergröße|Dimensione puntatore|Aanwijzergrootte|포인터 크기|Tamanho do ponteiro|指针大小|指標大小
+Precise|Preciso|Précis|Präzise|Preciso|Nauwkeurig|정밀|Preciso|精准|精準
+Fluid|Fluido|Fluide|Fließend|Fluido|Vloeiend|유연|Fluido|流畅|流暢
+Smoothing|Suavizado|Lissage|Glättung|Smussatura|Afvlakking|부드럽게|Suavização|平滑|平滑
+Sway|Balanceo|Oscillation|Schwanken|Oscillazione|Zwaaien|흔들림|Balanço|摆动|擺動
+Spring settings|Ajustes del resorte|Réglages du ressort|Federeinstellungen|Impostazioni molla|Veerinstellingen|스프링 설정|Ajustes da mola|弹簧设置|彈簧設定
+Stiffness|Rigidez|Rigidité|Steifigkeit|Rigidità|Stijfheid|강성|Rigidez|刚度|剛度
+Damping|Amortiguación|Amortissement|Dämpfung|Smorzamento|Demping|감쇠|Amortecimento|阻尼|阻尼
+Mass|Masa|Masse|Masse|Massa|Massa|질량|Massa|质量|質量
+Click effect|Efecto de clic|Effet de clic|Klickeffekt|Effetto clic|Klikeffect|클릭 효과|Efeito de clique|点击效果|點擊效果
+Click color|Color del clic|Couleur du clic|Klickfarbe|Colore clic|Klikkleur|클릭 색상|Cor do clique|点击颜色|點擊顏色
+Opacity|Opacidad|Opacité|Deckkraft|Opacità|Dekking|불투명도|Opacidade|不透明度|不透明度
+Effect duration (ms)|Duración del efecto (ms)|Durée de l’effet (ms)|Effektdauer (ms)|Durata effetto (ms)|Effectduur (ms)|효과 시간 (ms)|Duração do efeito (ms)|效果时长 (ms)|效果時間 (ms)
+Click bounce|Rebote al hacer clic|Rebond au clic|Klicksprung|Rimbalzo al clic|Klikstuiter|클릭 반동|Salto ao clicar|点击回弹|點擊回彈
+Bounce duration (ms)|Duración del rebote (ms)|Durée du rebond (ms)|Sprungdauer (ms)|Durata rimbalzo (ms)|Stuiterduur (ms)|반동 시간 (ms)|Duração do salto (ms)|回弹时长 (ms)|回彈時間 (ms)
+Reset cursor|Restablecer cursor|Réinitialiser le curseur|Zeiger zurücksetzen|Reimposta cursore|Cursor herstellen|커서 초기화|Redefinir cursor|重置光标|重設游標
+Quick add on timeline|Añadir a la línea de tiempo|Ajout rapide sur la chronologie|Schnell zur Zeitleiste hinzufügen|Aggiungi alla timeline|Snel op tijdlijn toevoegen|타임라인에 빠르게 추가|Adicionar à linha do tempo|快速添加到时间轴|快速加入時間軸
+Bottom offset (%)|Distancia inferior (%)|Décalage du bas (%)|Abstand unten (%)|Distanza dal basso (%)|Afstand onder (%)|아래쪽 간격 (%)|Distância inferior (%)|底部偏移 (%)|底部偏移 (%)
+Maximum width (%)|Ancho máximo (%)|Largeur maximale (%)|Maximale Breite (%)|Larghezza massima (%)|Maximumbreedte (%)|최대 너비 (%)|Largura máxima (%)|最大宽度 (%)|最大寬度 (%)
+No animation|Sin animación|Sans animation|Keine Animation|Nessuna animazione|Geen animatie|애니메이션 없음|Sem animação|无动画|無動畫
+Active text|Texto activo|Texte actif|Aktiver Text|Testo attivo|Actieve tekst|현재 텍스트|Texto ativo|当前文字|目前文字
+Other words|Otras palabras|Autres mots|Andere Wörter|Altre parole|Andere woorden|나머지 단어|Outras palavras|其他词语|其他字詞
+Manual focus|Enfoque manual|Mise au point manuelle|Manueller Fokus|Fuoco manuale|Handmatig richten|수동 초점|Foco manual|手动对焦|手動對焦
+Follow cursor|Seguir cursor|Suivre le curseur|Maus folgen|Segui cursore|Cursor volgen|커서 따라가기|Seguir cursor|跟随光标|跟隨游標
+Zoom depth|Nivel de zoom|Niveau de zoom|Zoomstärke|Livello di zoom|Zoomniveau|확대 배율|Nível de zoom|缩放倍数|縮放倍率
+Click the preview to set the zoom center.|Haz clic en la vista previa para centrar el zoom.|Cliquez dans l’aperçu pour centrer le zoom.|Zum Festlegen des Zoomzentrums in die Vorschau klicken.|Fai clic sull’anteprima per centrare lo zoom.|Klik in het voorbeeld om het zoompunt te kiezen.|미리보기를 클릭해 확대 중심을 설정하세요.|Clique na prévia para centralizar o zoom.|点击预览以设置缩放中心。|點選預覽設定縮放中心。
+Horizontal focus|Enfoque horizontal|Position horizontale|Horizontaler Fokus|Fuoco orizzontale|Horizontaal focuspunt|가로 초점|Foco horizontal|水平焦点|水平焦點
+Vertical focus|Enfoque vertical|Position verticale|Vertikaler Fokus|Fuoco verticale|Verticaal focuspunt|세로 초점|Foco vertical|垂直焦点|垂直焦點
+Remove zoom|Quitar zoom|Retirer le zoom|Zoom entfernen|Rimuovi zoom|Zoom verwijderen|확대 제거|Remover zoom|移除缩放|移除縮放
+Add zoom here|Añadir zoom aquí|Ajouter un zoom ici|Hier Zoom einfügen|Aggiungi zoom qui|Hier zoom toevoegen|여기에 확대 추가|Adicionar zoom aqui|在此添加缩放|在此新增縮放
+This video has no separate cursor track. Use Quick record to capture cursor activity.|Este vídeo no tiene pista de cursor independiente. Usa la grabación rápida para capturarla.|Cette vidéo n’a pas de piste de curseur séparée. Utilisez l’enregistrement rapide pour la capturer.|Dieses Video hat keine eigene Mausspur. Nutze die Schnellaufnahme dafür.|Questo video non ha una traccia del cursore. Usa la registrazione rapida per acquisirla.|Deze video heeft geen apart cursorspoor. Gebruik Snel opnemen om de cursor vast te leggen.|이 영상에는 별도 커서 트랙이 없습니다. 빠른 녹화로 커서 움직임을 기록하세요.|Este vídeo não tem uma faixa separada do cursor. Use a gravação rápida para capturá-la.|此视频没有独立的光标轨迹。使用快速录制来捕获光标活动。|此影片沒有獨立的游標軌跡。請用快速錄製擷取游標活動。
+Auto zoom new recordings|Zoom automático en nuevas grabaciones|Zoom auto sur les nouvelles captures|Auto-Zoom bei neuen Aufnahmen|Zoom automatico su nuove registrazioni|Automatische zoom bij nieuwe opnamen|새 녹화 자동 확대|Zoom automático em novas gravações|新录像自动缩放|新錄影自動縮放
+Zoom motion|Movimiento del zoom|Mouvement du zoom|Zoombewegung|Movimento zoom|Zoombeweging|확대 동작|Movimento do zoom|缩放运动|縮放動態
+Show captions|Mostrar subtítulos|Afficher les sous-titres|Untertitel anzeigen|Mostra sottotitoli|Ondertitels tonen|자막 표시|Exibir legendas|显示字幕|顯示字幕
+Add|Añadir|Ajouter|Hinzufügen|Aggiungi|Toevoegen|추가|Adicionar|添加|新增
+Import|Importar|Importer|Importieren|Importa|Importeren|가져오기|Importar|导入|匯入
+Captions saved.|Subtítulos guardados.|Sous-titres enregistrés.|Untertitel gespeichert.|Sottotitoli salvati.|Ondertitels opgeslagen.|자막을 저장했습니다.|Legendas salvas.|字幕已保存。|已儲存字幕。
+Local transcription|Transcripción local|Transcription locale|Lokale Transkription|Trascrizione locale|Lokale transcriptie|로컬 음성 인식|Transcrição local|本地转录|本機轉錄
+Detect language|Detectar idioma|Détecter la langue|Sprache erkennen|Rileva lingua|Taal herkennen|언어 감지|Detectar idioma|检测语言|偵測語言
+Russian|Ruso|Russe|Russisch|Russo|Russisch|러시아어|Russo|俄语|俄文
+Chinese|Chino|Chinois|Chinesisch|Cinese|Chinees|중국어|Chinês|中文|中文
+Japanese|Japonés|Japonais|Japanisch|Giapponese|Japans|일본어|Japonês|日语|日文
+Korean|Coreano|Coréen|Koreanisch|Coreano|Koreaans|한국어|Coreano|韩语|韓文
+Hindi|Hindi|Hindi|Hindi|Hindi|Hindi|힌디어|Hindi|印地语|印地文
+Replaces these captions. Use Undo to restore them.|Sustituye estos subtítulos. Usa Deshacer para recuperarlos.|Remplace ces sous-titres. Utilisez Annuler pour les restaurer.|Ersetzt die Untertitel. Rückgängig stellt sie wieder her.|Sostituisce i sottotitoli. Usa Annulla per ripristinarli.|Vervangt de ondertitels. Gebruik Ongedaan maken voor herstel.|기존 자막을 교체합니다. 실행 취소로 복원할 수 있습니다.|Substitui as legendas. Use Desfazer para recuperá-las.|将替换当前字幕。可使用撤销恢复。|將取代目前字幕。可使用復原還原。
+Whisper runs on this computer. Use an existing model or download one once.|Whisper funciona en este PC. Elige un modelo o descárgalo una vez.|Whisper fonctionne sur ce PC. Choisissez un modèle ou téléchargez-en un une fois.|Whisper läuft lokal. Vorhandenes Modell wählen oder einmal herunterladen.|Whisper funziona su questo PC. Usa un modello esistente o scaricane uno una volta.|Whisper werkt op deze pc. Kies een model of download er eenmalig een.|Whisper는 이 PC에서 실행됩니다. 기존 모델을 선택하거나 한 번 다운로드하세요.|O Whisper roda neste PC. Use um modelo existente ou baixe um uma vez.|Whisper 在本机运行。使用已有模型或下载一次即可。|Whisper 在本機執行。使用現有模型或下載一次即可。
+Choose local model|Elegir modelo local|Choisir un modèle local|Lokales Modell wählen|Scegli modello locale|Lokaal model kiezen|로컬 모델 선택|Escolher modelo local|选择本地模型|選擇本機模型
+Forget the selected file. Keep it on disk and use the default model when available.|Olvida la selección y conserva el archivo. Usa el modelo predeterminado si está disponible.|Oublier le fichier sans l’effacer et utiliser le modèle par défaut si disponible.|Auswahl vergessen, Datei behalten und falls verfügbar Standardmodell nutzen.|Dimentica la selezione, conserva il file e usa il modello predefinito se disponibile.|Vergeet de keuze, bewaar het bestand en gebruik het standaardmodel als dat beschikbaar is.|선택을 해제하되 파일은 유지합니다. 기본 모델이 있으면 사용합니다.|Esqueça a seleção sem apagar o arquivo e use o modelo padrão se disponível.|取消选择但保留磁盘上的文件。如有默认模型则使用它。|取消選取但保留磁碟上的檔案。如有預設模型則使用它。
+Delete downloaded model…|Eliminar modelo descargado…|Supprimer le modèle téléchargé…|Geladenes Modell löschen…|Elimina modello scaricato…|Gedownload model verwijderen…|다운로드한 모델 삭제…|Excluir modelo baixado…|删除已下载的模型…|刪除已下載的模型…
+Caption style|Estilo de subtítulos|Style des sous-titres|Untertitelstil|Stile sottotitoli|Ondertitelstijl|자막 스타일|Estilo da legenda|字幕样式|字幕樣式
+Custom wallpaper|Fondo personalizado|Fond personnalisé|Eigener Hintergrund|Sfondo personalizzato|Eigen achtergrond|사용자 배경|Fundo personalizado|自定义背景|自訂背景
+Fewer wallpapers|Menos fondos|Moins de fonds|Weniger Hintergründe|Meno sfondi|Minder achtergronden|배경 접기|Menos fundos|收起背景|收合背景
+All wallpapers|Todos los fondos|Tous les fonds|Alle Hintergründe|Tutti gli sfondi|Alle achtergronden|모든 배경|Todos os fundos|全部背景|全部背景
+Remove from gallery|Quitar de la galería|Retirer de la galerie|Aus Galerie entfernen|Rimuovi dalla galleria|Uit galerij verwijderen|갤러리에서 제거|Remover da galeria|从图库移除|從圖庫移除
+Automatic · hardware with software fallback|Automático · hardware o software si falla|Auto · matériel, puis logiciel si besoin|Automatisch · Hardware, sonst Software|Auto · hardware o software se necessario|Auto · hardware, anders software|자동 · 하드웨어 우선, 필요 시 소프트웨어|Automático · hardware, senão software|自动 · 优先硬件，失败时使用软件|自動 · 優先使用硬體，失敗時改用軟體
+Software · x264|Software · x264|Logiciel · x264|Software · x264|Software · x264|Software · x264|소프트웨어 · x264|Software · x264|软件 · x264|軟體 · x264
+Save SRT file|Guardar SRT|Enregistrer SRT|SRT speichern|Salva SRT|SRT opslaan|SRT 저장|Salvar SRT|保存 SRT|儲存 SRT
+Save VTT file|Guardar VTT|Enregistrer VTT|VTT speichern|Salva VTT|VTT opslaan|VTT 저장|Salvar VTT|保存 VTT|儲存 VTT
+Add layer|Añadir capa|Ajouter un calque|Ebene einfügen|Aggiungi livello|Laag toevoegen|레이어 추가|Adicionar camada|添加图层|新增圖層
+Soon|En breve|Bientôt|Startet gleich|Tra poco|Zo van start|곧 시작|Em breve|即将开始|即將開始
+Save to|Guardar en|Enregistrer dans|Speichern in|Salva in|Opslaan in|저장 위치|Salvar em|保存到|儲存至
+RES Producer for Windows is a complete Rust rewrite.|RES Producer para Windows se ha reescrito por completo en Rust.|RES Producer pour Windows a été entièrement réécrit en Rust.|RES Producer für Windows wurde vollständig in Rust neu geschrieben.|RES Producer per Windows è stato riscritto interamente in Rust.|RES Producer voor Windows is volledig herschreven in Rust.|Windows용 RES Producer는 Rust로 완전히 새롭게 작성되었습니다.|O RES Producer para Windows foi totalmente reescrito em Rust.|Windows 版 RES Producer 已用 Rust 完全重写。|Windows 版 RES Producer 已用 Rust 完全重寫。
+Stream to YouTube and Twitch together, switch scenes and animate a custom avatar.|Emite en YouTube y Twitch a la vez, cambia de escena y anima tu propio avatar.|Diffusez sur YouTube et Twitch en même temps, changez de scène et animez votre propre avatar.|Streame gleichzeitig auf YouTube und Twitch, wechsle Szenen und animiere deinen eigenen Avatar.|Trasmetti su YouTube e Twitch insieme, cambia scena e anima un avatar personalizzato.|Stream tegelijk naar YouTube en Twitch, wissel van scène en laat je eigen avatar bewegen.|YouTube와 Twitch에 동시 송출하고, 장면을 전환하고, 나만의 아바타를 움직여 보세요.|Transmita no YouTube e na Twitch ao mesmo tempo, troque de cena e anime seu próprio avatar.|同时在 YouTube 和 Twitch 直播，切换场景，让自定义虚拟形象动起来。|同時在 YouTube 和 Twitch 直播，切換場景，讓自訂虛擬形象動起來。
+The app and installer contain no Recordly application code, artwork or language files.|La aplicación y el instalador no incluyen código de la aplicación, gráficos ni archivos de idioma de Recordly.|L’application et le programme d’installation ne contiennent ni code applicatif, ni illustrations, ni fichiers de langue de Recordly.|App und Installationsprogramm enthalten weder Anwendungscode noch Grafiken oder Sprachdateien von Recordly.|L’app e il programma di installazione non includono codice applicativo, grafica o file di lingua di Recordly.|De app en het installatieprogramma bevatten geen applicatiecode, afbeeldingen of taalbestanden van Recordly.|앱과 설치 프로그램에는 Recordly의 애플리케이션 코드, 그래픽, 언어 파일이 포함되어 있지 않습니다.|O aplicativo e o instalador não incluem código do aplicativo, ilustrações ou arquivos de idioma do Recordly.|应用和安装程序均不包含 Recordly 的应用代码、美术素材或语言文件。|應用程式和安裝程式均不包含 Recordly 的應用程式碼、美術素材或語言檔案。
+About and updates|Acerca de y actualizaciones|À propos et mises à jour|Info und Updates|Informazioni e aggiornamenti|Info en updates|정보 및 업데이트|Sobre e atualizações|关于和更新|關於與更新
+Check automatically when idle|Buscar automáticamente en reposo|Vérifier automatiquement au repos|Bei Inaktivität automatisch prüfen|Controlla automaticamente quando inattivo|Automatisch zoeken bij inactiviteit|유휴 상태일 때 자동으로 확인|Verificar automaticamente quando ocioso|空闲时自动检查|閒置時自動檢查
+Include preview releases|Incluir versiones preliminares|Inclure les préversions|Vorabversionen einschließen|Includi versioni di anteprima|Voorlopige versies meenemen|미리 보기 버전 포함|Incluir versões de prévia|包含预览版|包含預覽版
+Check for updates|Buscar actualizaciones|Rechercher des mises à jour|Nach Updates suchen|Controlla aggiornamenti|Op updates controleren|업데이트 확인|Verificar atualizações|检查更新|檢查更新
+Releases|Versiones|Versions|Versionen|Versioni|Versies|출시 버전|Versões|版本列表|版本清單
+Release notes|Notas de la versión|Notes de version|Versionshinweise|Note di rilascio|Versienotities|릴리스 노트|Notas da versão|版本说明|版本資訊
+Installer verified. Close all RES Producer windows before installing.|Instalador verificado. Cierra todas las ventanas de RES Producer antes de instalar.|Installateur vérifié. Fermez toutes les fenêtres de RES Producer avant l’installation.|Installer geprüft. Vor der Installation alle Fenster von RES Producer schließen.|Installer verificato. Chiudi tutte le finestre di RES Producer prima di installare.|Installatiebestand gecontroleerd. Sluit alle vensters van RES Producer vóór de installatie.|설치 파일을 확인했습니다. 설치 전에 RES Producer 창을 모두 닫으세요.|Instalador verificado. Feche todas as janelas do RES Producer antes de instalar.|安装程序已验证。安装前请关闭所有 RES Producer 窗口。|已驗證安裝程式。安裝前請關閉所有 RES Producer 視窗。
+Download installer|Descargar instalador|Télécharger l’installateur|Installer laden|Scarica installer|Installatiebestand downloaden|설치 파일 다운로드|Baixar instalador|下载安装程序|下載安裝程式
+Remind me later|Recordar más tarde|Me le rappeler plus tard|Später erinnern|Ricordamelo dopo|Later herinneren|나중에 알림|Lembrar mais tarde|稍后提醒|稍後提醒
+Skip this version|Omitir esta versión|Ignorer cette version|Diese Version überspringen|Salta questa versione|Deze versie overslaan|이 버전 건너뛰기|Ignorar esta versão|跳过此版本|略過此版本
+No newer compatible installer found.|No se encontró un instalador compatible más reciente.|Aucun installateur compatible plus récent.|Kein neuerer kompatibler Installer gefunden.|Nessun installer compatibile più recente.|Geen nieuwer compatibel installatiebestand gevonden.|호환되는 최신 설치 파일이 없습니다.|Nenhum instalador compatível mais recente.|未找到更新的兼容安装程序。|找不到較新的相容安裝程式。
+Select Off before changing microphone filters.|Selecciona Desactivado antes de cambiar los filtros del micrófono.|Sélectionnez Désactivé avant de modifier les filtres du micro.|Wähle vor dem Ändern der Mikrofonfilter „Aus“.|Seleziona Disattivato prima di modificare i filtri del microfono.|Kies Uit voordat je de microfoonfilters aanpast.|마이크 필터를 변경하기 전에 끄기를 선택하세요.|Selecione Desativado antes de alterar os filtros do microfone.|更改麦克风滤镜前，请先选择“关闭”。|變更麥克風濾鏡前，請先選取「關閉」。
+Echo reduction uses only sound from your selected desktop audio device.|La reducción de eco solo usa el sonido del dispositivo de audio del escritorio seleccionado.|La réduction d’écho utilise uniquement le son du périphérique audio du bureau sélectionné.|Die Echounterdrückung nutzt nur den Ton des ausgewählten Wiedergabegeräts.|La riduzione dell’eco usa solo il suono del dispositivo audio di sistema selezionato.|Echovermindering gebruikt alleen het geluid van het gekozen uitvoerapparaat.|에코 감소에는 선택한 데스크톱 오디오 장치의 소리만 사용됩니다.|A redução de eco usa apenas o som do dispositivo de áudio do sistema selecionado.|回声消除仅使用所选桌面音频设备的声音。|回音消除僅使用所選桌面音訊裝置的聲音。
+Choose a folder you can write to.|Elige una carpeta en la que puedas escribir.|Choisissez un dossier accessible en écriture.|Wähle einen Ordner mit Schreibzugriff.|Scegli una cartella in cui puoi scrivere.|Kies een map waarin je kunt schrijven.|쓰기 권한이 있는 폴더를 선택하세요.|Escolha uma pasta com permissão de gravação.|请选择可写入的文件夹。|請選擇可寫入的資料夾。
+Recording and streaming|Grabando y transmitiendo|Enregistrement et diffusion|Aufnahme und Übertragung|Registrazione e diretta|Opnemen en streamen|녹화 및 스트리밍 중|Gravando e transmitindo|正在录制和直播|正在錄製和直播
+Streaming|Transmitiendo|Diffusion en cours|Liveübertragung|In diretta|Streamen|스트리밍 중|Transmitindo|正在直播|正在直播
+Show controls|Mostrar controles|Afficher les commandes|Steuerung anzeigen|Mostra controlli|Bediening tonen|컨트롤 표시|Mostrar controles|显示控件|顯示控制項
+Stop recording|Detener grabación|Arrêter l’enregistrement|Aufnahme beenden|Interrompi registrazione|Opname stoppen|녹화 중지|Parar gravação|停止录制|停止錄製
+Quit|Salir|Quitter|Beenden|Esci|Afsluiten|종료|Sair|退出|結束
+Merge next|Unir con el siguiente|Fusionner avec la suite|Mit nächstem verbinden|Unisci al successivo|Volgende samenvoegen|다음 자막과 합치기|Unir ao próximo|合并下一条|合併下一則
+Relink audio file|Volver a vincular audio|Relier le fichier audio|Audio neu verknüpfen|Ricollega file audio|Audio opnieuw koppelen|오디오 파일 다시 연결|Revincular arquivo de áudio|重新链接音频文件|重新連結音訊檔
+Updates every clip that uses this file.|Actualiza todos los clips que usan este archivo.|Met à jour tous les clips qui utilisent ce fichier.|Aktualisiert alle Clips, die diese Datei verwenden.|Aggiorna tutte le clip che usano questo file.|Werkt alle clips bij die dit bestand gebruiken.|이 파일을 사용하는 모든 클립이 업데이트됩니다.|Atualiza todos os clipes que usam esse arquivo.|更新使用此文件的所有片段。|更新使用此檔案的所有片段。
+Media relinked. Save a new project to keep this reference.|Contenido vinculado. Guarda un proyecto nuevo para conservar el enlace.|Média relié. Enregistrez un nouveau projet pour garder ce lien.|Medien neu verknüpft. Speichere ein neues Projekt, um die Verknüpfung zu behalten.|File ricollegati. Salva un nuovo progetto per mantenere il collegamento.|Media opnieuw gekoppeld. Sla een nieuw project op om deze koppeling te bewaren.|미디어를 다시 연결했습니다. 이 연결을 유지하려면 새 프로젝트로 저장하세요.|Mídia vinculada novamente. Salve um novo projeto para manter o vínculo.|已重新链接媒体。保存新项目以保留此链接。|已重新連結媒體。請儲存新專案以保留此連結。
+Temporal blur|Desenfoque temporal|Flou temporel|Zeitliche Unschärfe|Sfocatura temporale|Temporele vervaging|시간축 흐림|Desfoque temporal|时间模糊|時間模糊
+Pan threshold (px/s)|Umbral de paneo (px/s)|Seuil du panoramique (px/s)|Schwenkschwelle (px/s)|Soglia panoramica (px/s)|Bewegingsdrempel (px/s)|이동 임계값(px/s)|Limite de movimento (px/s)|平移阈值 (像素/秒)|平移閾值 (像素/秒)
+Zoom threshold (/s)|Umbral de zoom (/s)|Seuil de zoom (/s)|Zoomschwelle (/s)|Soglia dello zoom (/s)|Zoomdrempel (/s)|확대 임계값(/초)|Limite de zoom (/s)|缩放阈值 (每秒)|縮放閾值 (每秒)
+Pan blur (px)|Desenfoque al mover (px)|Flou de déplacement (px)|Schwenkunschärfe (px)|Sfocatura panoramica (px)|Panvervaging (px)|이동 흐림(px)|Desfoque ao mover (px)|平移模糊 (像素)|平移模糊 (像素)
+Zoom blur strength|Intensidad al ampliar|Intensité du flou de zoom|Zoomunschärfe|Intensità sfocatura zoom|Sterkte zoomvervaging|확대 흐림 강도|Intensidade do desfoque de zoom|缩放模糊强度|縮放模糊強度
+Join previous|Unir al anterior|Joindre au précédent|Mit vorigem verbinden|Unisci al precedente|Vorige samenvoegen|이전 클립과 합치기|Unir ao anterior|与上一段合并|與上一段合併
+Join next|Unir al siguiente|Joindre au suivant|Mit nächstem verbinden|Unisci al successivo|Volgende samenvoegen|다음 클립과 합치기|Unir ao próximo|与下一段合并|與下一段合併
+Joining audio|Uniendo audio|Fusion de l’audio|Audio verbinden|Unione audio|Audio samenvoegen|오디오 합치는 중|Unindo áudio|正在合并音频|正在合併音訊
+Clip audio only|Solo audio del clip|Son du clip uniquement|Nur Clip-Audio|Solo audio della clip|Alleen clipgeluid|클립 오디오만|Só áudio do clipe|仅片段音频|僅片段音訊
+Clip muted|Clip silenciado|Clip muet|Clip stumm|Clip silenziata|Clip gedempt|클립 음소거|Clipe silenciado|片段已静音|片段已靜音
+All audio muted|Todo silenciado|Tout le son coupé|Alles stumm|Audio disattivato|Alles gedempt|모든 소리 음소거|Tudo silenciado|所有音频已静音|所有音訊已靜音
+Loading clip…|Cargando clip…|Chargement du clip…|Clip wird geladen…|Caricamento clip…|Clip laden…|클립 로딩 중…|Carregando clipe…|正在加载片段…|正在載入片段…
+Video quality|Calidad de vídeo|Qualité vidéo|Videoqualität|Qualità video|Videokwaliteit|동영상 화질|Qualidade de vídeo|视频质量|影片品質
+Use hardware encoding|Usar codificación por hardware|Encodage matériel|Hardware-Encoding nutzen|Usa codifica hardware|Hardwarecodering gebruiken|하드웨어 인코딩 사용|Usar codificação por hardware|使用硬件编码|使用硬體編碼
+Encoder|Codificador|Encodeur|Encoder|Codificatore|Encoder|인코더|Codificador|编码器|編碼器
+Software H.264|H.264 por software|H.264 logiciel|Software-H.264|H.264 software|Software H.264|소프트웨어 H.264|H.264 por software|软件 H.264|軟體 H.264
+Off|Desactivado|Désactivé|Aus|Disattivato|Uit|끔|Desligado|关闭|關閉
+Volume|Volumen|Volume|Lautstärke|Volume|Volume|음량|Volume|音量|音量
+Built-in|Incluidos|Intégrés|Integriert|Integrati|Ingebouwd|내장|Integrados|内置|內建
+Custom|Personalizado|Personnalisé|Eigene|Personale|Eigen|사용자 지정|Personalizado|自定义|自訂
+Import avatar|Importar avatar|Importer un avatar|Avatar importieren|Importa avatar|Avatar importeren|아바타 가져오기|Importar avatar|导入虚拟形象|匯入虛擬人偶
+Drop a PNG, JPEG or .rbm.png here.|Suelta un PNG, JPEG o .rbm.png aquí.|Déposez un PNG, JPEG ou .rbm.png ici.|PNG, JPEG oder .rbm.png hier ablegen.|Trascina qui un PNG, JPEG o .rbm.png.|Sleep een PNG, JPEG of .rbm.png hierheen.|PNG, JPEG 또는 .rbm.png 파일을 여기에 놓으세요.|Solte um PNG, JPEG ou .rbm.png aqui.|将 PNG、JPEG 或 .rbm.png 拖到此处。|將 PNG、JPEG 或 .rbm.png 拖到這裡。
+Search avatars|Buscar avatares|Rechercher un avatar|Avatare suchen|Cerca avatar|Avatars zoeken|아바타 검색|Buscar avatares|搜索虚拟形象|搜尋虛擬人偶
+No matching avatars.|No hay avatares coincidentes.|Aucun avatar trouvé.|Keine passenden Avatare.|Nessun avatar trovato.|Geen avatars gevonden.|일치하는 아바타가 없습니다.|Nenhum avatar encontrado.|未找到匹配的虚拟形象。|找不到相符的虛擬人偶。
+Use as template|Usar como plantilla|Utiliser comme modèle|Als Vorlage nutzen|Usa come modello|Als sjabloon gebruiken|템플릿으로 사용|Usar como modelo|用作模板|用作範本
+Edit a copy of this character.|Edita una copia de este personaje.|Modifier une copie de ce personnage.|Eine Kopie dieser Figur bearbeiten.|Modifica una copia del personaggio.|Bewerk een kopie van dit personage.|이 캐릭터의 복사본을 편집합니다.|Edite uma cópia deste personagem.|编辑此角色的副本。|編輯此角色的複本。
+Avatar name|Nombre del avatar|Nom de l’avatar|Avatarname|Nome avatar|Avatarnaam|아바타 이름|Nome do avatar|虚拟形象名称|虛擬人偶名稱
+My avatars|Mis avatares|Mes avatars|Meine Avatare|I miei avatar|Mijn avatars|내 아바타|Meus avatares|我的虚拟形象|我的虛擬人偶
+Add to library|Añadir a biblioteca|Ajouter à la collection|Zur Sammlung|Aggiungi alla raccolta|In bibliotheek|보관함에 추가|Adicionar à biblioteca|添加到素材库|加入素材庫
+Added to My avatars.|Se añadió a Mis avatares.|Ajouté à Mes avatars.|Unter „Meine Avatare“ gespeichert.|Salvato in “I miei avatar”.|Toegevoegd aan Mijn avatars.|내 아바타에 추가했습니다.|Adicionado a Meus avatares.|已添加到我的虚拟形象。|已加入我的虛擬人偶。
+Avatar sheet saved.|Hoja de avatar guardada.|Planche d’avatar enregistrée.|Avatarbogen gespeichert.|Tavola avatar salvata.|Avatarblad opgeslagen.|아바타 시트를 저장했습니다.|Folha do avatar salva.|已保存虚拟形象图集。|已儲存虛擬人偶圖集。
+Save as…|Guardar como…|Enregistrer sous…|Speichern unter…|Salva con nome…|Opslaan als…|다른 이름으로 저장…|Salvar como…|另存为…|另存新檔…
+Save a shareable .rbm.png file.|Guarda un .rbm.png para compartir.|Enregistrer un fichier .rbm.png à partager.|Eine .rbm.png-Datei zum Teilen speichern.|Salva un file .rbm.png da condividere.|Sla een .rbm.png op om te delen.|공유할 .rbm.png 파일을 저장합니다.|Salve um arquivo .rbm.png para compartilhar.|保存可分享的 .rbm.png 文件。|儲存可分享的 .rbm.png 檔案。
+Rest|Reposo|Repos|Ruhe|Riposo|Rust|기본|Repouso|静止|靜止
+Speaking|Hablando|Parole|Sprechen|Parlato|Praten|말하기|Falando|说话|說話
+Blink|Parpadeo|Clignement|Blinzeln|Occhi chiusi|Knipperen|눈 깜박임|Piscando|眨眼|眨眼
+Speaking + blink|Hablando + parpadeo|Parole + clignement|Sprechen + Blinzeln|Parlato + occhi chiusi|Praten + knipperen|말하기 + 눈 깜박임|Falando + piscando|说话并眨眼|說話並眨眼
+Choose a pose to replace it. Only Rest is required.|Elige una pose para cambiarla. Solo se necesita Reposo.|Choisissez une pose à remplacer. Seul le repos est requis.|Pose zum Ersetzen auswählen. Nur die Ruhepose ist nötig.|Scegli una posa da sostituire. È richiesta solo quella a riposo.|Kies een pose om te vervangen. Alleen Rust is vereist.|교체할 표정을 선택하세요. 기본 표정만 필수입니다.|Escolha uma pose para substituir. Só Repouso é obrigatório.|选择要替换的表情。仅静止表情为必填项。|選取要替換的表情。僅需提供靜止表情。
+Clear|Borrar|Effacer|Leeren|Cancella|Wissen|지우기|Limpar|清除|清除
+Remove|Quitar|Retirer|Entfernen|Rimuovi|Verwijderen|제거|Remover|移除|移除
+Starting camera|Iniciando cámara|Démarrage caméra|Kamera startet|Avvio videocamera|Camera starten|카메라 시작 중|Iniciando câmera|正在启动摄像头|正在啟動攝影機
+Tracking face|Siguiendo rostro|Suivi du visage|Gesichtsverfolgung|Rilevamento viso|Gezicht volgen|얼굴 추적 중|Rastreando rosto|正在跟踪面部|正在追蹤臉部
+Looking for face|Buscando rostro|Recherche du visage|Gesicht wird gesucht|Ricerca viso|Gezicht zoeken|얼굴 찾는 중|Procurando rosto|正在查找面部|正在尋找臉部
+Tracking unavailable|Seguimiento no disponible|Suivi indisponible|Tracking nicht verfügbar|Rilevamento non disponibile|Volgen niet beschikbaar|추적 불가|Rastreamento indisponível|无法跟踪|無法追蹤
+robot|robot|robot|Roboter|robot|robot|로봇|robô|机器人|機器人
+cat|gato|chat|Katze|gatto|kat|고양이|gato|猫|貓
+red panda|panda rojo|panda roux|Roter Panda|panda rosso|rode panda|레서판다|panda-vermelho|小熊猫|小貓熊
+frog prince|príncipe rana|prince grenouille|Froschkönig|principe ranocchio|kikkerprins|개구리 왕자|príncipe sapo|青蛙王子|青蛙王子
+axolotl|ajolote|axolotl|Axolotl|axolotl|axolotl|아홀로틀|axolote|美西螈|美西螈
+bunny rabbit|conejo|lapin|Kaninchen|coniglio|konijn|토끼|coelho|兔子|兔子
+fox gamer|zorro jugador|renard gamer|Gaming-Fuchs|volpe gamer|gamende vos|게이머 여우|raposa gamer|游戏狐狸|電玩狐狸
+mushroom|seta|champignon|Pilz|fungo|paddenstoel|버섯|cogumelo|蘑菇|蘑菇
+octopus sailor|pulpo marinero|poulpe marin|Matrosenkrake|polpo marinaio|octopusmatroos|문어 선원|polvo marinheiro|章鱼水手|章魚水手
+penguin|pingüino|pingouin|Pinguin|pinguino|pinguïn|펭귄|pinguim|企鹅|企鵝
+dragon|dragón|dragon|Drache|drago|draak|드래곤|dragão|龙|龍
+owl|búho|hibou|Eule|gufo|uil|부엉이|coruja|猫头鹰|貓頭鷹
+retro computer|ordenador retro|ordinateur rétro|Retro-Computer|computer retrò|retrocomputer|레트로 컴퓨터|computador retrô|复古电脑|復古電腦
+cactus|cactus|cactus|Kaktus|cactus|cactus|선인장|cacto|仙人掌|仙人掌
+storm cloud|nube de tormenta|nuage d’orage|Gewitterwolke|nuvola temporalesca|onweerswolk|먹구름|nuvem de tempestade|雷雨云|雷雨雲
+moon wizard|mago lunar|mage lunaire|Mondzauberer|mago lunare|maantovenaar|달의 마법사|mago da lua|月亮巫师|月亮巫師
+sunflower|girasol|tournesol|Sonnenblume|girasole|zonnebloem|해바라기|girassol|向日葵|向日葵
+bubble tea|té de burbujas|thé aux perles|Bubble Tea|bubble tea|bubbelthee|버블티|chá de bolhas|珍珠奶茶|珍珠奶茶
+headphones|auriculares|casque|Kopfhörer|cuffie|hoofdtelefoon|헤드폰|fones de ouvido|耳机|耳機
+skater|patinador|skateur|Skater|skater|skater|스케이터|skatista|滑板少年|滑板少年
+Auto|Auto|Auto|Auto|Auto|Auto|자동|Auto|自动|自動
+Could not open the avatar folder.|No se pudo abrir la carpeta de avatares.|Impossible d’ouvrir le dossier des avatars.|Avatar-Ordner konnte nicht geöffnet werden.|Impossibile aprire la cartella degli avatar.|De avatarmap kon niet worden geopend.|아바타 폴더를 열 수 없습니다.|Não foi possível abrir a pasta de avatares.|无法打开虚拟形象文件夹。|無法開啟虛擬人偶資料夾。
+Choose a PNG or JPEG up to 4096 × 4096 and 16 MB.|Elige un PNG o JPEG de hasta 4096 × 4096 y 16 MB.|Choisissez un PNG ou JPEG de 4096 × 4096 et 16 Mo maximum.|PNG oder JPEG bis 4096 × 4096 und 16 MB wählen.|Scegli un PNG o JPEG fino a 4096 × 4096 e 16 MB.|Kies een PNG of JPEG van maximaal 4096 × 4096 en 16 MB.|4096 × 4096 및 16MB 이하의 PNG 또는 JPEG를 선택하세요.|Escolha um PNG ou JPEG de até 4096 × 4096 e 16 MB.|选择不超过 4096 × 4096 和 16 MB 的 PNG 或 JPEG。|選擇不超過 4096 × 4096 和 16 MB 的 PNG 或 JPEG。
+An .rbm.png avatar must be a 1024 × 1024 PNG with four 512 × 512 poses.|El .rbm.png debe tener 1024 × 1024 con cuatro poses de 512 × 512.|Le PNG .rbm.png doit mesurer 1024 × 1024 avec quatre poses de 512 × 512.|.rbm.png muss ein PNG mit 1024 × 1024 und vier Posen à 512 × 512 sein.|Il file .rbm.png deve essere un PNG di 1024 × 1024 con quattro pose da 512 × 512.|Een .rbm.png is een PNG van 1024 × 1024 met vier poses van 512 × 512.|.rbm.png는 512 × 512 표정 4개가 담긴 1024 × 1024 PNG여야 합니다.|O .rbm.png deve ter 1024 × 1024 com quatro poses de 512 × 512.|.rbm.png 应为 1024 × 1024 PNG，含四个 512 × 512 表情。|.rbm.png 應為 1024 × 1024 PNG，含四個 512 × 512 表情。
+That pose is empty. Choose a visible image.|La pose está vacía. Elige una imagen visible.|Pose vide. Choisissez une image visible.|Diese Pose ist leer. Sichtbares Bild wählen.|La posa è vuota. Scegli un’immagine visibile.|Deze pose is leeg. Kies een zichtbare afbeelding.|빈 표정입니다. 보이는 이미지를 선택하세요.|Pose vazia. Escolha uma imagem visível.|表情为空。请选择可见的图像。|表情為空。請選擇可見的圖片。
+Could not save the avatar. Choose a writable folder.|No se pudo guardar el avatar. Elige una carpeta con permiso de escritura.|Échec de l’enregistrement. Choisissez un dossier accessible en écriture.|Avatar nicht gespeichert. Bitte einen beschreibbaren Ordner wählen.|Impossibile salvare l’avatar. Scegli una cartella scrivibile.|Opslaan mislukt. Kies een map met schrijfrechten.|저장할 수 없습니다. 쓰기 가능한 폴더를 선택하세요.|Não foi possível salvar. Escolha uma pasta com permissão de gravação.|无法保存虚拟形象。请选择可写文件夹。|無法儲存虛擬人偶。請選擇可寫入的資料夾。
+Use Import avatar to load a complete .rbm.png file.|Usa Importar avatar para cargar un .rbm.png completo.|Utilisez Importer un avatar pour ouvrir un .rbm.png complet.|Die ganze .rbm.png über „Avatar importieren“ laden.|Usa Importa avatar per caricare un .rbm.png completo.|Gebruik Avatar importeren voor een volledig .rbm.png-bestand.|전체 .rbm.png 파일을 열려면 ‘아바타 가져오기’를 선택하세요.|Use Importar avatar para carregar um .rbm.png completo.|使用“导入虚拟形象”加载完整的 .rbm.png 文件。|使用「匯入虛擬人偶」載入完整的 .rbm.png 檔案。
+Keep the .rbm.png ending when saving an avatar.|Conserva la extensión .rbm.png al guardar.|Conservez la terminaison .rbm.png lors de l’enregistrement.|Beim Speichern .rbm.png beibehalten.|Mantieni l’estensione .rbm.png al salvataggio.|Behoud de extensie .rbm.png bij het opslaan.|저장할 때 .rbm.png 확장자를 유지하세요.|Mantenha a extensão .rbm.png ao salvar.|保存时保留 .rbm.png 后缀。|儲存時請保留 .rbm.png 副檔名。
+That avatar name is taken. Choose another name.|El nombre ya existe. Elige otro.|Ce nom est déjà pris. Choisissez-en un autre.|Name bereits vergeben. Bitte einen anderen wählen.|Nome già in uso. Scegline un altro.|Deze naam is al in gebruik. Kies een andere.|이미 사용 중인 이름입니다. 다른 이름을 선택하세요.|O nome já está em uso. Escolha outro.|名称已存在。请选择其他名称。|名稱已存在。請選擇其他名稱。
+Avatar format|Formato de avatar|Format d’avatar|Avatarformat|Formato avatar|Avatarformaat|아바타 형식|Formato do avatar|虚拟形象格式|虛擬人偶格式
+Pointer|Puntero|Pointeur|Zeiger|Puntatore|Aanwijzer|포인터|Ponteiro|指针|指標
+Layers|Capas|Calques|Ebenen|Livelli|Lagen|레이어|Camadas|图层|圖層
+Exit focus|Salir del enfoque|Quitter le mode focus|Fokus verlassen|Esci dalla modalità focus|Focus verlaten|집중 모드 종료|Sair do modo foco|退出专注模式|離開專注模式
+Clip|Clip|Clip|Clip|Clip|Fragment|클립|Clipe|片段|片段
+Split|Dividir|Scinder|Teilen|Dividi|Splitsen|분할|Dividir|分割|分割
+Delete|Eliminar|Supprimer|Löschen|Elimina|Verwijderen|삭제|Excluir|删除|刪除
+MP4 video|Vídeo MP4|Vidéo MP4|MP4-Video|Video MP4|MP4-video|MP4 동영상|Vídeo MP4|MP4 视频|MP4 影片
+GIF animation|Animación GIF|Animation GIF|GIF-Animation|Animazione GIF|GIF-animatie|GIF 애니메이션|Animação GIF|GIF 动画|GIF 動畫
+Up to 800 px|Hasta 800 px|Jusqu’à 800 px|Bis zu 800 px|Fino a 800 px|Tot 800 px|최대 800px|Até 800 px|最高 800 像素|最高 800 像素
+Up to 1280 px|Hasta 1280 px|Jusqu’à 1280 px|Bis zu 1280 px|Fino a 1280 px|Tot 1280 px|최대 1280px|Até 1280 px|最高 1280 像素|最高 1280 像素
+H.264 video · no audio tracks|Vídeo H.264 · sin pistas de audio|Vidéo H.264 · sans piste audio|H.264-Video · keine Audiospuren|Video H.264 · nessuna traccia audio|H.264-video · geen audiosporen|H.264 동영상 · 오디오 트랙 없음|Vídeo H.264 · sem faixas de áudio|H.264 视频 · 无音轨|H.264 影片 · 無音軌
+Frame rate|Fotogramas/s|Fréquence d’images|Bildrate|Fotogrammi/s|Beeldsnelheid|프레임 속도|Taxa de quadros|帧率|影格率
+Sound|Sonido|Son|Ton|Audio|Geluid|소리|Som|声音|聲音
+Mic|Micro|Micro|Mikro|Mic|Mic|마이크|Mic|麦克风|麥克風
+Countdown delay|Cuenta atrás|Compte à rebours|Countdown|Conto alla rovescia|Aftellen|카운트다운|Contagem regressiva|倒计时|倒數計時
+Both|Ambos|Les deux|Beides|Entrambi|Beide|둘 다|Ambos|两者|兩者
+Illustrated|Ilustrado|Dessin|Gezeichnet|Disegno|Getekend|일러스트|Ilustrado|插画|插畫
+Live face|Cara en vivo|Visage réel|Live-Gesicht|Volto live|Livegezicht|실제 얼굴|Rosto ao vivo|真人五官|真人五官
+Multiple faces|Varias caras|Plusieurs visages|Mehrere Gesichter|Più volti|Meerdere gezichten|여러 얼굴|Vários rostos|检测到多张脸|偵測到多張臉
+Position features|Ajustar rasgos|Placer les traits|Gesicht anpassen|Posiziona i tratti|Kenmerken plaatsen|눈과 입 위치 조정|Ajustar traços|调整五官位置|調整五官位置
+Portrait motion|Animar retrato|Animer le portrait|Porträt animieren|Anima ritratto|Portret animeren|인물 움직임|Animar retrato|肖像动画|肖像動畫
+Drag or use arrows to move. Drag the corner to resize.|Mueve con el ratón o las flechas. Arrastra la esquina para ajustar el tamaño.|Déplacez à la souris ou avec les flèches. Tirez le coin pour redimensionner.|Mit Maus oder Pfeiltasten bewegen. Zum Skalieren an der Ecke ziehen.|Sposta con il mouse o le frecce. Trascina l’angolo per ridimensionare.|Sleep of gebruik de pijltjestoetsen. Versleep de hoek voor de grootte.|드래그하거나 방향키로 이동하세요. 모서리를 드래그해 크기를 조절하세요.|Mova com o mouse ou as setas. Arraste o canto para redimensionar.|拖动或用方向键移动，拖动角点调整大小。|拖曳或用方向鍵移動，拖曳角點調整大小。
+Left eye|Ojo izquierdo|Œil gauche|Linkes Auge|Occhio sinistro|Linkeroog|왼쪽 눈|Olho esquerdo|左眼|左眼
+Right eye|Ojo derecho|Œil droit|Rechtes Auge|Occhio destro|Rechteroog|오른쪽 눈|Olho direito|右眼|右眼
+Mouth|Boca|Bouche|Mund|Bocca|Mond|입|Boca|嘴巴|嘴巴
+Reset|Restablecer|Réinitialiser|Zurücksetzen|Ripristina|Resetten|초기화|Redefinir|重置|重設
+Done|Listo|Terminé|Fertig|Fine|Klaar|완료|Pronto|完成|完成
+Width|Ancho|Largeur|Breite|Larghezza|Breedte|너비|Largura|宽度|寬度
+Height|Alto|Hauteur|Höhe|Altezza|Hoogte|높이|Altura|高度|高度
+Demo|Demo|Démo|Demo|Demo|Demo|미리보기|Demo|演示|示範
+Back to gallery|Volver a la galería|Retour à la galerie|Zur Galerie|Torna alla galleria|Terug naar galerij|갤러리로 돌아가기|Voltar à galeria|返回图库|返回圖庫
+Start live face|Iniciar cara en vivo|Activer le visage réel|Live-Gesicht starten|Avvia volto live|Livegezicht starten|실제 얼굴 시작|Iniciar rosto ao vivo|启用真人五官|啟用真人五官
+Choose camera|Elegir cámara|Choisir une caméra|Kamera wählen|Scegli la fotocamera|Camera kiezen|카메라 선택|Escolher câmera|选择摄像头|選擇攝影機
+Select a camera for Live face.|Elige una cámara para Cara en vivo.|Choisissez une caméra pour Visage réel.|Kamera für das Live-Gesicht wählen.|Scegli una fotocamera per Volto live.|Kies een camera voor Livegezicht.|실제 얼굴에 쓸 카메라를 선택하세요.|Escolha uma câmera para Rosto ao vivo.|请为真人五官选择摄像头。|請為真人五官選擇攝影機。
+Camera · real eyes and mouth|Cámara · ojos y boca reales|Caméra · yeux et bouche réels|Kamera · echte Augen und Mund|Camera · occhi e bocca reali|Camera · echte ogen en mond|카메라 · 실제 눈과 입|Câmera · olhos e boca reais|摄像头 · 显示真实眼睛和嘴巴|攝影機 · 顯示真實眼睛與嘴巴
+Live face shows your real eyes and mouth.|Cara en vivo muestra tus ojos y boca reales.|Visage réel affiche vos vrais yeux et votre bouche.|Das Live-Gesicht zeigt deine echten Augen und deinen Mund.|Volto live mostra i tuoi occhi e la tua bocca reali.|Livegezicht toont je echte ogen en mond.|실제 얼굴 모드는 실제 눈과 입을 표시합니다.|Rosto ao vivo mostra seus olhos e sua boca reais.|真人五官会显示你的真实眼睛和嘴巴。|真人五官會顯示你的真實眼睛與嘴巴。
+Shows your real eyes and mouth. A camera is required.|Muestra tus ojos y boca reales. Necesitas una cámara.|Montre vos vrais yeux et votre bouche. Caméra requise.|Zeigt deine echten Augen und deinen Mund. Kamera erforderlich.|Mostra gli occhi e la bocca reali. Serve una fotocamera.|Toont je echte ogen en mond. Een camera is vereist.|실제 눈과 입을 보여 줍니다. 카메라가 필요합니다.|Mostra seus olhos e sua boca reais. É preciso ter uma câmera.|显示你的真实眼睛和嘴巴，需要摄像头。|顯示你的真實眼睛與嘴巴，需要攝影機。
+Keep one face in view. Lost tracking restores the drawing.|Mantén una sola cara a la vista. Si se pierde el seguimiento, vuelve el dibujo.|Gardez un seul visage à l’écran. Si le suivi se perd, le dessin revient.|Nur ein Gesicht im Bild halten. Bei Verlust der Erkennung erscheint die Zeichnung.|Inquadra un solo volto. Se il tracciamento si interrompe, torna il disegno.|Houd één gezicht in beeld. Bij verlies van tracking verschijnt de tekening weer.|한 얼굴만 보이게 하세요. 추적이 끊기면 그림으로 돌아갑니다.|Mantenha só um rosto no quadro. Se o rastreio falhar, o desenho volta.|画面中请只留一张脸。跟踪中断时恢复插画。|畫面中請只留一張臉。追蹤中斷時會恢復插畫。
+Only Rest is required.|Solo se requiere Reposo.|Seul le repos est requis.|Nur Ruhe ist nötig.|Serve solo Riposo.|Alleen Rust is vereist.|기본 표정만 필요합니다.|Só Repouso é obrigatório.|只需静止表情。|只需靜止表情。
+Softens speech and turns on aligned portraits.|Suaviza el habla y los giros en retratos alineados.|Adoucit la parole et les rotations des portraits alignés.|Sanftere Mundbewegung und Drehung für ausgerichtete Porträts.|Rende più fluidi il parlato e le rotazioni nei ritratti allineati.|Maakt praten en draaien vloeiender bij uitgelijnde portretten.|정렬된 인물화에서 입과 고개 움직임을 부드럽게 합니다.|Suaviza a fala e os giros em retratos alinhados.|让对齐的肖像说话和转头更自然。|讓對齊的肖像說話和轉頭更自然。
+Live face uses the Rest pose.|Cara en vivo usa la pose de reposo.|Visage réel utilise la pose de repos.|Live-Gesicht nutzt die Ruhepose.|Volto live usa la posa di riposo.|Livegezicht gebruikt de rusthouding.|실제 얼굴 모드는 기본 표정을 사용합니다.|Rosto ao vivo usa a pose de repouso.|真人五官使用静止表情。|真人五官使用靜止表情。
+Background|Fondo|Arrière-plan|Hintergrund|Sfondo|Achtergrond|배경|Fundo|背景|背景
+Transparent|Transparente|Transparent|Transparent|Trasparente|Transparant|투명|Transparente|透明|透明
+Solid color|Color sólido|Couleur unie|Einfarbig|Tinta unita|Effen kleur|단색|Cor sólida|纯色|純色
+Picture|Foto|Photo|Bild|Immagine|Afbeelding|사진|Imagem|图片|圖片
+Custom color|Color personalizado|Couleur personnalisée|Eigene Farbe|Colore personalizzato|Eigen kleur|사용자 지정 색|Cor personalizada|自定义颜色|自訂顏色
+Change picture|Cambiar foto|Changer de photo|Bild ändern|Cambia immagine|Afbeelding wijzigen|사진 변경|Trocar imagem|更换图片|變更圖片
+Drop a PNG or JPEG for the background.|Suelta un PNG o JPEG como fondo.|Déposez un PNG ou JPEG pour le fond.|PNG oder JPEG als Hintergrund ablegen.|Trascina un PNG o JPEG per lo sfondo.|Sleep een PNG of JPEG hier als achtergrond.|배경으로 쓸 PNG 또는 JPEG를 놓으세요.|Solte um PNG ou JPEG para o fundo.|拖入 PNG 或 JPEG 作为背景。|拖入 PNG 或 JPEG 作為背景。
+The screen shows through. Avatar alone uses a dark canvas.|Se ve la pantalla. El avatar solo usa un fondo oscuro.|L’écran reste visible. L’avatar seul a un fond sombre.|Der Bildschirm bleibt sichtbar. Avatar allein hat einen dunklen Hintergrund.|Lo schermo è visibile. L’avatar da solo ha lo sfondo scuro.|Het scherm blijft zichtbaar. Alleen de avatar heeft een donkere achtergrond.|화면이 비칩니다. 아바타만 표시하면 어두운 배경이 됩니다.|A tela fica visível. O avatar sozinho tem fundo escuro.|叠加时透出屏幕，单独显示时使用深色背景。|疊加時可看見螢幕，單獨顯示時使用深色背景。
+Full scene above. The square preview shows the screen overlay.|Arriba, la escena completa. El cuadrado muestra la superposición.|En haut, la scène entière. Le carré montre la superposition.|Oben die ganze Szene. Das Quadrat zeigt die Einblendung.|Sopra, la scena intera. Il quadrato mostra la sovrimpressione.|Boven staat de hele scène. Het vierkant toont de overlay.|위에는 전체 장면이 보이고 정사각형에는 화면 오버레이가 보입니다.|Acima, a cena inteira. O quadrado mostra a sobreposição.|上方为完整场景，方形预览为屏幕叠加效果。|上方為完整場景，方形預覽為螢幕疊加效果。
+Choose a regular PNG or JPEG for the background.|Elige un PNG o JPEG normal para el fondo.|Choisissez un fichier PNG ou JPEG standard pour le fond.|Wähle ein normales PNG oder JPEG als Hintergrund.|Scegli un normale PNG o JPEG per lo sfondo.|Kies een gewone PNG of JPEG als achtergrond.|배경에는 일반 PNG 또는 JPEG를 선택하세요.|Escolha um PNG ou JPEG comum para o fundo.|请选择普通 PNG 或 JPEG 作为背景。|請選取一般 PNG 或 JPEG 作為背景。
+Choose a visible background image.|Elige una imagen de fondo visible.|Choisissez un fond visible.|Wähle ein sichtbares Hintergrundbild.|Scegli un’immagine di sfondo visibile.|Kies een zichtbare achtergrond.|투명하지 않은 배경 사진을 선택하세요.|Escolha uma imagem de fundo visível.|请选择可见的背景图片。|請選取可見的背景圖片。
+Save creator guide (PDF, English)…|Guardar guía de creación (PDF, inglés)…|Enregistrer le guide (PDF en anglais)…|Anleitung speichern (PDF, Englisch)…|Salva la guida (PDF in inglese)…|Handleiding opslaan (PDF, Engels)…|제작 가이드 저장 (PDF, 영어)…|Salvar guia de criação (PDF em inglês)…|保存创作指南（英文 PDF）…|儲存製作指南（英文 PDF）…
+Avatar guide saved.|Guía de avatares guardada.|Guide des avatars enregistré.|Avatar-Anleitung gespeichert.|Guida agli avatar salvata.|Avatarhandleiding opgeslagen.|아바타 가이드를 저장했습니다.|Guia de avatares salvo.|虚拟形象指南已保存。|已儲存虛擬人偶指南。
+Keep the .pdf ending when saving the guide.|Mantén la extensión .pdf al guardar la guía.|Conservez l’extension .pdf du guide.|Die Dateiendung .pdf beibehalten.|Mantieni l’estensione .pdf per la guida.|Behoud de extensie .pdf van de gids.|가이드의 .pdf 확장자를 유지하세요.|Mantenha a extensão .pdf ao salvar o guia.|保存指南时请保留 .pdf 后缀。|儲存指南時請保留 .pdf 副檔名。
+Could not save the guide. Choose a writable folder.|No se pudo guardar la guía. Elige una carpeta con permiso de escritura.|Enregistrement impossible. Choisissez un dossier accessible en écriture.|Speichern fehlgeschlagen. Beschreibbaren Ordner wählen.|Salvataggio non riuscito. Scegli una cartella scrivibile.|Opslaan mislukt. Kies een beschrijfbare map.|저장하지 못했습니다. 쓰기 가능한 폴더를 선택하세요.|Não foi possível salvar o guia. Escolha uma pasta gravável.|无法保存指南。请选择可写文件夹。|無法儲存指南。請選擇可寫入的資料夾。
+Add zoom|Añadir zoom|Ajouter un zoom|Zoom hinzufügen|Aggiungi zoom|Zoom toevoegen|확대 추가|Adicionar zoom|添加缩放|新增縮放
+Annotation|Anotación|Annotation|Anmerkung|Annotazione|Annotatie|주석|Anotação|标注|註解
+Arrow|Flecha|Flèche|Pfeil|Freccia|Pijl|화살표|Seta|箭头|箭頭
+Arrow color|Color de flecha|Couleur de la flèche|Pfeilfarbe|Colore freccia|Pijlkleur|화살표 색|Cor da seta|箭头颜色|箭頭顏色
+Audio|Audio|Audio|Audio|Audio|Audio|오디오|Áudio|音频|音訊
+Background opacity|Opacidad del fondo|Opacité du fond|Hintergrunddeckkraft|Opacità sfondo|Dekking achtergrond|배경 불투명도|Opacidade do fundo|背景不透明度|背景不透明度
+Blur|Desenfoque|Flou|Unschärfe|Sfocatura|Vervaging|흐림|Desfoque|模糊|模糊
+Blur samples|Muestras de desenfoque|Échantillons de flou|Unschärfe-Samples|Campioni sfocatura|Vervagingsstappen|흐림 샘플|Amostras de desfoque|模糊采样|模糊取樣
+Box radius|Radio del recuadro|Rayon du cadre|Eckenradius|Raggio riquadro|Hoekstraal kader|상자 모서리 반경|Raio da caixa|框圆角半径|方框圓角半徑
+Cancel|Cancelar|Annuler|Abbrechen|Annulla|Annuleren|취소|Cancelar|取消|取消
+Caption|Subtítulo|Sous-titre|Untertitel|Sottotitolo|Ondertitel|자막|Legenda|字幕|字幕
+Captions|Subtítulos|Sous-titres|Untertitel|Sottotitoli|Ondertitels|자막|Legendas|字幕|字幕
+Classic|Clásico|Classique|Klassisch|Classico|Klassiek|클래식|Clássico|经典|經典
+Clear model|Quitar modelo|Retirer le modèle|Modell abwählen|Deseleziona modello|Selectie wissen|모델 선택 해제|Limpar modelo|清除模型|清除模型
+Close|Cerrar|Fermer|Schließen|Chiudi|Sluiten|닫기|Fechar|关闭|關閉
+Color|Color|Couleur|Farbe|Colore|Kleur|색상|Cor|颜色|顏色
+Crop video|Recortar imagen|Recadrer la vidéo|Video zuschneiden|Ritaglia video|Video bijsnijden|화면 자르기|Recortar vídeo|裁剪画面|裁切影片
+Cursor|Cursor|Curseur|Mauszeiger|Cursore|Aanwijzer|커서|Cursor|光标|游標
+Customize|Personalizar|Personnaliser|Anpassen|Personalizza|Aanpassen|사용자 지정|Personalizar|自定义|自訂
+Delete model|Eliminar modelo|Supprimer le modèle|Modell löschen|Elimina modello|Model verwijderen|모델 삭제|Excluir modelo|删除模型|刪除模型
+Discard changes|Descartar cambios|Annuler les modifications|Änderungen verwerfen|Ignora modifiche|Wijzigingen verwerpen|변경 사항 취소|Descartar alterações|放弃更改|捨棄變更
+Dot|Punto|Point|Punkt|Punto|Stip|점|Ponto|圆点|圓點
+Download model|Descargar modelo|Télécharger le modèle|Modell laden|Scarica modello|Model downloaden|모델 다운로드|Baixar modelo|下载模型|下載模型
+Echo|Eco|Écho|Echo|Eco|Echo|메아리|Eco|回声|回聲
+Editor|Editor|Éditeur|Editor|Editor|Editor|편집기|Editor|编辑器|編輯器
+Effect size|Tamaño del efecto|Taille de l’effet|Effektgröße|Dimensione effetto|Effectgrootte|효과 크기|Tamanho do efeito|效果大小|效果大小
+End|Fin|Fin|Ende|Fine|Einde|끝|Fim|结束|結束
+Export|Exportar|Exporter|Exportieren|Esporta|Exporteren|내보내기|Exportar|导出|匯出
+Export complete|Exportación completa|Export terminé|Export abgeschlossen|Esportazione completata|Export voltooid|내보내기 완료|Exportação concluída|导出完成|匯出完成
+Fade|Fundido|Fondu|Überblenden|Dissolvenza|Vervagen|페이드|Esmaecer|淡化|淡化
+Font size|Tamaño de letra|Taille du texte|Schriftgröße|Dimensione testo|Tekengrootte|글자 크기|Tamanho da fonte|字号|字級
+Frame|Marco|Cadre|Rahmen|Cornice|Kader|프레임|Moldura|边框|外框
+Frames|Fotogramas|Images|Einzelbilder|Fotogrammi|Beelden|프레임|Quadros|帧|影格
+Generate captions|Generar subtítulos|Créer les sous-titres|Untertitel erstellen|Genera sottotitoli|Ondertitels maken|자막 생성|Gerar legendas|生成字幕|產生字幕
+Glide|Deslizar|Glisser|Gleiten|Scorri|Glijden|활주|Deslizar|滑动|滑動
+Gradient|Degradado|Dégradé|Verlauf|Sfumatura|Kleurverloop|그라데이션|Gradiente|渐变|漸層
+Image|Imagen|Image|Bild|Immagine|Afbeelding|이미지|Imagem|图片|圖片
+Keyboard shortcuts|Atajos de teclado|Raccourcis clavier|Tastenkürzel|Scorciatoie da tastiera|Sneltoetsen|단축키|Atalhos de teclado|键盘快捷键|鍵盤快速鍵
+Language|Idioma|Langue|Sprache|Lingua|Taal|언어|Idioma|语言|語言
+Left|Izquierda|Gauche|Links|Sinistra|Links|왼쪽|Esquerda|左|左
+Linear|Lineal|Linéaire|Linear|Lineare|Lineair|선형|Linear|线性|線性
+Loop animation|Repetir animación|Animation en boucle|Animation wiederholen|Ripeti animazione|Animatie herhalen|애니메이션 반복|Repetir animação|循环动画|循環動畫
+Microphone|Micrófono|Microphone|Mikrofon|Microfono|Microfoon|마이크|Microfone|麦克风|麥克風
+Minimal|Minimalista|Minimal|Minimal|Minimale|Minimaal|미니멀|Minimalista|极简|極簡
+Mute|Silenciar|Couper le son|Stummschalten|Disattiva audio|Dempen|음소거|Silenciar|静音|靜音
+No delay|Sin retraso|Sans délai|Ohne Verzögerung|Nessun ritardo|Geen vertraging|지연 없음|Sem atraso|无延迟|無延遲
+None|Ninguno|Aucun|Keine|Nessuno|Geen|없음|Nenhum|无|無
+Normalize|Normalizar|Normaliser|Normalisieren|Normalizza|Normaliseren|정규화|Normalizar|标准化|正規化
+Open|Abrir|Ouvrir|Öffnen|Apri|Openen|열기|Abrir|打开|開啟
+Open project|Abrir proyecto|Ouvrir un projet|Projekt öffnen|Apri progetto|Project openen|프로젝트 열기|Abrir projeto|打开项目|開啟專案
+Padding|Margen interior|Marge intérieure|Innenabstand|Spazio interno|Binnenmarge|안쪽 여백|Margem interna|内边距|內距
+Pause|Pausar|Pause|Pause|Pausa|Pauzeren|일시 정지|Pausar|暂停|暫停
+Paused|En pausa|En pause|Pausiert|In pausa|Gepauzeerd|일시 정지됨|Em pausa|已暂停|已暫停
+Pop|Aparecer|Surgir|Aufpoppen|Comparsa|Opkomen|팝업|Saltar|弹出|彈出
+Preview|Vista previa|Aperçu|Vorschau|Anteprima|Voorbeeld|미리 보기|Prévia|预览|預覽
+Preview volume|Volumen de prueba|Volume de l’aperçu|Vorschaulautstärke|Volume anteprima|Voorbeeldvolume|미리 보기 음량|Volume da prévia|预览音量|預覽音量
+Record|Grabar|Enregistrer|Aufnehmen|Registra|Opnemen|녹화|Gravar|录制|錄製
+Redo|Rehacer|Rétablir|Wiederholen|Ripristina|Opnieuw|다시 실행|Refazer|重做|重做
+Rendering frames|Procesando fotogramas|Rendu des images|Bilder rendern|Rendering fotogrammi|Beelden renderen|프레임 렌더링 중|Renderizando quadros|正在渲染帧|正在算繪影格
+Resume|Reanudar|Reprendre|Fortsetzen|Riprendi|Hervatten|계속|Retomar|继续|繼續
+Right|Derecha|Droite|Rechts|Destra|Rechts|오른쪽|Direita|右|右
+Ripple|Ondas|Ondulation|Wellen|Onde|Rimpeling|물결|Ondulação|涟漪|漣漪
+Rise|Ascender|Monter|Aufsteigen|Salita|Stijgen|상승|Subir|升起|上升
+Roundness|Redondeo|Arrondi|Rundung|Arrotondamento|Afronding|둥글기|Arredondamento|圆角|圓角
+Rows|Filas|Lignes|Zeilen|Righe|Rijen|행|Linhas|行数|列數
+Save|Guardar|Enregistrer|Speichern|Salva|Opslaan|저장|Salvar|保存|儲存
+Save project|Guardar proyecto|Enregistrer le projet|Projekt speichern|Salva progetto|Project opslaan|프로젝트 저장|Salvar projeto|保存项目|儲存專案
+Screen|Pantalla|Écran|Bildschirm|Schermo|Scherm|화면|Tela|屏幕|螢幕
+Shadow|Sombra|Ombre|Schatten|Ombra|Schaduw|그림자|Sombra|阴影|陰影
+Show cursor|Mostrar cursor|Afficher le curseur|Mauszeiger zeigen|Mostra cursore|Aanwijzer tonen|커서 표시|Mostrar cursor|显示光标|顯示游標
+Show in folder|Mostrar en carpeta|Afficher dans le dossier|Im Ordner anzeigen|Mostra nella cartella|Tonen in map|폴더에서 보기|Mostrar na pasta|在文件夹中显示|在資料夾中顯示
+Smooth|Suave|Doux|Sanft|Morbido|Vloeiend|부드럽게|Suave|平滑|平滑
+Snappy|Ágil|Vif|Direkt|Scattante|Vlot|빠르게|Ágil|轻快|俐落
+Source|Original|Source|Quelle|Originale|Bron|원본|Original|原始|原始
+Spotlight|Foco|Projecteur|Spotlicht|Riflettore|Spotlicht|스포트라이트|Holofote|聚光灯|聚光燈
+Start|Iniciar|Démarrer|Starten|Avvia|Starten|시작|Iniciar|开始|開始
+Stop|Detener|Arrêter|Stopp|Ferma|Stoppen|중지|Parar|停止|停止
+Text|Texto|Texte|Text|Testo|Tekst|텍스트|Texto|文字|文字
+Text color|Color de texto|Couleur du texte|Textfarbe|Colore testo|Tekstkleur|글자 색|Cor do texto|文字颜色|文字顏色
+Try again|Reintentar|Réessayer|Erneut versuchen|Riprova|Opnieuw proberen|다시 시도|Tentar de novo|重试|再試一次
+Undo|Deshacer|Annuler|Rückgängig|Annulla|Ongedaan maken|실행 취소|Desfazer|撤销|復原
+Update available|Actualización disponible|Mise à jour disponible|Update verfügbar|Aggiornamento disponibile|Update beschikbaar|업데이트 있음|Atualização disponível|有可用更新|有可用更新
+Updates|Actualizaciones|Mises à jour|Updates|Aggiornamenti|Updates|업데이트|Atualizações|更新|更新
+Webcam|Cámara web|Webcam|Webcam|Webcam|Webcam|웹캠|Webcam|网络摄像头|網路攝影機
+Windows|Ventanas|Fenêtres|Fenster|Finestre|Vensters|창|Janelas|窗口|視窗
+Zoom|Zoom|Zoom|Zoom|Zoom|Zoom|확대|Zoom|缩放|縮放
+Pearl|Perla|Perle|Perle|Perla|Parel|진주|Pérola|珍珠白|珍珠白
+Ink|Tinta|Encre|Tinte|Inchiostro|Inkt|잉크|Tinta|墨黑|墨黑
+Coral|Coral|Corail|Koralle|Corallo|Koraal|산호|Coral|珊瑚红|珊瑚紅
+Edit lexicon|Editar léxico|Modifier le lexique|Wortliste bearbeiten|Modifica lessico|Woordenlijst bewerken|용어 편집|Editar léxico|编辑词表|編輯詞彙表
+Check file|Verificar archivo|Vérifier le fichier|Datei prüfen|Verifica file|Bestand controleren|파일 확인|Verificar arquivo|检查文件|檢查檔案
+Reopen the app to apply edits.|Vuelve a abrir la aplicación para aplicar los cambios.|Relancez l’application après modification.|Zum Übernehmen die App neu öffnen.|Riapri l’app per applicare le modifiche.|Open de app opnieuw om wijzigingen toe te passen.|변경하려면 앱을 다시 여세요.|Reabra o aplicativo para aplicar as alterações.|重新打开应用以应用更改。|重新開啟程式以套用變更。
+License|Licencia|Licence|Lizenz|Licenza|Licentie|라이선스|Licença|许可证|授權條款
+Source code|Código fuente|Code source|Quellcode|Codice sorgente|Broncode|소스 코드|Código-fonte|源代码|原始碼
+Entries|Entradas|Entrées|Einträge|Voci|Items|항목|Entradas|条目|項目
+Finishing video|Finalizando el vídeo|Finalisation de la vidéo|Video wird fertiggestellt|Completamento del video|Video afronden|동영상 마무리 중|Finalizando o vídeo|正在完成视频|正在完成影片
+Preparing export|Preparando la exportación|Préparation de l’export|Export wird vorbereitet|Preparazione dell’esportazione|Export voorbereiden|내보내기 준비 중|Preparando a exportação|正在准备导出|正在準備匯出
+Retrying with software encoding|Reintentando con codificación por software|Nouvel essai avec l’encodage logiciel|Neuer Versuch mit Software-Encoding|Nuovo tentativo con codifica software|Opnieuw proberen met softwarecodering|소프트웨어 인코딩으로 다시 시도 중|Tentando novamente com codificação por software|正在用软件编码重试|正在以軟體編碼重試
+Saving export|Guardando la exportación|Enregistrement de l’export|Export wird gespeichert|Salvataggio del file esportato|Export opslaan|내보낸 파일 저장 중|Salvando a exportação|正在保存导出文件|正在儲存匯出檔
+Finding font|Buscando la fuente|Recherche de la police|Schriftart wird gesucht|Ricerca del carattere|Lettertype zoeken|글꼴 찾는 중|Procurando a fonte|正在查找字体|正在尋找字型
+Downloading font|Descargando la fuente|Téléchargement de la police|Schriftart wird heruntergeladen|Scaricamento del carattere|Lettertype downloaden|글꼴 다운로드 중|Baixando a fonte|正在下载字体|正在下載字型
+Checking font|Comprobando la fuente|Vérification de la police|Schriftart wird geprüft|Verifica del carattere|Lettertype controleren|글꼴 확인 중|Verificando a fonte|正在检查字体|正在檢查字型
+Downloading Whisper Small|Descargando Whisper Small|Téléchargement de Whisper Small|Whisper Small wird heruntergeladen|Scaricamento di Whisper Small|Whisper Small downloaden|Whisper Small 다운로드 중|Baixando o Whisper Small|正在下载 Whisper Small|正在下載 Whisper Small
+Checking downloaded model|Comprobando el modelo descargado|Vérification du modèle téléchargé|Heruntergeladenes Modell wird geprüft|Verifica del modello scaricato|Gedownload model controleren|다운로드한 모델 확인 중|Verificando o modelo baixado|正在检查下载的模型|正在檢查下載的模型
+Connecting to the model host|Conectando al servidor del modelo|Connexion au serveur du modèle|Verbindung zum Modellserver wird hergestellt|Connessione al server del modello|Verbinden met de modelserver|모델 서버에 연결 중|Conectando ao servidor do modelo|正在连接模型服务器|正在連線至模型伺服器
+Preparing speech|Preparando el audio de voz|Préparation de la piste vocale|Sprache wird vorbereitet|Preparazione del parlato|Spraak voorbereiden|음성 준비 중|Preparando a fala|正在准备语音|正在準備語音
+Timing captions|Sincronizando los subtítulos|Synchronisation des sous-titres|Untertitel werden synchronisiert|Sincronizzazione dei sottotitoli|Ondertitels synchroniseren|자막 시간 조정 중|Sincronizando as legendas|正在同步字幕|正在同步字幕
+Opening media|Abriendo el archivo multimedia|Ouverture du média|Mediendatei wird geöffnet|Apertura del contenuto multimediale|Media openen|미디어 여는 중|Abrindo a mídia|正在打开媒体|正在開啟媒體
+Recovering video|Recuperando el vídeo|Récupération de la vidéo|Video wird wiederhergestellt|Recupero del video|Video herstellen|동영상 복구 중|Recuperando o vídeo|正在恢复视频|正在復原影片
+Recovering screen video|Recuperando la grabación de pantalla|Récupération de l’enregistrement d’écran|Bildschirmaufnahme wird wiederhergestellt|Recupero della registrazione dello schermo|Schermopname herstellen|화면 녹화 복구 중|Recuperando a gravação da tela|正在恢复屏幕录制|正在復原螢幕錄影
+Recovering camera|Recuperando la grabación de la cámara|Récupération de la vidéo de la caméra|Kameraaufnahme wird wiederhergestellt|Recupero della ripresa della videocamera|Cameraopname herstellen|카메라 녹화 복구 중|Recuperando a gravação da câmera|正在恢复摄像头录像|正在復原攝影機錄影
+Recovering audio|Recuperando el audio|Récupération de l’audio|Audio wird wiederhergestellt|Recupero dell’audio|Audio herstellen|오디오 복구 중|Recuperando o áudio|正在恢复音频|正在復原音訊
+Recovering pointer|Recuperando el puntero|Récupération du pointeur|Mauszeiger wird wiederhergestellt|Recupero del puntatore|Muisaanwijzer herstellen|포인터 복구 중|Recuperando o ponteiro|正在恢复指针|正在復原指標
+Saving recovered files|Guardando los archivos recuperados|Enregistrement des fichiers récupérés|Wiederhergestellte Dateien werden gespeichert|Salvataggio dei file recuperati|Herstelde bestanden opslaan|복구한 파일 저장 중|Salvando os arquivos recuperados|正在保存恢复的文件|正在儲存復原的檔案
+Checking for updates|Buscando actualizaciones|Recherche de mises à jour|Suche nach Updates|Ricerca di aggiornamenti|Controleren op updates|업데이트 확인 중|Verificando atualizações|正在检查更新|正在檢查更新
+Downloading installer|Descargando el instalador|Téléchargement du programme d’installation|Installationsprogramm wird heruntergeladen|Download del programma di installazione|Installatieprogramma downloaden|설치 프로그램 다운로드 중|Baixando o instalador|正在下载安装程序|正在下載安裝程式
+Transcribing on this computer|Transcribiendo en este equipo|Transcription sur cet ordinateur|Transkription auf diesem Computer|Trascrizione su questo computer|Transcriberen op deze computer|이 컴퓨터에서 받아쓰기 중|Transcrevendo neste computador|正在本机上转录|正在本機轉錄
+Loading speech model|Cargando el modelo de voz|Chargement du modèle vocal|Sprachmodell wird geladen|Caricamento del modello vocale|Spraakmodel laden|음성 모델 로드 중|Carregando o modelo de fala|正在加载语音模型|正在載入語音模型

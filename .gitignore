@@ -14,6 +14,7 @@ dist-ssr
 *.local
 
 # Editor directories and files
+/.codegraph/
 .vscode/*
 !.vscode/extensions.json
 .idea
@@ -34,6 +35,11 @@ vite.config.js
 vite.config.d.ts
 
 # Native capture build artifacts
+/studio/target/
+/target/
+/tools/windows-x64/
+electron/native/bin/win32-*/recordbyme-studio.exe
+electron/native/bin/win32-*/studio-notices.txt
 electron/native/wgc-capture/build/
 electron/native/cursor-monitor/build/
 electron/native/gpu-export-probe/build/
