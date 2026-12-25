@@ -13,9 +13,8 @@ use std::{
 use time::{OffsetDateTime, format_description::well_known::Rfc3339};
 
 type Result<T> = std::result::Result<T, String>;
-const RELEASES: &str = "https://api.github.com/repos/cplymill/recordbyme/releases?per_page=50";
-pub const PAGE: &str = "https://github.com/cplymill/recordbyme/releases";
-const NEWS: &str = "https://raw.githubusercontent.com/cplymill/recordbyme/HEAD/announcements.json";
+pub const REPOSITORY: &str = env!("CARGO_PKG_REPOSITORY");
+pub const PAGE: &str = concat!(env!("CARGO_PKG_REPOSITORY"), "/releases");
 const LIMIT: u64 = 550_000_000;
 #[derive(Clone, Debug)]
 pub struct Release {
@@ -164,14 +163,19 @@ fn json(url: &str, limit: u64, check: &impl Fn() -> Result<()>) -> Result<Value>
     serde_json::from_slice(&bytes).map_err(|_| "Unexpected update response.".into())
 }
 pub fn check(previews: bool, editor: bool, check: impl Fn() -> Result<()>) -> Result<Catalog> {
-    let released = json(RELEASES, 4_000_000, &check)?;
+    let repo = REPOSITORY
+        .strip_prefix("https://github.com/")
+        .ok_or("Invalid GitHub repository.")?;
+    let url = format!("https://api.github.com/repos/{repo}/releases?per_page=50");
+    let released = json(&url, 4_000_000, &check)?;
     let releases = releases(&released, previews)?;
     let notices = if std::env::var("RECORDLY_ANNOUNCEMENTS_URL")
         .is_ok_and(|v| v.eq_ignore_ascii_case("off"))
     {
         vec![]
     } else {
-        json(NEWS, 1_000_000, &check)
+        let url = format!("https://raw.githubusercontent.com/{repo}/HEAD/announcements.json");
+        json(&url, 1_000_000, &check)
             .map(|data| notices(&data, editor, OffsetDateTime::now_utc()))
             .unwrap_or_default()
     };
@@ -234,10 +238,12 @@ mod tests {
                 .name
                 .starts_with("RecordByMe-")
         );
-        let asset = &item["assets"][0];
-        let new: Value =
-            serde_json::from_str(&asset.to_string().replace("RecordByMe-", "RESProducer-"))
-                .unwrap();
+        let mut new = item["assets"][0].clone();
+        new["name"] = json!("RESProducer-9.0.0-windows-x64.exe");
+        // Exercise the canonical download URL independently of the parser.
+        new["browser_download_url"] = json!(
+            "https://github.com/cplymill/RES-Producer/releases/download/v9.0.0/RESProducer-9.0.0-windows-x64.exe"
+        );
         item["assets"].as_array_mut().unwrap().push(new);
         assert_eq!(
             parse_release(&item, &current, false).unwrap().name,

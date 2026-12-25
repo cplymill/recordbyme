@@ -112,7 +112,7 @@ jobs:
 
             name "Record By Me"
             desc "Open-source screen recorder and editor"
-            homepage "https://github.com/cplymill/recordbyme"
+            homepage "https://github.com/__REPO__"
 
             app "Record By Me.app"
           end

@@ -56,7 +56,7 @@ Edit [`announcements.json`](../../announcements.json) on the fork's default bran
 			},
 			"action": {
 				"label": "See what changed",
-				"url": "https://github.com/cplymill/recordbyme/releases"
+				"url": "https://github.com/cplymill/RES-Producer/releases"
 			}
 		},
 		{

@@ -1,12 +1,14 @@
 # Your first recording in RES Producer
 
-This guide covers the **Windows 2.x preview**. For the previous desktop version, see the [Record By Me 1.x guide](https://github.com/cplymill/recordbyme/blob/81a96258def6ffb3d8fb5edc42bec0f9a783ee8e/docs/using-record-by-me.md).
+This guide covers the **Windows 2.x preview**. For the previous desktop version, see the [Record By Me 1.x guide](https://github.com/cplymill/RES-Producer/blob/81a96258def6ffb3d8fb5edc42bec0f9a783ee8e/docs/using-record-by-me.md).
 
 Run the **RES Producer** Windows x64 installer once. The **RES Producer** folder in the Start menu has three shortcuts to the same application.
 
 - **RES Producer** opens Studio. Use it for a finished picture with a camera, [built-in or custom avatar](avatar-v1.md) or custom scenes, and for [YouTube and Twitch streaming](studio.md).
 - **Quick Record** opens a floating toolbar. Choose this when you want to adjust the camera, pointer, system sound and microphone separately after recording.
 - **Video Editor** opens your projects and recordings. You can also drop a video or project file on this window.
+
+**Upgrading from Preview 7 or earlier?** Download the [Windows installer](https://github.com/cplymill/RES-Producer/releases/tag/v2.0.0-preview.8) and run it once. Earlier versions check the old repository address. After upgrading, open **Settings → About and updates** and turn on **Include preview releases** to see future previews.
 
 The installer updates earlier native previews in place. Your older desktop installation and recordings can stay in place. Settings for the native preview are separate. It can reuse your existing recordings folder and recent projects.
 
@@ -86,4 +88,4 @@ For a missing soundtrack or voice-over, select an affected audio clip and choose
 
 - Listen to the original MP4, the same moment in the editor, and the export. Note which version first develops the problem and whether the delay grows over time.
 - Check the selected Windows devices and meters, clip mute and volume, background reduction and whether the voice-over was kept. Restore missing companion files to their original location.
-- For a repeatable issue, include the app version, Windows build, recording source and preview/export results in a [bug report](https://github.com/cplymill/recordbyme/issues/new?template=bug_report.yml). Leave out keys, personal footage and private paths.
+- For a repeatable issue, include the app version, Windows build, recording source and preview/export results in a [bug report](https://github.com/cplymill/RES-Producer/issues/new?template=bug_report.yml). Leave out keys, personal footage and private paths.

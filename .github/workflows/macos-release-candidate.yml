@@ -40,8 +40,8 @@ jobs:
         run: |
           set -euo pipefail
 
-          if [[ "${GITHUB_REPOSITORY,,}" != "cplymill/recordbyme" ]]; then
-            echo "This workflow may run only in cplymill/recordbyme."
+          if [[ "${GITHUB_REPOSITORY,,}" != "cplymill/res-producer" ]]; then
+            echo "This workflow may run only in cplymill/RES-Producer."
             exit 1
           fi
 

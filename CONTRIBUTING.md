@@ -1,6 +1,6 @@
 # Contributing to RES Producer
 
-File bugs and feature requests in this fork. Include the app version and, for recording issues, whether the problem occurs in the original recording, editor preview, or export. [RES Producer issues](https://github.com/cplymill/recordbyme/issues)
+File bugs and feature requests in this fork. Include the app version and, for recording issues, whether the problem occurs in the original recording, editor preview, or export. [RES Producer issues](https://github.com/cplymill/RES-Producer/issues)
 
 ## Develop on Windows
 
@@ -19,7 +19,7 @@ For a recording or export change, describe the source, Windows version and resul
 
 Changes to the older Electron client still use its Node.js 22 environment and separate compatibility checks. Those commands are `npm ci`, `npx tsc --noEmit`, `npm run lint`, `npm run i18n:check` and `npm test`.
 
-Push the topic branch and open a PR against the default branch of [cplymill/recordbyme](https://github.com/cplymill/recordbyme). Check the base repository when GitHub suggests the original Recordly project.
+Push the topic branch and open a PR against the default branch of [cplymill/RES-Producer](https://github.com/cplymill/RES-Producer). Check the base repository when GitHub suggests the original Recordly project.
 
 ## Website and screenshots
 

@@ -231,7 +231,7 @@ impl Updates {
         ui.small("Repository history · Recordly © 2026 webadderall and contributors · OpenScreen © 2025 Siddharth Vaddem");
         ui.small("Modified December 25, 2026 · AGPL-3.0-only · No warranty");
         ui.horizontal_wrapped(|ui| {
-            ui.hyperlink_to(tr("Source code"), "https://github.com/cplymill/recordbyme");
+            ui.hyperlink_to(tr("Source code"), feed::REPOSITORY);
         });
         ui.collapsing(tr("License"), |ui| {
             egui::ScrollArea::vertical()

@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://cplymill.github.io/recordbyme/">Product tour</a> ·
+  <a href="https://cplymill.github.io/RES-Producer/">Product tour</a> ·
   <a href="docs/using-record-by-me.md">First recording</a> ·
   <a href="docs/studio.md">Streaming guide</a> ·
   <a href="docs/avatar-v1.md">Make an avatar</a> ·
@@ -18,9 +18,9 @@
 
 **A complete Rust rewrite of the Windows app and installer.** Record a screen, edit your take, or stream to YouTube and Twitch at the same time. You can keep a local MP4 while live, switch to a break clip with its own sound, and put a webcam or animated avatar anywhere in the picture.
 
-**[Download Preview 7 for Windows x64](https://github.com/cplymill/recordbyme/releases/download/v2.0.0-preview.7/RESProducer-2.0.0-preview.7-windows-x64.exe)** · [Release notes and SHA-256](https://github.com/cplymill/recordbyme/releases/tag/v2.0.0-preview.7) · [Rust source ZIP](https://github.com/cplymill/recordbyme/releases/download/v2.0.0-preview.7/RESProducer-2.0.0-preview.7-source.zip)
+**[Download Preview 8 for Windows x64](https://github.com/cplymill/RES-Producer/releases/download/v2.0.0-preview.8/RESProducer-2.0.0-preview.8-windows-x64.exe)** · [Release notes and SHA-256](https://github.com/cplymill/RES-Producer/releases/tag/v2.0.0-preview.8) · [Rust source ZIP](https://github.com/cplymill/RES-Producer/releases/download/v2.0.0-preview.8/RESProducer-2.0.0-preview.8-source.zip)
 
-> This 52.5 MB preview installer is unsigned. Install it once for all three tools. For the previous desktop app, see [Record By Me 1.x releases](https://github.com/cplymill/recordbyme/releases/tag/v1.6.0) and the [1.x user guide](https://github.com/cplymill/recordbyme/blob/81a96258def6ffb3d8fb5edc42bec0f9a783ee8e/docs/using-record-by-me.md).
+> The 52.5 MB installer is unsigned and includes all three tools. **Using Preview 7 or earlier?** Run the Preview 8 installer once to reconnect update checks to the renamed repository. For the previous desktop app, see [Record By Me 1.x releases](https://github.com/cplymill/RES-Producer/releases/tag/v1.6.0) and the [1.x user guide](https://github.com/cplymill/RES-Producer/blob/81a96258def6ffb3d8fb5edc42bec0f9a783ee8e/docs/using-record-by-me.md).
 
 [![RES Producer Studio showing a sunset with Orbit in the lower left, the audio mixer, five scenes and two streaming destinations](docs/media/native-studio.png)](docs/media/native-studio.png)
 

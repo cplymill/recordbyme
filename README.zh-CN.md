@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://cplymill.github.io/recordbyme/">产品导览</a> ·
+  <a href="https://cplymill.github.io/RES-Producer/">产品导览</a> ·
   <a href="docs/using-record-by-me.md">首次录制</a> ·
   <a href="docs/studio.md">直播指南</a> ·
   <a href="docs/avatar-v1.md">制作虚拟形象</a> ·
@@ -18,9 +18,9 @@
 
 **Windows 应用和安装程序已用 Rust 完全重写。** 你可以录制屏幕、剪辑视频，也可以同时在 YouTube 和 Twitch 直播。直播时可在本地保留一份 MP4，切换到自带音频的休息视频，或把摄像头画面和虚拟形象放到画面的任意位置。
 
-**[下载 Windows x64 版 Preview 7](https://github.com/cplymill/recordbyme/releases/download/v2.0.0-preview.7/RESProducer-2.0.0-preview.7-windows-x64.exe)** · [发行说明和 SHA-256](https://github.com/cplymill/recordbyme/releases/tag/v2.0.0-preview.7) · [Rust 源码 ZIP](https://github.com/cplymill/recordbyme/releases/download/v2.0.0-preview.7/RESProducer-2.0.0-preview.7-source.zip)
+**[下载 Windows x64 版 Preview 8](https://github.com/cplymill/RES-Producer/releases/download/v2.0.0-preview.8/RESProducer-2.0.0-preview.8-windows-x64.exe)** · [发行说明和 SHA-256](https://github.com/cplymill/RES-Producer/releases/tag/v2.0.0-preview.8) · [Rust 源码 ZIP](https://github.com/cplymill/RES-Producer/releases/download/v2.0.0-preview.8/RESProducer-2.0.0-preview.8-source.zip)
 
-> 此预览版安装程序（52.5 MB）未经数字签名。安装一次即可使用全部三个工具。旧版桌面应用请参阅 [Record By Me 1.x 版本](https://github.com/cplymill/recordbyme/releases/tag/v1.6.0)和 [1.x 使用指南（英文）](https://github.com/cplymill/recordbyme/blob/81a96258def6ffb3d8fb5edc42bec0f9a783ee8e/docs/using-record-by-me.md)。
+> 此安装程序（52.5 MB）未经数字签名，包含全部三个工具。**正在使用 Preview 7 或更早的预览版？** 请手动安装一次 Preview 8，以便从改名后的仓库检查更新。旧版桌面应用请参阅 [Record By Me 1.x 版本](https://github.com/cplymill/RES-Producer/releases/tag/v1.6.0)和 [1.x 使用指南（英文）](https://github.com/cplymill/RES-Producer/blob/81a96258def6ffb3d8fb5edc42bec0f9a783ee8e/docs/using-record-by-me.md)。
 
 [![工作室预览中的落日和左下角的 Orbit，右侧有混音器和两个直播平台，下方有五个场景](docs/media/native-studio.png)](docs/media/native-studio.png)
 
