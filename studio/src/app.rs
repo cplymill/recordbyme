@@ -93,6 +93,8 @@ pub struct Studio {
     pub draft: Secret,
     pub remember: bool,
     pub test: bool,
+    pub record_with_stream: bool,
+    pub end_recording: bool,
     pub dialog: Option<Dialog>,
     pub return_to_live: bool,
     pub dialog_error: Option<&'static str>,
@@ -165,6 +167,8 @@ impl Studio {
             draft: Secret::default(),
             remember: false,
             test: false,
+            record_with_stream: false,
+            end_recording: false,
             dialog: None,
             return_to_live: false,
             dialog_error: None,
@@ -207,7 +211,11 @@ impl Studio {
                 let dest = &self.destinations[service as usize - 1];
                 self.remember = dest.saved;
             }
-            Dialog::Live => self.test = false,
+            Dialog::Live => {
+                self.test = false;
+                self.record_with_stream = false;
+            }
+            Dialog::Stop => self.end_recording = self.engine.program.cards.stop_recording,
             _ => {}
         }
         self.dialog = Some(dialog);
@@ -358,7 +366,26 @@ impl Studio {
         }
     }
 
+    pub fn begin_ending(&mut self) {
+        self.monitor = None;
+        self.last_preview = None;
+        self.engine.play_outro(self.end_recording);
+    }
+
+    pub fn cancel_ending(&mut self) {
+        self.monitor = None;
+        self.last_preview = None;
+        self.engine.cancel_ending();
+    }
+
     pub fn choose_scene(&mut self, scene: Scene) {
+        if self.engine.ending().is_some() {
+            return;
+        }
+        if scene == Scene::Ending && self.engine.streaming() {
+            self.show(Dialog::Stop);
+            return;
+        }
         if scene.needs_screen() && self.engine.program.screen.get().is_none() {
             self.show(Dialog::Screen);
         } else if scene.needs_camera() && self.engine.program.camera.get().is_none() {
@@ -461,6 +488,7 @@ impl Studio {
             }
         }
         let scene = self.engine.program.scene;
+        self.engine.program.ending_message = style::tr("Thanks for watching!");
         self.engine.sync();
         if scene != self.engine.program.scene {
             self.last_preview = None;
@@ -520,7 +548,7 @@ impl Studio {
     }
 
     fn shortcuts(&mut self, ctx: &Context) {
-        if self.dialog.is_some() || self.closing {
+        if self.dialog.is_some() || self.closing || self.engine.ending().is_some() {
             return;
         }
         self.prompter.check_shortcut(ctx);
@@ -530,7 +558,7 @@ impl Studio {
         if self.focus && ctx.input_mut(|input| input.consume_key(Modifiers::NONE, Key::Escape)) {
             self.focus = false;
         }
-        for (i, key) in [Key::F1, Key::F2, Key::F3, Key::F4, Key::F5]
+        for (i, key) in [Key::F1, Key::F2, Key::F3, Key::F4, Key::F5, Key::F6]
             .iter()
             .enumerate()
         {
@@ -565,7 +593,11 @@ impl eframe::App for Studio {
         };
         match self.tray.poll(frame, status) {
             Some(crate::tray::Action::StopRecording) => self.engine.stop_recording(),
-            Some(crate::tray::Action::EndStream) if !self.closing => self.show(Dialog::Stop),
+            Some(crate::tray::Action::EndStream)
+                if !self.closing && self.engine.ending().is_none() =>
+            {
+                self.show(Dialog::Stop)
+            }
             _ => {}
         }
         match self.parent.as_ref().map(Receiver::try_recv) {
@@ -591,6 +623,9 @@ impl eframe::App for Studio {
             }
         }
         self.poll();
+        if self.dialog == Some(Dialog::Stop) && !self.engine.streaming() {
+            self.dialog = None;
+        }
         if self.engine.active() {
             self.outline.clear()
         } else {

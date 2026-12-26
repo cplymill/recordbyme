@@ -34,6 +34,7 @@ type Result<T> = std::result::Result<T, &'static str>;
 #[derive(Default)]
 pub struct Progress {
     pub cancel: AtomicBool,
+    draining: AtomicBool,
     pub sent: AtomicU64,
     pub retrying: AtomicBool,
     #[cfg(test)]
@@ -43,6 +44,14 @@ pub struct Progress {
 impl Progress {
     pub fn stopped(&self) -> bool {
         self.cancel.load(Ordering::Acquire)
+    }
+    /// Existing senders drain to the encoder boundary. Pending attempts
+    /// and retries must never connect again during a graceful sign-off.
+    pub fn finish(&self) {
+        self.draining.store(true, Ordering::Release);
+    }
+    pub fn stopping(&self) -> bool {
+        self.stopped() || self.draining.load(Ordering::Acquire)
     }
     pub fn stop(&self) {
         self.cancel.store(true, Ordering::Release);
@@ -64,13 +73,24 @@ impl Broadcast {
             self.key.push_str("?bandwidthtest=true");
         }
         for attempt in 0..=2 {
-            if progress.stopped() {
+            if progress.stopping() {
                 return Ok(());
             }
             let result = self.connect(q, hub, progress);
             hub.remove(self.platform as usize);
             if progress.stopped() {
                 return Ok(());
+            }
+            if progress.stopping() {
+                // A failed final write on an established connection is still
+                // a real error. Never retry an intentional shutdown.
+                return if progress.sent.load(Ordering::Relaxed) > 0
+                    && !progress.retrying.load(Ordering::Acquire)
+                {
+                    result
+                } else {
+                    Ok(())
+                };
             }
             if result.is_ok()
                 || result == Err(DENIED)
@@ -81,7 +101,7 @@ impl Broadcast {
             }
             progress.retrying.store(true, Ordering::Release);
             for _ in 0..(10 << attempt) {
-                if progress.stopped() {
+                if progress.stopping() {
                     return Ok(());
                 }
                 std::thread::sleep(Duration::from_millis(100));
@@ -106,7 +126,7 @@ impl Broadcast {
         let tcp = (host, 443)
             .to_socket_addrs()
             .map_err(|_| CONNECT)?
-            .take_while(|_| !progress.stopped() && start.elapsed() < Duration::from_secs(10))
+            .take_while(|_| !progress.stopping() && start.elapsed() < Duration::from_secs(10))
             .find_map(|addr| TcpStream::connect_timeout(&addr, TIMEOUT).ok())
             .ok_or(CONNECT)?;
         tcp.set_read_timeout(Some(TIMEOUT)).map_err(|_| CONNECT)?;
@@ -133,7 +153,7 @@ impl Broadcast {
         io.write_all(&hs.generate_outbound_p0_and_p1().map_err(|_| CONNECT)?)
             .map_err(|_| CONNECT)?;
         let input = loop {
-            if progress.stopped() || start.elapsed() > TIMEOUT * 3 {
+            if progress.stopping() || start.elapsed() > TIMEOUT * 3 {
                 return Err(CONNECT);
             }
             let n = io.read(&mut buf).map_err(|_| CONNECT)?;
@@ -191,7 +211,7 @@ impl Broadcast {
         let start = Instant::now();
         let mut buf = [0; 16384];
         loop {
-            if progress.stopped() || start.elapsed() > TIMEOUT * 2 {
+            if progress.stopping() || start.elapsed() > TIMEOUT * 2 {
                 return Err(CONNECT);
             }
             if input.is_empty() {
@@ -225,7 +245,7 @@ impl Broadcast {
         progress: &Progress,
     ) -> Result<()> {
         let mut client = Self::open_session(self.platform, io, progress)?;
-        if progress.stopped() {
+        if progress.stopping() {
             return Ok(());
         }
         send(
@@ -256,6 +276,9 @@ impl Broadcast {
         meta.audio_is_stereo = Some(true);
         send(io, client.publish_metadata(&meta).map_err(|_| DENIED)?)?;
         let rx = hub.subscribe(self.platform as usize);
+        if progress.stopping() {
+            return Ok(());
+        }
         #[cfg(test)]
         progress.subscribed.store(true, Ordering::Release);
         let mut started = false;
@@ -285,6 +308,7 @@ impl Broadcast {
                 Err(RecvTimeoutError::Timeout) if last_data.elapsed() < Duration::from_secs(8) => {
                     continue;
                 }
+                Err(RecvTimeoutError::Disconnected) if progress.stopping() => break,
                 Err(_) => return Err(LOST),
             };
             if progress.stopped() {
@@ -343,7 +367,7 @@ fn send(io: &mut impl Write, result: Reply) -> Result<()> {
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
     use crate::encoder::{Codec, Encoder};
     use std::{net::TcpListener, sync::Arc, thread};
@@ -600,6 +624,68 @@ mod tests {
         media
     }
 
+    type LocalPeer = (
+        Arc<Progress>,
+        thread::JoinHandle<Result<()>>,
+        thread::JoinHandle<Vec<crate::flv::Tag>>,
+    );
+    pub(crate) fn local_peer(
+        encrypt: bool,
+        q: Quality,
+        platform: Platform,
+        hub: &Hub,
+    ) -> LocalPeer {
+        let socket = TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = socket.local_addr().unwrap().port();
+        let receiver = thread::spawn(move || ingest(socket, platform));
+        let listener = encrypt.then(|| start_tls_listener(port));
+        let port = listener.as_ref().map_or(port, |(_, local, _)| *local);
+        let start = Instant::now();
+        let mut tcp = loop {
+            if let Ok(tcp) = TcpStream::connect_timeout(
+                &([127, 0, 0, 1], port).into(),
+                Duration::from_millis(150),
+            ) {
+                break tcp;
+            }
+            assert!(
+                start.elapsed() < Duration::from_secs(5),
+                "local receiver not ready"
+            );
+        };
+        tcp.set_read_timeout(Some(TIMEOUT)).unwrap();
+        tcp.set_write_timeout(Some(TIMEOUT)).unwrap();
+        let control = tcp.try_clone().unwrap();
+        let progress = Arc::new(Progress::default());
+        let p = progress.clone();
+        let output = hub.clone();
+        let client = thread::spawn(move || {
+            let target = Broadcast {
+                platform,
+                key: Secret::new("public-synthetic-test".into()),
+                test: false,
+            };
+            if let Some((server, _, cert)) = listener {
+                let connector = TlsConnector::builder()
+                    .disable_built_in_roots(true)
+                    .add_root_certificate(cert)
+                    .build()
+                    .unwrap();
+                let mut tls = connector.connect("localhost", tcp).unwrap();
+                let result = target.publish(&mut tls, &control, q, &output, &p);
+                let _ = tls.shutdown();
+                let _ = control.shutdown(std::net::Shutdown::Both);
+                drop(tls);
+                server.join().unwrap().unwrap();
+                return result;
+            }
+            let result = target.publish(&mut tcp, &control, q, &output, &p);
+            let _ = tcp.shutdown(std::net::Shutdown::Both);
+            result
+        });
+        (progress, client, receiver)
+    }
+
     fn run_local_outputs(encrypt: bool, q: Quality, codec: Codec) {
         const CHECK_MS: u64 = 4000;
         const TAKE_MS: u64 = CHECK_MS + 500;
@@ -607,55 +693,7 @@ mod tests {
         let hub = Hub::default();
         let mut streams = Vec::new();
         for platform in Platform::BOTH {
-            let socket = TcpListener::bind("127.0.0.1:0").unwrap();
-            let port = socket.local_addr().unwrap().port();
-            let receiver = thread::spawn(move || ingest(socket, platform));
-            let listener = encrypt.then(|| start_tls_listener(port));
-            let port = listener.as_ref().map_or(port, |(_, local, _)| *local);
-            let start = Instant::now();
-            let mut tcp = loop {
-                if let Ok(tcp) = TcpStream::connect_timeout(
-                    &([127, 0, 0, 1], port).into(),
-                    Duration::from_millis(150),
-                ) {
-                    break tcp;
-                }
-                assert!(
-                    start.elapsed() < Duration::from_secs(5),
-                    "local receiver not ready"
-                );
-            };
-            tcp.set_read_timeout(Some(TIMEOUT)).unwrap();
-            tcp.set_write_timeout(Some(TIMEOUT)).unwrap();
-            let control = tcp.try_clone().unwrap();
-            let progress = Arc::new(Progress::default());
-            let p = progress.clone();
-            let output = hub.clone();
-            let client = thread::spawn(move || {
-                let target = Broadcast {
-                    platform,
-                    key: Secret::new("public-synthetic-test".into()),
-                    test: false,
-                };
-                if let Some((server, _, cert)) = listener {
-                    let connector = TlsConnector::builder()
-                        .disable_built_in_roots(true)
-                        .add_root_certificate(cert)
-                        .build()
-                        .unwrap();
-                    let mut tls = connector.connect("localhost", tcp).unwrap();
-                    let result = target.publish(&mut tls, &control, q, &output, &p);
-                    let _ = tls.shutdown();
-                    let _ = control.shutdown(std::net::Shutdown::Both);
-                    drop(tls);
-                    server.join().unwrap().unwrap();
-                    return result;
-                }
-                let result = target.publish(&mut tcp, &control, q, &output, &p);
-                let _ = tcp.shutdown(std::net::Shutdown::Both);
-                result
-            });
-            streams.push((progress, client, receiver));
+            streams.push(local_peer(encrypt, q, platform, &hub));
         }
         let root = tempfile::tempdir().unwrap();
         let folder = root.path();

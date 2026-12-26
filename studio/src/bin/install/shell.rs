@@ -234,9 +234,11 @@ pub(super) fn verify_links(work: &tempfile::TempDir, previous: Option<&Path>) ->
 
 pub fn register(paths: &Paths, desktop: bool, previous: Option<&Path>) -> io::Result<()> {
     registry(&paths.root)?;
+    super::association::register(&paths.root, true)?;
     links(paths, true, desktop, previous)
 }
 pub fn unregister(paths: &Paths) -> io::Result<()> {
+    super::association::register(&paths.root, false)?;
     links(paths, false, false, None)?;
     let _ = fs::remove_dir(&paths.menu);
     // SAFETY: remove only our fixed per-user uninstall entry.

@@ -1,4 +1,4 @@
-//! Scene settings and the offline, seamless opening and break animations.
+//! Scene settings and the offline opening, break and sign-off animations.
 use crate::{
     capture::Pixels,
     scene::{Scene, windows_font},
@@ -57,10 +57,10 @@ impl Card {
     }
     pub fn for_scene(scene: Scene) -> Self {
         Self {
-            theme: if scene == Scene::Starting {
-                Theme::Violet
-            } else {
-                Theme::Mint
+            theme: match scene {
+                Scene::Starting => Theme::Violet,
+                Scene::Ending => Theme::Sunset,
+                _ => Theme::Mint,
             },
             ..Self::default()
         }
@@ -72,29 +72,48 @@ impl Card {
 pub struct Cards {
     pub starting: Card,
     pub away: Card,
+    pub ending: Card,
+    pub ending_seconds: u16,
+    pub fade_to_ending: bool,
+    pub stop_recording: bool,
 }
 impl Default for Cards {
     fn default() -> Self {
         Self {
             starting: Card::for_scene(Scene::Starting),
             away: Card::for_scene(Scene::Break),
+            ending: Card::for_scene(Scene::Ending),
+            ending_seconds: 10,
+            fade_to_ending: true,
+            stop_recording: false,
         }
     }
 }
 impl Cards {
     pub fn get(&self, scene: Scene) -> &Card {
-        if scene == Scene::Starting {
-            &self.starting
-        } else {
-            &self.away
+        match scene {
+            Scene::Starting => &self.starting,
+            Scene::Ending => &self.ending,
+            _ => &self.away,
         }
     }
     pub fn get_mut(&mut self, scene: Scene) -> &mut Card {
-        if scene == Scene::Starting {
-            &mut self.starting
-        } else {
-            &mut self.away
+        match scene {
+            Scene::Starting => &mut self.starting,
+            Scene::Ending => &mut self.ending,
+            _ => &mut self.away,
         }
+    }
+
+    pub fn duration(&self) -> u16 {
+        self.ending_seconds.clamp(1, 120)
+    }
+
+    pub fn ending_video(&self) -> bool {
+        self.ending
+            .file
+            .as_deref()
+            .is_some_and(|p| !crate::clip::is_image(p))
     }
 }
 
@@ -112,6 +131,20 @@ fn ink(data: &mut [u8], x: i32, y: i32, rgb: [u8; 3], alpha: f32) {
     }
 }
 
+// Load a Windows fallback only when a caption needs a different alphabet.
+// This runs once when the card changes, never in the animation frame loop.
+fn caption_font(primary: &FontArc, text: &str) -> FontArc {
+    let covers = |font: &FontArc| text.chars().all(|ch| font.glyph_id(ch).0 != 0);
+    if covers(primary) {
+        return primary.clone();
+    }
+    ["malgun.ttf", "msyh.ttc", "msjh.ttc", "seguisym.ttf"]
+        .into_iter()
+        .filter_map(|name| FontArc::try_from_vec(windows_font(name)?).ok())
+        .find(covers)
+        .unwrap_or_else(|| primary.clone())
+}
+
 fn lettering(
     data: &mut [u8],
     font: &FontArc,
@@ -120,6 +153,7 @@ fn lettering(
     size: f32,
     rgb: [u8; 3],
 ) {
+    let font = caption_font(font, caption);
     let measure = |size| {
         let scaled = font.as_scaled(size);
         caption
@@ -164,14 +198,15 @@ fn dot(data: &mut [u8], x: f32, y: f32, r: f32, rgb: [u8; 3], opacity: f32) {
 pub struct Animation {
     scene: Scene,
     card: Card,
+    default_title: &'static str,
     background: Vec<u8>,
     start: Instant,
 }
 impl Animation {
-    pub fn matches(&self, scene: Scene, card: &Card) -> bool {
-        self.scene == scene && self.card == *card
+    pub fn matches(&self, scene: Scene, card: &Card, default_title: &'static str) -> bool {
+        self.scene == scene && self.card == *card && self.default_title == default_title
     }
-    pub fn new(scene: Scene, card: &Card) -> Self {
+    pub fn new(scene: Scene, card: &Card, default_title: &'static str) -> Self {
         let accent = card.theme.rgb();
         let mut background = Vec::with_capacity(W * H * 4);
         for y in 0..H {
@@ -203,7 +238,7 @@ impl Animation {
                 &mut background,
                 &font,
                 if title.is_empty() {
-                    scene.title()
+                    default_title
                 } else {
                     title
                 },
@@ -223,6 +258,7 @@ impl Animation {
         Self {
             scene,
             card: card.clone(),
+            default_title,
             background,
             start: Instant::now(),
         }
@@ -263,6 +299,15 @@ impl Animation {
                 rgb,
                 1.,
             );
+        } else if self.scene == Scene::Ending {
+            // A small heart beats inside the rings.
+            let size = 1.52 + 0.10 * (phase * 5.).sin();
+            for i in 0..240 {
+                let a = i as f32 * std::f32::consts::TAU / 240.;
+                let x = 16. * a.sin().powi(3);
+                let y = 13. * a.cos() - 5. * (2. * a).cos() - 2. * (3. * a).cos() - (4. * a).cos();
+                dot(&mut bgra, 640. + x * size, 241. - y * size, 2., rgb, 1.);
+            }
         } else {
             for x in [630., 650.] {
                 for y in 229..=259 {
@@ -312,17 +357,17 @@ impl Animation {
 mod tests {
     use super::*;
     #[test]
-    fn both_animations_move_and_loop_exactly_every_six_seconds() {
-        for scene in [Scene::Starting, Scene::Break] {
+    fn all_animations_move_and_loop_exactly_every_six_seconds() {
+        for scene in [Scene::Starting, Scene::Break, Scene::Ending] {
             let mut card = Card::for_scene(scene);
-            let animation = Animation::new(scene, &card);
+            let animation = Animation::new(scene, &card, scene.title());
             let first = animation.at(0.);
             assert!(first.bgra != animation.at(0.5).bgra);
             assert!(first.bgra == animation.at(6.).bgra);
             card.title = "Welcome!".into();
             card.subtitle = "Grab a coffee".into();
-            assert!(!animation.matches(scene, &card));
-            assert!(first.bgra != Animation::new(scene, &card).at(0.).bgra);
+            assert!(!animation.matches(scene, &card, scene.title()));
+            assert!(first.bgra != Animation::new(scene, &card, scene.title()).at(0.).bgra);
         }
     }
 }

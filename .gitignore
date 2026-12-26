@@ -26,7 +26,6 @@ dist-ssr
 *.sw?
 release/**
 *.kiro/
-# npx electron-builder --mac --win
 .tmp/
 .history/
 extension-sources/
@@ -34,22 +33,9 @@ extension-sources/
 vite.config.js
 vite.config.d.ts
 
-# Native capture build artifacts
+# Native builds and local tools
 /studio/target/
 /target/
 /tools/windows-x64/
-electron/native/bin/win32-*/recordbyme-studio.exe
-electron/native/bin/win32-*/studio-notices.txt
-electron/native/wgc-capture/build/
-electron/native/cursor-monitor/build/
-electron/native/gpu-export-probe/build/
-electron/native/nvidia-cuda-compositor/build/
-electron/native/bin/*/whisper-*
-electron/native/bin/*/whisper-runtime.json
-# Downloaded with the Windows Whisper runtime.
-electron/native/bin/win32-x64/*.dll
-
-# Local debug helpers
-tmp-*.ps1
-.tmp-*.ps1
-gpu-export-probe.mp4
+*.resproj
+*.res-session.json

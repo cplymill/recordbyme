@@ -18,14 +18,16 @@ pub enum Scene {
     Camera,
     Break,
     Starting,
+    Ending,
 }
 impl Scene {
-    pub const ALL: [Self; 5] = [
+    pub const ALL: [Self; 6] = [
         Self::Screen,
         Self::Together,
         Self::Camera,
         Self::Break,
         Self::Starting,
+        Self::Ending,
     ];
     pub fn title(self) -> &'static str {
         match self {
@@ -34,10 +36,11 @@ impl Scene {
             Self::Camera => "Camera",
             Self::Break => "Be right back",
             Self::Starting => "Starting soon",
+            Self::Ending => "Ending",
         }
     }
     pub fn is_card(self) -> bool {
-        matches!(self, Self::Starting | Self::Break)
+        matches!(self, Self::Starting | Self::Break | Self::Ending)
     }
     pub fn needs_screen(self) -> bool {
         matches!(self, Self::Screen | Self::Together)
@@ -186,6 +189,9 @@ pub struct Program {
     pub placement: Placement,
     pub channels: [Channel; 2],
     pub cards: Arc<Cards>,
+    /// Carry the UI's language into the encoder without saving a translated
+    /// placeholder in the user's custom text.
+    pub ending_message: &'static str,
     pub clip: Option<Clip>,
 }
 
@@ -287,17 +293,26 @@ impl Compositor {
         let base = match program.scene {
             Scene::Screen | Scene::Together => program.screen.get()?,
             Scene::Camera => program.camera.get()?,
-            Scene::Break | Scene::Starting => {
+            Scene::Break | Scene::Starting | Scene::Ending => {
                 if let Some(image) = program.active_clip().and_then(Clip::picture) {
                     image
                 } else {
                     let card = program.cards.get(program.scene);
+                    let default_title = if program.scene == Scene::Ending {
+                        if program.ending_message.is_empty() {
+                            "Thanks for watching!"
+                        } else {
+                            program.ending_message
+                        }
+                    } else {
+                        program.scene.title()
+                    };
                     if self
                         .slate
                         .as_ref()
-                        .is_none_or(|slate| !slate.matches(program.scene, card))
+                        .is_none_or(|slate| !slate.matches(program.scene, card, default_title))
                     {
-                        self.slate = Some(Animation::new(program.scene, card));
+                        self.slate = Some(Animation::new(program.scene, card, default_title));
                     }
                     self.slate.as_ref().unwrap().render()
                 }

@@ -1,6 +1,6 @@
 # Contributing to RES Producer
 
-File bugs and feature requests in this fork. Include the app version and, for recording issues, whether the problem occurs in the original recording, editor preview, or export. [RES Producer issues](https://github.com/cplymill/RES-Producer/issues)
+File bugs and feature requests in the RES Producer repository. Include the app version and, for recording issues, whether the problem occurs in the original recording, editor preview, or export. [RES Producer issues](https://github.com/cplymill/RES-Producer/issues)
 
 ## Develop on Windows
 
@@ -17,9 +17,7 @@ cargo run --release --locked --offline --bin package -- windows
 
 For a recording or export change, describe the source, Windows version and results from the raw recording, editor playback and exported video. Use synthetic material for regression tests. Keep stream keys, private recordings and local paths out of screenshots and logs.
 
-Changes to the older Electron client still use its Node.js 22 environment and separate compatibility checks. Those commands are `npm ci`, `npx tsc --noEmit`, `npm run lint`, `npm run i18n:check` and `npm test`.
-
-Push the topic branch and open a PR against the default branch of [cplymill/RES-Producer](https://github.com/cplymill/RES-Producer). Check the base repository when GitHub suggests the original Recordly project.
+Push the topic branch and open a PR against the default branch of [cplymill/RES-Producer](https://github.com/cplymill/RES-Producer).
 
 ## Website and screenshots
 
@@ -35,4 +33,4 @@ Use the [synthetic screenshot modes](studio/README.md) for public examples. Keep
 
 ## License
 
-RES Producer uses the GNU Affero General Public License v3.0 only (`AGPL-3.0-only`). Contributions follow the project license. The original OpenScreen notice is included in the [license file](LICENSE.md).
+RES Producer uses the GNU Affero General Public License v3.0 only (`AGPL-3.0-only`). Contributions follow the project license. Historical notices are included in the [license file](LICENSE.md).

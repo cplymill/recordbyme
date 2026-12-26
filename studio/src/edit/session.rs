@@ -236,6 +236,15 @@ impl Session {
         self.recording.is_some() || self.take.is_some()
     }
     pub fn display_name(&self) -> String {
+        if let Some(path) = &self.doc.file
+            && !super::media::extension_is(path, super::media::PROJECT)
+        {
+            return path
+                .file_stem()
+                .unwrap_or_default()
+                .to_string_lossy()
+                .into_owned();
+        }
         self.doc
             .file
             .as_ref()

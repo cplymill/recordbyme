@@ -262,7 +262,7 @@ fn export_sample_scenes() {
         (Scene::Starting, "Starting-soon"),
         (Scene::Break, "Be-right-back"),
     ] {
-        let animation = Animation::new(scene, &Card::for_scene(scene));
+        let animation = Animation::new(scene, &Card::for_scene(scene), scene.title());
         let output = directory.join(format!("{name}.mp4"));
         render_clip(
             &output,

@@ -18,8 +18,8 @@ pub struct ClipOptions {
 impl ClipOptions {
     pub fn new(program: &Program) -> Self {
         Self {
-            scene: if program.scene == Scene::Break {
-                Scene::Break
+            scene: if program.scene.is_card() {
+                program.scene
             } else {
                 Scene::Starting
             },
@@ -32,32 +32,19 @@ impl Studio {
     pub fn clip_dialog(&mut self, ui: &mut Ui) {
         let options = &mut self.clip_options;
         let (tabs, _) = ui.allocate_exact_size(vec2(ui.available_width(), 38.), Sense::hover());
-        for (i, scene) in [Scene::Starting, Scene::Break].into_iter().enumerate() {
-            let w = (tabs.width() - 8.) / 2.;
-            let zone = area(tabs.left() + i as f32 * (w + 8.), tabs.top(), w, 38.);
-            if button(
-                ui,
-                zone,
-                tr(scene.title()),
-                if i == 0 {
-                    icon::BROADCAST
-                } else {
-                    icon::PAUSE_CIRCLE
-                },
-                if options.scene == scene {
-                    colors(ui).mint
-                } else {
-                    colors(ui).ink
-                },
-                true,
-            )
-            .clicked()
-            {
-                options.scene = scene;
-                self.dialog_error = None;
-            }
+        let scenes = [Scene::Starting, Scene::Break, Scene::Ending];
+        if let Some(i) = segments(
+            ui,
+            tabs,
+            "custom scene tabs",
+            &scenes.map(|s| tr(s.title())),
+            scenes.iter().position(|&s| s == options.scene),
+        ) {
+            options.scene = scenes[i];
+            self.dialog_error = None;
         }
         let scene = options.scene;
+        let ending = scene == Scene::Ending;
         let card = options.draft.get_mut(scene);
         let file = card.file.is_some();
         if action(
@@ -94,9 +81,15 @@ impl Studio {
             } else {
                 note(
                     ui,
-                    tr(
-                        "The video loops with its own sound. Your desktop and microphone stay muted.",
-                    ),
+                    if ending {
+                        tr(
+                            "The video plays once with its own audio. Your microphone and desktop stay muted.",
+                        )
+                    } else {
+                        tr(
+                            "The video loops with its own sound. Your desktop and microphone stay muted.",
+                        )
+                    },
                 );
                 ui.checkbox(&mut card.muted, tr("Mute clip audio"));
                 ui.horizontal(|ui| {
@@ -128,13 +121,21 @@ impl Studio {
         } else {
             note(
                 ui,
-                tr(
-                    "Use a looping video, a still image, or customize the built-in animation below.",
-                ),
+                if ending {
+                    tr("Choose a video or image, or personalize the closing message.")
+                } else {
+                    tr(
+                        "Use a looping video, a still image, or customize the built-in animation below.",
+                    )
+                },
             );
             ui.add(
                 TextEdit::singleline(&mut card.title)
-                    .hint_text(tr(scene.title()))
+                    .hint_text(if ending {
+                        tr("Thanks for watching!")
+                    } else {
+                        tr(scene.title())
+                    })
                     .char_limit(48)
                     .desired_width(f32::INFINITY)
                     .margin(Margin::same(9)),
@@ -160,7 +161,31 @@ impl Studio {
             });
             if ui.link(tr("Reset this scene")).clicked() {
                 *card = Card::for_scene(scene);
+                if ending {
+                    let defaults = Cards::default();
+                    options.draft.ending_seconds = defaults.ending_seconds;
+                    options.draft.fade_to_ending = defaults.fade_to_ending;
+                    options.draft.stop_recording = defaults.stop_recording;
+                }
             }
+        }
+        if ending {
+            ui.separator();
+            if !options.draft.ending_video() {
+                ui.horizontal(|ui| {
+                    ui.label(tr("Show for"));
+                    ui.add(
+                        Slider::new(&mut options.draft.ending_seconds, 1..=120)
+                            .suffix(" s")
+                            .trailing_fill(true),
+                    );
+                });
+            }
+            ui.checkbox(&mut options.draft.fade_to_ending, tr("Fade into ending"));
+            ui.checkbox(
+                &mut options.draft.stop_recording,
+                tr("Stop local recording with the stream"),
+            );
         }
         ui.separator();
         if action(

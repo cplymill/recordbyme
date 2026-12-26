@@ -374,7 +374,7 @@ mod tests {
                 ..Default::default()
             });
         }
-        let project = tmp.path().join("two.recordly");
+        let project = tmp.path().join("two.resproj");
         doc.save(&project).unwrap();
         let mut restored = Document::open(&project, None).unwrap();
         assert_eq!(restored.project.version, 3);
@@ -430,7 +430,7 @@ mod tests {
         doc.project.editor.video_layers[0].muted = true;
         assert!(pcm(&doc, 0.).iter().all(|&s| s == 0));
         doc.project.editor.video_layers[0].muted = false;
-        let project = tmp.path().join("both.recordly");
+        let project = tmp.path().join("both.resproj");
         doc.save(&project).unwrap();
         let reopened = Document::open(&project, None).unwrap();
         let original = fs::read(&second).unwrap();

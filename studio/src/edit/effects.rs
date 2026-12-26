@@ -23,7 +23,7 @@ fn ease(ui: &mut Ui, name: &str, value: &mut String) {
         name,
         value,
         &[
-            ("recordly", tr("Classic")),
+            ("classic", tr("Classic")),
             ("glide", tr("Glide")),
             ("smooth", tr("Smooth")),
             ("snappy", tr("Snappy")),

@@ -10,7 +10,8 @@ pub const AUDIO: &[&str] = &[
     "wav", "mp3", "m4a", "aac", "flac", "ogg", "oga", "opus", "wma", "aiff",
 ];
 pub const IMAGES: &[&str] = &["jpg", "jpeg", "png", "webp", "bmp", "gif"];
-pub const PROJECT: &[&str] = &["recordly", "openscreen"];
+pub const PROJECT_EXT: &str = "resproj";
+pub const PROJECT: &[&str] = &[PROJECT_EXT];
 pub fn extension_is(path: &Path, exts: &[&str]) -> bool {
     path.extension()
         .and_then(|s| s.to_str())
@@ -73,17 +74,12 @@ pub struct Info {
     pub quick_sources: Option<[bool; 2]>,
 }
 impl Info {
-    pub fn tracks(&self, video: &Path) -> Vec<Track> {
-        let session =
-            super::project::read_json(&video.with_extension("recordly-session.json")).ok();
-        let mixed = self.quick_sources.is_some()
-            || session
-                .as_ref()
-                .is_some_and(|m| m["embeddedAudio"] == "mix");
+    pub fn tracks(&self, video: &Path, session: &Value) -> Vec<Track> {
+        let mixed = self.quick_sources.is_some() || session["embeddedAudio"] == "mix";
         let expected = self
             .quick_sources
             .map(|channels| channels.into_iter().filter(|&enabled| enabled).count() as u64)
-            .or_else(|| session.as_ref()?.get("expectedTracks")?.as_u64());
+            .or_else(|| session.get("expectedTracks")?.as_u64());
         let mut tracks = vec![];
         for (i, (id, label)) in [("system", "System sound"), ("mic", "Microphone")]
             .into_iter()

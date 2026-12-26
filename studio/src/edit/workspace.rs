@@ -164,7 +164,7 @@ impl Workspace {
             super::settings::apply_preset(&mut doc.project.editor, style);
         }
         let origin = doc.file.as_ref().unwrap_or(&doc.source.video);
-        if !relinked {
+        if !relinked && (fresh || extension_is(origin, media::PROJECT)) {
             Recent::remember(origin)
         }
         let mut session = Session::new(ctx, doc, &self.dir);
@@ -195,8 +195,8 @@ impl Workspace {
         let loading = self.loading.take();
         match done {
             Err(error) => {
-                if let Some(path) = loading.filter(|p| extension_is(p, media::PROJECT))
-                    && error.starts_with("Missing or unsupported media.")
+                if error.starts_with("Missing or unsupported media.")
+                    && let Some(path) = loading.filter(|p| super::project::project_input(p))
                 {
                     self.dialog = Some(Dialog::Relink(path, error));
                 } else {
@@ -317,7 +317,7 @@ impl Workspace {
         s.commit(false);
         let path = if let Some(p) = &s.doc.file
             && !save_as
-            && extension_is(p, &["recordly"])
+            && extension_is(p, media::PROJECT)
         {
             p.clone()
         } else {
@@ -326,13 +326,13 @@ impl Workspace {
                 .file
                 .as_ref()
                 .unwrap_or(&s.doc.source.video)
-                .with_extension("recordly");
+                .with_extension(media::PROJECT_EXT);
             let Some(path) = picker::save(&suggested)? else {
                 return Ok(false);
             };
             path
         };
-        s.doc.project.record_by_me_preview = s.preview.thumbnail(s.history.revision);
+        s.doc.project.res_producer_preview = s.preview.thumbnail(s.history.revision);
         s.doc.save(&path)?;
         s.history.mark_saved();
         Recent::remember(&path);

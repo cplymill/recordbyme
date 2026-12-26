@@ -18,6 +18,28 @@ use std::{
 };
 
 const PREFS: &str = "updates.json";
+
+// Keep attribution and license terms in the installed notice, not in the program image.
+pub(crate) fn license_text() -> &'static str {
+    static TEXT: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    TEXT.get_or_init(|| {
+        let root = if cfg!(any(test, debug_assertions, feature = "screenshots")) {
+            Some(recordbyme::workspace_root())
+        } else {
+            std::env::current_exe()
+                .ok()
+                .and_then(|exe| exe.parent().map(PathBuf::from))
+        };
+        root.and_then(|dir| {
+            recordbyme::storage::read_small(&dir.join("LICENSE.md"), 1024 * 1024).ok()
+        })
+        .and_then(|bytes| String::from_utf8(bytes).ok())
+        .unwrap_or_else(|| {
+            "See LICENSE.md in the RES Producer installation folder or the source repository."
+                .into()
+        })
+    })
+}
 const INTERVAL: u64 = 6 * 60 * 60;
 const PREVIEW_BUILD: bool = !env!("CARGO_PKG_VERSION_PRE").is_empty();
 #[derive(Serialize, Deserialize)]
@@ -53,14 +75,7 @@ impl Choices {
     }
 
     fn load() -> Self {
-        library::load::<Option<Self>>(PREFS).unwrap_or_else(|| Self {
-            preview: library::legacy()
-                .and_then(|root| {
-                    crate::edit::project::read_json(&root.join("app-settings.json")).ok()
-                })
-                .and_then(|data| data["experimentalUpdatesEnabled"].as_bool()),
-            ..Self::default()
-        })
+        library::load(PREFS)
     }
 
     fn admits(&self, item: &feed::Notice) -> bool {
@@ -348,9 +363,7 @@ impl Updates {
         ui.small(tr(
             "Stream to YouTube and Twitch together, switch scenes and animate a custom avatar.",
         ));
-        ui.small(tr("The app and installer contain no Recordly application code, artwork or language files."));
-        ui.small("Repository history · Recordly © 2026 webadderall and contributors · OpenScreen © 2025 Siddharth Vaddem");
-        ui.small("Modified December 25, 2026 · AGPL-3.0-only · No warranty");
+        ui.small("Modified December 26, 2026 · AGPL-3.0-only · No warranty");
         ui.horizontal_wrapped(|ui| {
             ui.hyperlink_to(tr("Source code"), feed::REPOSITORY);
         });
@@ -359,7 +372,13 @@ impl Updates {
                 .id_salt("agpl")
                 .max_height(135.)
                 .show(ui, |ui| {
-                    ui.label(include_str!("../../../LICENSE.md"));
+                    let text = license_text();
+                    if let Some((title, body)) = text.split_once('\n') {
+                        ui.strong(title.trim_start_matches('#').trim());
+                        ui.label(body);
+                    } else {
+                        ui.label(text);
+                    }
                 });
         });
         let mut changed = false;

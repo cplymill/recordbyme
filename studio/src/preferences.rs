@@ -71,7 +71,8 @@ impl Preferences {
         {
             return None;
         }
-        let prefs: Self = toml::from_str(&text).ok()?;
+        let mut prefs: Self = toml::from_str(&text).ok()?;
+        prefs.cards.ending_seconds = prefs.cards.duration();
         let p = prefs.overlay;
         ((0.0..=1.0).contains(&p.x) && (0.0..=1.0).contains(&p.y) && (0.08..=1.0).contains(&p.size))
             .then_some(prefs)
@@ -116,6 +117,39 @@ mod tests {
     use super::*;
 
     #[test]
+    fn ending_defaults_preserve_existing_scene_settings_and_limit_manually_edited_times() {
+        let dir = tempfile::tempdir().unwrap();
+        let file = dir.path().join("layout.toml");
+        let base = Preferences::new(&Engine::new(dir.path().to_owned()), false);
+        let mut data = toml::Value::try_from(&base).unwrap();
+        let cards = data["cards"].as_table_mut().unwrap();
+        cards.retain(|k, _| matches!(k, "starting" | "away"));
+        cards["starting"]["title"] = "Weekly show".into();
+        cards["away"]
+            .as_table_mut()
+            .unwrap()
+            .insert("file".into(), "break.mp4".into());
+        fs::write(&file, toml::to_string(&data).unwrap()).unwrap();
+        let loaded = Preferences::read(&file).unwrap().cards;
+        assert_eq!(loaded.starting.title, "Weekly show");
+        assert_eq!(loaded.away.file.unwrap(), PathBuf::from("break.mp4"));
+        assert_eq!(loaded.ending, Cards::default().ending);
+        assert_eq!(loaded.ending_seconds, 10);
+        assert!(loaded.fade_to_ending && !loaded.stop_recording);
+        for (value, expected) in [(0, 1), (1000, 120)] {
+            data["cards"]
+                .as_table_mut()
+                .unwrap()
+                .insert("ending_seconds".into(), toml::Value::Integer(value));
+            fs::write(&file, toml::to_string(&data).unwrap()).unwrap();
+            assert_eq!(
+                Preferences::read(&file).unwrap().cards.ending_seconds,
+                expected
+            );
+        }
+    }
+
+    #[test]
     fn remembered_presentation_settings_exclude_capture_sources() {
         let mut engine = Engine::new("private-folder".into());
         engine.quality = Quality::PRESETS[3];
@@ -130,6 +164,10 @@ mod tests {
         prefs.cards.starting.file = Some("C:/Studio samples/Intro.mp4".into());
         prefs.cards.away.title = "Coffee break".into();
         prefs.cards.starting.volume = 68;
+        prefs.cards.ending.title = "Until next week".into();
+        prefs.cards.ending_seconds = 18;
+        prefs.cards.fade_to_ending = false;
+        prefs.cards.stop_recording = true;
         let dir = std::env::temp_dir().join(format!("studio-layout-{}", std::process::id()));
         let file = dir.join("layout.toml");
         prefs.write(&file).unwrap();

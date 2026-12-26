@@ -169,7 +169,7 @@ pub fn check(previews: bool, editor: bool, check: impl Fn() -> Result<()>) -> Re
     let url = format!("https://api.github.com/repos/{repo}/releases?per_page=50");
     let released = json(&url, 4_000_000, &check)?;
     let releases = releases(&released, previews)?;
-    let notices = if std::env::var("RECORDLY_ANNOUNCEMENTS_URL")
+    let notices = if std::env::var("RES_PRODUCER_ANNOUNCEMENTS_URL")
         .is_ok_and(|v| v.eq_ignore_ascii_case("off"))
     {
         vec![]

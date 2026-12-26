@@ -205,7 +205,7 @@ fn hover_to_add_caption_previews_the_available_space_and_respects_the_switch() {
 fn load_cut_undo_save_reopen_and_guard_close() {
     let dir = tempfile::tempdir().unwrap();
     let video = sample(dir.path());
-    let path = video.with_extension("recordly");
+    let path = video.with_extension("resproj");
     let mut doc = Document::open(&video, None).unwrap();
     doc.save(&path).unwrap();
     let mut e = Editor::new(dir.path(), vec2(1320., 830.));

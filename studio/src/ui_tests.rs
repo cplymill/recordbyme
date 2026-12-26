@@ -272,7 +272,7 @@ fn update_notice_waits_until_the_recording_is_saved() {
 }
 
 #[test]
-fn about_explains_the_windows_rewrite_and_retains_project_credits() {
+fn about_shows_the_windows_features_and_accessible_license() {
     use crate::style::{LANGUAGES, set_language, tr};
     for i in 0..LANGUAGES.len() {
         let mut screen = Screen::new(1160., 755.);
@@ -294,7 +294,6 @@ fn about_explains_the_windows_rewrite_and_retains_project_credits() {
         for text in [
             "RES Producer for Windows is a complete Rust rewrite.",
             "Stream to YouTube and Twitch together, switch scenes and animate a custom avatar.",
-            "The app and installer contain no Recordly application code, artwork or language files.",
         ] {
             if i != 0 {
                 assert_ne!(tr(text), text, "untranslated {text} in language {i}");
@@ -304,18 +303,20 @@ fn about_explains_the_windows_rewrite_and_retains_project_credits() {
                 "missing {text} in language {i}"
             );
         }
-        for text in [
-            "Recordly ©",
-            "OpenScreen ©",
-            "AGPL-3.0-only",
-            tr("License"),
-            tr("Source code"),
-        ] {
+        for text in ["AGPL-3.0-only", tr("License"), tr("Source code")] {
             assert!(
                 screen.labels.iter().any(|(s, _)| s.contains(text)),
                 "missing {text} in language {i}"
             );
         }
+        screen.click(tr("License"));
+        screen.settle();
+        assert!(
+            screen
+                .labels
+                .iter()
+                .any(|(s, _)| s == "GNU AFFERO GENERAL PUBLIC LICENSE")
+        );
     }
     set_language(0);
 }
@@ -1028,4 +1029,92 @@ fn prompter_is_reachable_without_changing_the_scene_or_starting_an_output() {
             );
         }
     }
+}
+
+#[test]
+fn ending_controls_rehearse_offline_and_never_stop_on_a_single_shortcut() {
+    use crate::encoder::Quality;
+    for (width, height) in [(900., 596.), (1240., 770.)] {
+        let mut s = Screen::new(width, height);
+        s.key(Key::F6);
+        assert_eq!(s.studio.engine.program.scene, Scene::Ending);
+        assert!(!s.studio.engine.active() && s.studio.engine.ending().is_none());
+        s.click("Customize");
+        assert_eq!(s.studio.clip_options.scene, Scene::Ending);
+        s.studio.clip_options.draft.ending.title = "See you tomorrow".into();
+        s.studio.clip_options.draft.ending_seconds = 9;
+        s.click("Fade into ending");
+        s.click("Save and preview");
+        assert_eq!(
+            s.studio.engine.program.cards.ending.title,
+            "See you tomorrow"
+        );
+        assert!(!s.studio.engine.program.cards.fade_to_ending);
+        s.key(Key::F5);
+        s.click("Go live");
+        s.click("Record a local copy");
+        assert!(s.studio.record_with_stream);
+        s.key(Key::Escape);
+        s.click("Go live");
+        assert!(!s.studio.record_with_stream);
+        s.key(Key::Escape);
+        s.studio.engine.quality = Quality::new(320, 180, 30, 800);
+        let receiver = s.studio.engine.local_stream(Platform::Twitch);
+        s.key(Key::F6);
+        assert_eq!(s.studio.dialog, Some(Dialog::Stop));
+        assert_eq!(s.studio.engine.program.scene, Scene::Starting);
+        s.click("Cancel");
+        assert!(s.studio.engine.streaming());
+        s.click("End stream");
+        s.click("Play outro and end");
+        assert!(s.studio.engine.ending().is_some());
+        s.key(Key::F1);
+        assert_eq!(s.studio.engine.program.scene, Scene::Ending);
+        s.click("Cancel ending");
+        assert!(s.studio.engine.ending().is_none());
+        assert_eq!(s.studio.engine.program.scene, Scene::Starting);
+        s.key(Key::F6);
+        s.click("End now");
+        assert!(
+            s.studio
+                .engine
+                .stream(Platform::Twitch)
+                .is_none_or(|t| t.stopping())
+        );
+        drop(s);
+        receiver.join().unwrap();
+    }
+}
+
+#[test]
+fn ending_controls_fit_the_compact_window_in_every_language() {
+    use crate::style::{LANGUAGES, set_language, tr};
+    let mut s = Screen::new(900., 596.);
+    s.key(Key::F6);
+    s.click("Customize");
+    for lang in 0..LANGUAGES.len() {
+        set_language(lang);
+        for asset in [None, Some("outro.mp4"), Some("farewell.png")] {
+            s.studio.clip_options.draft.ending.file = asset.map(Into::into);
+            s.settle();
+            for key in [
+                "Ending",
+                "Fade into ending",
+                "Stop local recording with the stream",
+                "Save and preview",
+            ] {
+                assert!(
+                    s.labels.iter().any(|(label, pos)| label == tr(key)
+                        && Rect::from_min_size(Pos2::ZERO, s.size).contains(*pos)),
+                    "Missing {key} in {lang} with {asset:?}"
+                );
+            }
+            assert_eq!(
+                s.studio.engine.program.ending_message,
+                tr("Thanks for watching!")
+            );
+            assert!(s.studio.engine.program.cards.ending.title.is_empty());
+        }
+    }
+    set_language(0);
 }

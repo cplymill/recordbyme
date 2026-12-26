@@ -1,14 +1,14 @@
 # RES Producer for Windows x64
 
-**Record. Edit. Stream.** RES Producer is a complete Rust rewrite of the Windows application and installer. It ships no Recordly application code, artwork or language files. See [the rewrite and compatibility notes](../docs/rust-migration.md) for the runtime dependencies and [the license](../LICENSE.md) for historical notices.
+**Record. Edit. Stream.** RES Producer is a complete Rust rewrite of the Windows application and installer. Preview 15 adds [custom stream endings](../docs/studio.md#finish-a-stream) and an option to record a local copy when you go live. Projects use the .resproj format introduced in Preview 14. See [the rewrite and compatibility notes](../docs/rust-migration.md) for the runtime dependencies and [the license](../LICENSE.md) for historical notices.
 
 The Cargo workspace builds **recordbyme.exe**, the **setup** program and the **package** build tool. Studio, Quick Record, the project library and the video editor run in the same executable. The installer contains the application, assets, licenses and an uninstaller.
 
-[First recording](../docs/using-record-by-me.md) · [Teleprompter](../docs/using-record-by-me.md#read-from-the-built-in-teleprompter) · [Studio](../docs/studio.md) · [Avatar v1](../docs/avatar-v1.md) · [Edit the lexicon](../docs/lexicon.md) · [Artwork](assets/ARTWORK.md) · [Source map and compatibility](../docs/rust-migration.md)
+[RES Producer user guide](../docs/using-res-producer.md) · [Teleprompter](../docs/using-res-producer.md#read-from-the-built-in-teleprompter) · [Studio](../docs/studio.md) · [Avatar v1](../docs/avatar-v1.md) · [Edit the lexicon](../docs/lexicon.md) · [Artwork](assets/ARTWORK.md) · [Source map and compatibility](../docs/rust-migration.md)
 
 ## Build
 
-Use a Windows x64 computer with stable Rust for the MSVC target. Install the Windows SDK and Visual Studio Build Tools with the x64 MSVC toolchain. The Rust build uses the Windows resource compiler, linker and system `tar.exe`. Keep `.cargo/config.toml` with the workspace so the app and setup link the MSVC runtime statically. It works both from the full repository and from the native source archive.
+Use a Windows x64 computer with stable Rust for the MSVC target. Install the Windows SDK and Visual Studio Build Tools with the x64 MSVC toolchain. The Rust build uses the Windows resource compiler, linker and system `tar.exe`. Keep `.cargo/config.toml` with the workspace so the app and setup link the MSVC runtime statically. These commands work in the repository and in the native source archive.
 
 Run these commands at the workspace root, beside `Cargo.lock`. Cargo supplies the current checkout path even when you reuse a build folder. If you run `package.exe` directly, start in the intended workspace root or its `studio` directory.
 
@@ -20,7 +20,7 @@ cargo test --release --locked --offline
 cargo run --release --locked --offline --bin package -- windows
 ```
 
-The last command writes `release/native-<version>/RESProducer-<version>-windows-x64.exe`. Run that one file to install. Setup shows the per-user application folder and a separate [recordings folder](../docs/using-record-by-me.md#find-or-change-the-recordings-folder). Preview 10 upgrades earlier native installations to `%LOCALAPPDATA%\Programs\RES Producer` and refreshes Start menu and existing desktop shortcuts. The checkbox adds a desktop shortcut if one is missing.
+The last command writes `release/native-<version>/RESProducer-<version>-windows-x64.exe`. Run that one file to install. Setup shows the per-user application folder and a separate [recordings folder](../docs/using-res-producer.md#find-or-change-the-recordings-folder). Preview 10 upgrades earlier native installations to `%LOCALAPPDATA%\Programs\RES Producer` and refreshes Start menu and existing desktop shortcuts. The checkbox adds a desktop shortcut if one is missing.
 
 The first build needs an internet connection or a populated Cargo cache. After `cargo fetch`, the Windows build, standard tests and package verification work offline. The project uses Windows Media Foundation. If you have a Windows N edition, see [Microsoft’s Media Feature Pack instructions](https://support.microsoft.com/en-us/windows/experience/platform-variants/media-feature-pack-for-windows-n).
 
@@ -30,10 +30,10 @@ The first build needs an internet connection or a populated Cargo cache. After `
 cargo run --locked --bin recordbyme -- --studio
 cargo run --locked --bin recordbyme -- --quick
 cargo run --locked --bin recordbyme -- --edit
-cargo run --locked --bin recordbyme -- --edit "C:\Videos\Demo.recordly"
+cargo run --locked --bin recordbyme -- --edit "C:\Videos\Demo.resproj"
 ```
 
-**Source distribution.** To make a separate, buildable developer archive, run `cargo run --release --locked --offline --bin package -- source`. It writes `release/native-source/RESProducer-<version>-source.zip`. It includes Rust code, locked dependency versions, UI text, media assets, notices and documentation. It excludes the previous desktop implementation, downloaded programs, tooling caches and local state.
+**Source distribution.** To make a separate, buildable developer archive, run `cargo run --release --locked --offline --bin package -- source`. It writes `release/native-source/RESProducer-<version>-source.zip`. It includes Rust code, locked dependency versions, UI text, media assets, notices and documentation. It excludes downloaded programs, tooling caches and local state.
 
 ## Verify a package
 

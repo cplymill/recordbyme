@@ -7,7 +7,7 @@ use super::{
 use crate::{
     audio,
     capture::Source,
-    edit::project::cursor_path,
+    edit::project::{cursor_path, session_path},
     encoder::{Codec, Encoder, Quality},
     input::RATE,
     recording,
@@ -406,7 +406,7 @@ impl Ready {
                 Err(e) => warnings.push(e),
             }
         }
-        if let Err(e) = json_file(&path.with_extension("recordly-session.json"), &meta) {
+        if let Err(e) = json_file(&session_path(&path), &meta) {
             warnings.push(e)
         }
         for (ch, suffix) in sound.into_iter().zip(take::SOUND) {

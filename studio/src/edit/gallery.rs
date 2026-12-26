@@ -1,6 +1,6 @@
 //! Remember custom background choices independently of project history.
 //! The gallery may remove a reference. It never deletes a source file.
-use super::{Result, assets, media, project};
+use super::{Result, assets, media};
 use crate::{library, style::*};
 use eframe::egui::*;
 use egui_phosphor::regular as icon;
@@ -14,21 +14,6 @@ use std::{
 const MAX_CUSTOM: usize = 48;
 const MAX_BYTES: usize = 48 * 1024 * 1024;
 
-fn legacy() -> Vec<String> {
-    let Some(root) = library::legacy() else {
-        return vec![];
-    };
-    let Ok(app) = project::read_json(&root.join("app-settings.json")) else {
-        return vec![];
-    };
-    let paths = &app["recordly.editor.preferences"]["customWallpapers"];
-    paths
-        .as_array()
-        .into_iter()
-        .flatten()
-        .filter_map(|p| p.as_str().map(str::to_owned))
-        .collect()
-}
 fn normalize(items: Vec<String>) -> Vec<String> {
     let mut output = vec![];
     let mut size = 0;
@@ -114,7 +99,7 @@ impl Gallery {
         let (tx, queue) = mpsc::channel::<Item>();
         let (out, rx) = mpsc::channel();
         let names = assets::backgrounds();
-        let saved = library::load::<Option<Vec<String>>>("wallpapers.json").unwrap_or_else(legacy);
+        let saved = library::load("wallpapers.json");
         let items: Vec<_> = normalize(saved)
             .into_iter()
             .map(|n| Item::new(n, true))

@@ -357,7 +357,7 @@ mod tests {
         writer.append(&pcm).unwrap();
         writer.finish().unwrap().persist(&original).unwrap();
         std::fs::write(
-            video.with_extension("recordly-session.json"),
+            video.with_extension("res-session.json"),
             r#"{"version":2,"embeddedAudio":"mix","expectedTracks":1}"#,
         )
         .unwrap();
@@ -395,7 +395,7 @@ mod tests {
         assert_eq!(raw.len(), 84_000);
         assert_eq!(peak(&raw), 60_000);
         doc.project.editor.audio_regions[0].set_denoise(true);
-        let path = video.with_extension("recordly");
+        let path = video.with_extension("resproj");
         doc.save(&path).unwrap();
         let mut reopened = Document::open(&path, None).unwrap();
         let cleaned = collect(&reopened);

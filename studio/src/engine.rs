@@ -22,6 +22,9 @@ use std::{
     time::{Duration, Instant},
 };
 
+mod ending;
+use ending::Ending;
+
 const ENCODER_ERROR: &str = "Encoder stopped. Try 720p at 30 fps or switch to software encoding.";
 
 // Rendering happens outside the lock. A frame (or a failed source read)
@@ -32,6 +35,7 @@ struct OnAir {
     program: Program,
     revision: u64,
     preview: Option<Arc<Pixels>>,
+    ending: Option<Ending>,
 }
 impl OnAir {
     fn select(&mut self, program: &Program) {
@@ -49,6 +53,7 @@ impl OnAir {
             // No microphone, arbitrary window or custom clip on source loss.
             self.program.scene = Scene::Break;
             self.program.clip = None;
+            self.ending = None;
             self.revision = self.revision.wrapping_add(1);
         }
         frame
@@ -73,7 +78,8 @@ impl Session {
         let (live, stop, missed, output) =
             (state.clone(), end.clone(), dropped.clone(), hub.clone());
         let thread = thread::spawn(move || {
-            let mut encoder = Encoder::start(q, codec, output).map_err(|_| ENCODER_ERROR)?;
+            let mut encoder =
+                Encoder::start(q, codec, output.clone()).map_err(|_| ENCODER_ERROR)?;
             let mut compositor = Compositor::default();
             let mut tick = 0u64;
             let fps = u64::from(q.fps);
@@ -89,15 +95,24 @@ impl Session {
                 if lag > fps * 2 {
                     return Err(ENCODER_ERROR);
                 }
-                let (p, revision) = {
+                let (p, revision, fade) = {
                     let snapshot = live.lock().unwrap();
-                    (snapshot.program.clone(), snapshot.revision)
+                    (
+                        snapshot.program.clone(),
+                        snapshot.revision,
+                        snapshot.ending.as_ref().and_then(Ending::fade),
+                    )
                 };
                 let count = ((lag + 1) * u64::from(RATE) / fps) as usize;
                 let clip_audio = p
                     .active_clip()
                     .map(|clip| clip.advance(count, p.clip_gain()));
-                let rendered = compositor.render(&p, q.width, q.height);
+                let mut rendered = compositor.render(&p, q.width, q.height);
+                if let (Some(frame), Some((previous, amount))) = (&rendered, fade)
+                    && p.active_clip().and_then(Clip::remaining) != Some(0)
+                {
+                    rendered = Some(ending::blend(&previous, frame, amount));
+                }
                 let Some(frame) = live.lock().unwrap().publish(revision, rendered) else {
                     // Retry this tick with the latest scene and audio sources.
                     continue;
@@ -112,6 +127,16 @@ impl Session {
                     .map_err(|_| ENCODER_ERROR)?;
                 missed.fetch_add(lag, Ordering::Relaxed);
                 tick += lag + 1;
+                if p.scene == Scene::Ending {
+                    let mut state = live.lock().unwrap();
+                    if state.revision == revision
+                        && let Some(ending) = &mut state.ending
+                        && ending.advance(p.active_clip(), count as u64)
+                    {
+                        ending.finish(&output, (tick * 1000 / fps) as u32, &stop);
+                        state.ending = None;
+                    }
+                }
             }
             encoder.finish().map_err(|_| ENCODER_ERROR)
         });
@@ -134,7 +159,7 @@ pub struct Task {
 
 impl Task {
     pub fn stopping(&self) -> bool {
-        self.progress.stopped()
+        self.progress.stopping()
     }
     pub fn reconnecting(&self) -> bool {
         self.progress.retrying.load(Ordering::Acquire)
@@ -212,7 +237,8 @@ impl Engine {
             .map_or(0, |s| s.dropped.load(Ordering::Relaxed))
     }
     pub fn can_start(&self) -> bool {
-        self.program.ready(self.program.scene)
+        self.ending().is_none()
+            && self.program.ready(self.program.scene)
             && self
                 .program
                 .active_clip()
@@ -229,6 +255,13 @@ impl Engine {
             return;
         }
         self.notice = None;
+        // A preview may already have played part or all of a one-shot video.
+        if self.session.is_none()
+            && self.program.scene == Scene::Ending
+            && self.program.active_clip().is_some_and(|clip| !clip.still)
+        {
+            self.select(Scene::Ending, true);
+        }
         let hub = self
             .session
             .as_ref()
@@ -299,6 +332,9 @@ impl Engine {
         }
     }
     pub fn stop_streams(&self) {
+        if let Some(session) = &self.session {
+            session.state.lock().unwrap().ending = None;
+        }
         for s in self.tasks[1..].iter().flatten() {
             s.progress.stop();
         }
@@ -399,6 +435,9 @@ impl Engine {
         self.select(Scene::Break, false);
     }
     fn select(&mut self, scene: Scene, custom: bool) {
+        self.apply_scene(scene, custom, None);
+    }
+    fn apply_scene(&mut self, scene: Scene, custom: bool, ending: Option<Ending>) {
         if !self.program.ready(scene) {
             return;
         }
@@ -417,7 +456,9 @@ impl Engine {
         }
         self.program.scene = scene;
         if let Some(session) = &self.session {
-            session.state.lock().unwrap().select(&self.program);
+            let mut live = session.state.lock().unwrap();
+            live.ending = ending;
+            live.select(&self.program);
         }
     }
 }

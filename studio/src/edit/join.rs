@@ -439,7 +439,7 @@ mod tests {
         let data = fs::read(&merged.audio_path).unwrap();
         assert_eq!(data.len(), 80 + 38_400 * 6);
         assert_eq!(fs::read(&original[1].audio_path).unwrap(), input);
-        let path = dir.path().join("joined.recordly");
+        let path = dir.path().join("joined.resproj");
         doc.save(&path).unwrap();
         let reopened = Document::open(&path, None).unwrap();
         let pcm = samples(&reopened);
