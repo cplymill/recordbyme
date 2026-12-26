@@ -340,10 +340,12 @@ impl Quick {
             if self.panel == Some(Panel::Settings) {
                 ui.painter().rect_filled(settings, 8, c.select);
             }
-            if self
-                .updates
-                .settings_button(ui, settings, tr("Options, editor and recordings"))
-            {
+            if self.updates.settings_button(
+                ui,
+                settings,
+                tr("Options, editor and recordings"),
+                None,
+            ) {
                 self.show(Panel::Settings)
             }
         }

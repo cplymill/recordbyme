@@ -12,6 +12,7 @@ mod inspector;
 mod job;
 mod join;
 pub(crate) use job::{Job, Progress};
+mod layers;
 mod layout;
 mod letters;
 pub(crate) mod media;

@@ -24,7 +24,7 @@ See the [build instructions](../studio/README.md), [recording and editing guide]
 | YouTube and Twitch, independent output queues and credentials | `destination.rs`, `flv.rs`, `publish.rs` |
 | File library, settings, thumbnails, projects and relinking | `library.rs`, `edit/settings.rs`, `edit/thumbnails.rs`, `edit/model.rs`, `edit/project.rs`, `edit/media.rs` |
 | Editor window, inspector, shortcuts, undo and redo | `edit/workspace.rs`, `edit/layout.rs`, `edit/session.rs`, `edit/inspector.rs`, `edit/effects.rs`, `edit/popups.rs` |
-| Cuts, joins, speed, timeline, playback, waveforms, voice-over and mixing | `edit/join.rs`, `edit/timeline.rs`, `edit/tracks.rs`, `edit/player.rs`, `edit/peaks.rs`, `edit/voice.rs`, `edit/mix.rs` |
+| Cuts, joins, speed, timeline, playback, waveforms, voice-over and mixing | `edit/join.rs`, `edit/layers.rs`, `edit/timeline.rs`, `edit/tracks.rs`, `edit/player.rs`, `edit/peaks.rs`, `edit/voice.rs`, `edit/mix.rs` |
 | Backgrounds, camera, pointer, zoom, crop, text and drawing | `edit/render.rs`, `edit/scale.rs`, `edit/motion.rs`, `edit/paint.rs`, `edit/assets.rs`, `edit/gallery.rs`, `edit/cursor.rs`, `edit/letters.rs`, `edit/fonts.rs` |
 | Local transcription, caption editing, SRT, WebVTT, MP4 and GIF | `edit/transcribe.rs`, `edit/speech/`, `edit/cues.rs`, `edit/subtitles.rs`, `edit/export.rs`, `edit/job.rs` |
 | User-controlled update checks, installer downloads and notices | `updates/`, `http.rs` |
@@ -50,9 +50,11 @@ Custom videos and the editor use the same local video decoder and stereo audio r
 
 Quick Record preserves a screen MP4, session metadata, and selected camera, audio and pointer companions. The MP4 audio track identifies the recorded sources even if its session file gets lost. When a separate audio file is missing, the editor falls back to the embedded mix. With all selected tracks present it uses just the separate tracks. Recovery writes a new take from an interrupted recording and leaves the original fragments alone. The native library does not automatically delete older recordings.
 
-The editor accepts version 1 and 2 project JSON, including `.openscreen`, and saves version 2 `.recordly` files. Saving stores edits and references to media. Unknown top-level and editor settings are retained. A retimed split can carry an explicit `sourceStartMs`. Detached sound can carry a `recordingClipId`. Older versions may ignore newer fields. Use **Save As** to preserve the older project.
+The editor opens versions 1 and 2 of the project format, including `.openscreen`, and version 3 layered projects. It writes version 2 `.recordly` files for edits with one video source. Adding a video layer switches the saved project to version 3 so older native previews cannot silently export only the first video. Removing all added video layers returns the next save to version 2. Saving stores edits and references to media. Unknown top-level and editor settings are retained. A retimed split can carry an explicit `sourceStartMs`. Detached sound can carry a `recordingClipId`. Older versions may ignore newer fields. Use **Save As** to preserve the older project.
 
-The timeline represents retained intervals. The editor maps original media time to editable positions and then to continuous output time. Gaps disappear in playback and export. Caption timestamps in project files use source time. SRT and WebVTT timestamps use the final output. Detached source audio follows its clip through cuts and speed changes. Independently moved sounds and narration keep their own timing.
+Version 3 requires a nonempty `videoLayers` list. Each added clip references a local file, its own source offset, speed, row, placement and audio settings. Split pieces stay on one row. A drag changes timeline placement while retaining the original source offset. Detached source audio linked to a clip follows its cuts, moves and speed changes. Independently moved sounds and narration keep their own timing.
+
+Playback and export use the union of video intervals. Empty gaps disappear and overlaps count once. Video layers composite in row order above the main recording and below annotations and captions. Each added video contributes its first embedded soundtrack unless muted. Single-source projects store captions in source time. Projects with video layers store captions in timeline time. SRT and WebVTT use output time. Open layered projects in Preview 11 or later.
 
 Older recordings may include a `startDelayMs` field in a file such as `name.system.wav.json` or `name.mic.wav.json`. The editor uses a valid recorded delay once for playback, waveforms, export and detaching audio. Without timing data it preserves the older exporter's estimate for a microphone with a shortfall over 25 ms and up to 500 ms. It never estimates a system delay from the end of a track. Quick Record's native tracks already share a clock.
 
@@ -64,8 +66,9 @@ The editor reuses one Rust compositor for playback and export. It preserves olde
 
 | Location | Contents |
 | --- | --- |
-| `%LOCALAPPDATA%\Programs\RES Producer` | New per-user installation, uninstaller, notices and resources. Upgrades keep the previous Record By Me Native directory. |
-| `%USERPROFILE%\Videos\RES Producer` | Default for new accounts. A selected recordings folder takes priority. The previous Record By Me recordings folder is reused if it exists and the new default does not. |
+| `%LOCALAPPDATA%\Programs\RES Producer` | Starting with Preview 10, both fresh installs and upgrades use this per-user folder. Setup refreshes the Windows app entry and managed shortcuts before removing verified application files from `Programs\Record By Me Native`. |
+| Windows Videos folder → `RES Producer` | Default for new recordings and upgrades. A valid saved local folder takes priority. The app follows the Windows Videos location on a local drive, normally `%USERPROFILE%\Videos`. |
+| `%USERPROFILE%\Videos\Record By Me` | Earlier recordings stay in place so project references keep working. With the new default selected, the library also looks here for existing media, projects and recoverable takes. |
 | `%LOCALAPPDATA%\Record By Me\Native` | Personal lexicon, native preferences, recent items, optional speech model, fonts and update cache |
 | `%LOCALAPPDATA%\Record By Me\Studio\layout.toml` | Studio layout, processing settings, encoding preferences and scene customizations |
 | `%APPDATA%\Record By Me` | Older profile. Selected settings and recent items can be read from it. |
@@ -73,7 +76,9 @@ The editor reuses one Rust compositor for playback and export. It preserves olde
 
 Studio starts with capture sources and destinations off. Keys stay out of project files. **Go live** requires an explicit confirmation. A keyless connection check or local RTMP test cannot verify a real account, channel permissions, bitrate limits or audience delivery.
 
-Update checks are manual by default. Optional background checks run when idle. The downloader uses the repository's published release metadata, requires the expected native filename and SHA-256 digest and never launches the downloaded program. The user runs setup after closing the app. No public release or signing step is part of the local build.
+Starting with Preview 9, RES Producer checks GitHub for updates and text announcements by default when idle. A preview build includes prereleases, and a stable build looks for stable releases. Saved choices take precedence. Turn either option off in **Settings → About and updates**.
+
+The first automatic check waits at least 15 seconds after launch. A successful check starts a six-hour interval shared by Studio, Quick Record and Video Editor. Active recording, streaming, playback and export defer checks and notifications. The toolbar notice opens the release details. Only **Download installer** starts a download. The app checks the exact release URL, filename, size and SHA-256 digest. Close the app and run the verified installer yourself. A local build does not sign or publish a release.
 
 ## Compatibility checks
 

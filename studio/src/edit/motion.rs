@@ -417,7 +417,8 @@ pub fn suggest(edit: &mut Edit, points: &[CursorPoint]) -> usize {
             continue;
         }
         let t = map.timeline_for_source(p.time_ms, false);
-        if (map.at_timeline(t).source - p.time_ms).abs() > 1. {
+        let time = map.at_timeline(t);
+        if time.clip.is_none() || (time.source - p.time_ms).abs() > 1. {
             continue;
         }
         if edit

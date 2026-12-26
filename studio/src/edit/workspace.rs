@@ -2,7 +2,7 @@ use super::{
     Result, export, fonts,
     job::Job,
     media::{self, extension_is},
-    model::Cue,
+    model::{Cue, VideoLayer},
     project::Document,
     session::{Command, Session},
     settings::Settings,
@@ -34,6 +34,7 @@ pub enum Dialog {
 }
 pub enum Event {
     Open(Option<PathBuf>),
+    AddVideo(Option<usize>),
     Save(bool),
     Library,
     Export,
@@ -60,6 +61,7 @@ pub enum Event {
 
 pub enum Finished {
     Loaded(Box<Document>, bool),
+    Video(Box<VideoLayer>, Option<usize>),
     Saved(PathBuf),
     Recovered(quick::Saved),
     Joined(Box<super::join::Joined>),
@@ -87,6 +89,8 @@ pub struct Workspace {
     pub change_key: Option<usize>,
     pub closing: bool,
     loading: Option<PathBuf>,
+    #[cfg(test)]
+    pub(super) video_choice: Option<PathBuf>,
 }
 impl Workspace {
     pub fn new(ctx: &Context, dir: PathBuf, logo: ColorImage, file: Option<PathBuf>) -> Self {
@@ -112,6 +116,8 @@ impl Workspace {
             change_key: None,
             closing: false,
             loading: None,
+            #[cfg(test)]
+            video_choice: None,
         };
         if let Some(path) = file {
             #[cfg(all(feature = "screenshots", not(test)))]
@@ -137,6 +143,15 @@ impl Workspace {
             let doc = Document::open(&path, relink.as_deref())?;
             progress.check()?;
             Ok(Finished::Loaded(Box::new(doc), relink.is_some()))
+        }));
+    }
+
+    fn import_video(&mut self, path: PathBuf, relink: Option<usize>) {
+        self.busy = Some(Job::start("Opening media", move |progress| {
+            progress.check()?;
+            let layer = VideoLayer::open(&path)?;
+            progress.check()?;
+            Ok(Finished::Video(Box::new(layer), relink))
         }));
     }
 
@@ -189,6 +204,14 @@ impl Workspace {
                 }
             }
             Ok(Finished::Loaded(doc, relinked)) => self.attach(ctx, *doc, relinked),
+            Ok(Finished::Video(layer, relink)) => {
+                if !cancelled
+                    && let Some(s) = &mut self.session
+                    && let Err(e) = s.place_video(*layer, relink)
+                {
+                    self.notice = Some(e);
+                }
+            }
             Ok(Finished::Recovered(saved)) => {
                 Recent::remember(&saved.path);
                 self.refresh();
@@ -370,6 +393,17 @@ impl Workspace {
                     self.guard(ctx, After::Open(p))
                 }
             }
+            Event::AddVideo(relink) => {
+                #[cfg(not(test))]
+                let file = picker::choose(Media::Video)?;
+                #[cfg(test)]
+                let file = self.video_choice.take();
+                if self.session.is_some()
+                    && let Some(path) = file
+                {
+                    self.import_video(path, relink);
+                }
+            }
             Event::Relink(file) => {
                 if let Some(video) = picker::choose(Media::Video)? {
                     self.dialog = None;
@@ -430,7 +464,11 @@ impl Workspace {
         Ok(())
     }
     fn shortcuts(&mut self, ctx: &Context) {
-        if self.dialog.is_some() || self.busy.is_some() || ctx.wants_keyboard_input() {
+        if self.dialog.is_some()
+            || self.busy.is_some()
+            || ctx.wants_keyboard_input()
+            || self.session.as_ref().is_some_and(|s| s.drag.is_some())
+        {
             return;
         }
         use egui::{Key, Modifiers};
@@ -487,14 +525,6 @@ impl Workspace {
     }
     pub fn draw(&mut self, ctx: &Context) {
         self.poll(ctx);
-        self.updates.tick(
-            ctx,
-            self.busy.is_none()
-                && self
-                    .session
-                    .as_ref()
-                    .is_none_or(|s| s.playing.is_none() && !s.occupied()),
-        );
         if ctx.input(|i| i.viewport().close_requested()) && !self.closing {
             ctx.send_viewport_cmd(ViewportCommand::CancelClose);
             if self.busy.is_none() {
@@ -521,6 +551,15 @@ impl Workspace {
                 s.display_name()
             );
         }
+        self.updates.tick(
+            ctx,
+            !self.closing
+                && self.busy.is_none()
+                && self
+                    .session
+                    .as_ref()
+                    .is_none_or(|s| s.playing.is_none() && !s.occupied()),
+        );
         ctx.send_viewport_cmd(ViewportCommand::Title(title));
         egui::CentralPanel::default()
             .frame(egui::Frame::NONE.fill(style::canvas(ctx).bg))
@@ -531,6 +570,11 @@ impl Workspace {
                 self.surface(ui)
             });
         if let Some(s) = &mut self.session {
+            // Losing focus while dragging can end capture without a final
+            // widget response. Do not leave the editor in a drag gesture.
+            if s.drag.is_some() && !ctx.input(|i| i.pointer.any_down()) {
+                s.drag = None;
+            }
             s.commit(ctx.input(|i| i.pointer.primary_down()) || ctx.wants_keyboard_input());
             if let Some(msg) = s.notice.take() {
                 self.notice = Some(msg)
@@ -560,16 +604,39 @@ impl Workspace {
         use super::{session::Tab, timeline::Item};
         let mode = std::env::var("STUDIO_VIEW").unwrap_or_default();
         let Some(s) = &mut self.session else { return };
-        if mode == "guide" {
-            // Use the full-size silent recording generated by the rehearsal.
+        if mode == "append" {
+            let file = PathBuf::from(
+                std::env::var_os("STUDIO_TEST_CLIP")
+                    .expect("Set STUDIO_TEST_CLIP for the append screenshot"),
+            );
+            let layer = VideoLayer::open(&file).expect("test footage");
+            let start = s.edit().last_ms();
+            s.place_video(layer, None).unwrap();
+            s.seek(start + (s.edit().last_ms() - start) * 0.32);
+        } else if mode == "gap" {
+            let cut = (s.map.duration * 0.24).round();
+            let item = Item::Video(0);
+            s.model().split(item, cut).unwrap();
+            s.model().delete(item).unwrap();
+            s.select(item);
+            s.seek(cut + 400.);
+            s.commit(false);
+        } else if mode == "guide" {
+            // Accept both short and long clips produced by the rehearsal.
+            let scale = (s.map.duration / 19000.).min(1.);
             let e = s.model();
-            e.split(Item::Video(0), 6000.).unwrap();
-            e.split(Item::Video(1), 12500.).unwrap();
-            e.add_cue(6150., "Welcome to the studio".into()).unwrap();
-            e.auto_caption_settings.font_size = 48.;
-            e.add_zoom(9400., false, super::model::Focus { cx: 0.62, cy: 0.42 })
+            e.split(Item::Video(0), 6000. * scale).unwrap();
+            e.split(Item::Video(1), 12500. * scale).unwrap();
+            e.add_cue(6150. * scale, "Welcome to the studio".into())
                 .unwrap();
-            e.markers = vec![6000., 12500.];
+            e.auto_caption_settings.font_size = 48.;
+            e.add_zoom(
+                9400. * scale,
+                false,
+                super::model::Focus { cx: 0.62, cy: 0.42 },
+            )
+            .unwrap();
+            e.markers = vec![6000. * scale, 12500. * scale];
             e.wallpaper = "/wallpapers/mint-current.jpg".into();
             e.padding = super::model::Padding {
                 top: 9.,
@@ -578,7 +645,7 @@ impl Workspace {
                 right: 9.,
                 linked: true,
             };
-            s.cursor = 7060.;
+            s.cursor = 7060. * scale;
             s.selected = Some(Item::Video(1));
             s.commit(false);
         } else if mode != "plain" {

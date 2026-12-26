@@ -463,9 +463,11 @@ impl Quick {
         }
     }
     fn draw(&mut self, ctx: &Context) {
-        self.updates
-            .tick(ctx, self.live.is_none() && self.recorder.is_none());
         self.poll(ctx);
+        self.updates.tick(
+            ctx,
+            self.live.is_none() && self.recorder.is_none() && !self.closing && !self.exit,
+        );
         self.outline.tick(ctx);
         egui::CentralPanel::default()
             .frame(egui::Frame::NONE.fill(style::canvas(ctx).bg))

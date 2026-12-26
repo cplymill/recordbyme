@@ -145,7 +145,9 @@ impl Workspace {
             }
         }
         let name = s.display_name();
-        let file = area(432., 10., w - 828., 38.);
+        let notice =
+            (w >= 1160. && self.updates.available()).then(|| area(w - 572., 12., 186., 34.));
+        let file = area(432., 10., w - 828. - notice.map_or(0., |_| 196.), 38.);
         let c = colors(ui);
         let g = fitted(ui, &name, file.width() - 16., 14., c.ink);
         let pos = Align2::CENTER_CENTER
@@ -162,6 +164,7 @@ impl Workspace {
             ui,
             area(w - 376., 11., 36., 36.),
             tr("Keyboard shortcuts and settings"),
+            notice,
         ) {
             self.event = Some(Event::Settings)
         }
@@ -241,7 +244,12 @@ impl Workspace {
         let stage = area(left + 14., top + 12., w - left - 28., bottom - top - 24.);
         s.stage(ui, stage, &self.settings);
         if !s.focus {
-            s.tracks(ui, area(0., bottom, w, timeline_h), &self.settings);
+            s.tracks(
+                ui,
+                area(0., bottom, w, timeline_h),
+                &self.settings,
+                &mut self.event,
+            );
         }
     }
 
@@ -256,10 +264,12 @@ impl Workspace {
         ) {
             self.event = Some(Event::Help)
         }
-        if self
-            .updates
-            .settings_button(ui, area(w - 58., 11., 36., 36.), tr("Settings"))
-        {
+        if self.updates.settings_button(
+            ui,
+            area(w - 58., 11., 36., 36.),
+            tr("Settings"),
+            Some(area(w - 300., 12., 186., 34.)),
+        ) {
             self.event = Some(Event::Settings)
         }
         let width = (w - 88.).min(1050.);
@@ -710,7 +720,7 @@ impl Session {
             if response.on_hover_text(tip).clicked() {
                 self.tab = tab;
                 if tab == Tab::Clip {
-                    self.selected = Some(Item::Video(self.video_at_cursor()))
+                    self.selected = self.video_at_cursor()
                 }
             }
         }
@@ -781,20 +791,37 @@ impl Session {
         };
         let mut candidate = None;
         let pointer = r.interact_pointer_pos().or_else(|| r.hover_pos());
-        let camera = motion::camera(
-            self.edit(),
-            &self.doc.source.cursor,
-            self.cursor,
-            self.map.at_timeline(self.cursor).source,
-        );
-        if self.edit().webcam.enabled {
+        let hit = if r.drag_started() {
+            ui.input(|i| i.pointer.press_origin()).or(pointer)
+        } else {
+            pointer
+        };
+        let time = self.map.at_timeline(self.cursor);
+        let visible = self.edit().frame_time(time.timeline);
+        let camera = motion::camera(self.edit(), &self.doc.source.cursor, visible, time.source);
+        if self.edit().webcam.enabled && time.clip.is_some() {
             let cam = &self.edit().webcam;
             let b = screen(cam.placement(size, camera.scale));
             if self.tab == Tab::Camera {
                 outline(b, colors(ui).mint);
             }
-            if pointer.is_some_and(|p| b.contains(p)) {
+            if hit.is_some_and(|p| b.contains(p)) {
                 candidate = Some(Move::Camera(cam.position_x, cam.position_y))
+            }
+        }
+        for (i, v) in self
+            .edit()
+            .video_layers
+            .iter()
+            .enumerate()
+            .filter(|(_, v)| v.span.contains(visible))
+        {
+            let b = screen(v.placement(size));
+            if self.selected == Some(Item::VideoLayer(i)) {
+                outline(b, colors(ui).mint);
+            }
+            if hit.is_some_and(|p| b.contains(p)) {
+                candidate = Some(Move::VideoLayer(i, v.position.clone()));
             }
         }
         let mut top = i32::MIN;
@@ -803,13 +830,13 @@ impl Session {
             .annotation_regions
             .iter()
             .enumerate()
-            .filter(|(_, a)| a.span.contains(self.cursor))
+            .filter(|(_, a)| a.span.contains(visible))
         {
             let b = screen(a.placement(size));
             if self.selected == Some(Item::Note(i)) {
                 outline(b, colors(ui).gold);
             }
-            if pointer.is_some_and(|p| b.contains(p)) && a.z_index >= top {
+            if hit.is_some_and(|p| b.contains(p)) && a.z_index >= top {
                 candidate = Some(Move::Note(i, a.position.clone()));
                 top = a.z_index
             }
@@ -823,6 +850,7 @@ impl Session {
             {
                 self.playing = None;
                 match &what {
+                    Move::VideoLayer(i, _) => self.select(Item::VideoLayer(*i)),
                     Move::Note(i, _) => self.select(Item::Note(*i)),
                     Move::Camera(_, _) => self.tab = Tab::Camera,
                     _ => {}
@@ -851,6 +879,21 @@ impl Session {
             {
                 let delta = p - drag.begin;
                 match drag.what.clone() {
+                    Move::VideoLayer(i, start) => {
+                        let Some(v) = self.model().video_layers.get_mut(i) else {
+                            return;
+                        };
+                        let b = screen(v.placement(size));
+                        let place = |origin: f32, delta: f32, room: f32| {
+                            if room < 1. {
+                                origin
+                            } else {
+                                (origin + delta * 100. / room).clamp(0., 100.)
+                            }
+                        };
+                        v.position.x = place(start.x, delta.x, target.width() - b.width());
+                        v.position.y = place(start.y, delta.y, target.height() - b.height());
+                    }
                     Move::Note(i, start) => {
                         let note = &mut self.model().annotation_regions[i];
                         note.position.x =
@@ -1112,7 +1155,11 @@ impl Session {
         }
     }
 
-    pub fn add_menu(&mut self, ui: &mut Ui) {
+    pub fn add_menu(&mut self, ui: &mut Ui, event: &mut Option<Event>) {
+        if action(ui, icon::FILM_STRIP, tr("Append video")) {
+            ui.close();
+            *event = Some(Event::AddVideo(None));
+        }
         for (glyph, label, cmd) in [
             (icon::MAGNIFYING_GLASS_PLUS, tr("Zoom"), Command::Zoom),
             (icon::MAGIC_WAND, tr("Suggest zooms"), Command::Suggest),

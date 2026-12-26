@@ -99,9 +99,58 @@ impl Editor {
         }
         self.settle()
     }
+    fn drag(&mut self, from: Pos2, to: Pos2) {
+        let button = |pos, pressed| Event::PointerButton {
+            pos,
+            button: PointerButton::Primary,
+            pressed,
+            modifiers: Modifiers::NONE,
+        };
+        self.frame(vec![Event::PointerMoved(from), button(from, true)]);
+        // Include a fast initial move and a final change on mouse-up.
+        self.frame(vec![Event::PointerMoved(from.lerp(to, 0.5))]);
+        self.frame(vec![Event::PointerMoved(from.lerp(to, 0.92))]);
+        self.frame(vec![Event::PointerMoved(to), button(to, false)]);
+        self.settle();
+    }
+
+    // Only replace the OS chooser. The click, handler, import, job
+    // completion and history all run in the real editor.
+    fn pick_video(&mut self, button: &str, path: std::path::PathBuf) {
+        self.app.video_choice = Some(path);
+        self.click(crate::style::tr(button));
+        assert!(self.app.video_choice.is_none());
+        self.finish_job();
+    }
+
+    fn finish_job(&mut self) {
+        let start = Instant::now();
+        while self.app.busy.is_some() {
+            assert!(start.elapsed() < Duration::from_secs(20));
+            std::thread::sleep(Duration::from_millis(8));
+            self.frame(vec![]);
+        }
+        self.settle();
+    }
     fn session(&self) -> &super::session::Session {
         self.app.session.as_ref().unwrap()
     }
+}
+
+#[test]
+fn editor_update_badge_opens_preferences_without_starting_a_download() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut e = Editor::new(dir.path(), vec2(960., 640.));
+    e.ctx
+        .style_mut(|s| s.scroll_animation = eframe::egui::style::ScrollAnimation::none());
+    e.app.updates.simulate_update();
+    e.settle();
+    assert!(e.app.dialog.is_none());
+    e.click("Update available");
+    assert!(matches!(e.app.dialog, Some(Dialog::Settings)));
+    e.find("Download installer");
+    e.click("Include preview releases");
+    assert!(!e.app.updates.available());
 }
 
 #[test]
@@ -162,13 +211,7 @@ fn load_cut_undo_save_reopen_and_guard_close() {
     let mut e = Editor::new(dir.path(), vec2(1320., 830.));
     e.app.event = Some(super::workspace::Event::Open(Some(path.clone())));
     e.frame(vec![]);
-    let start = Instant::now();
-    while e.app.busy.is_some() {
-        assert!(start.elapsed() < Duration::from_secs(20));
-        std::thread::sleep(Duration::from_millis(8));
-        e.frame(vec![]);
-    }
-    e.settle();
+    e.finish_job();
     assert!(e.app.session.is_some(), "{:?}", e.app.notice);
     e.app.session.as_mut().unwrap().seek(950.);
     e.key(Key::C, Modifiers::NONE);
@@ -293,6 +336,7 @@ fn compact_toolbar_adds_real_text_layers_in_every_language() {
         e.find(tr("Presets"));
         e.find(tr("Export"));
         e.find(tr("Fit"));
+        e.find(tr("Append video"));
         e.click(tr("Add layer"));
         e.click(tr("Text"));
         assert_eq!(e.session().edit().annotation_regions.len(), 1, "{code}");
@@ -339,12 +383,7 @@ fn join_from_the_inspector_commits_once_for_both_video_and_audio() {
     e.settle();
     let before = e.session().edit().audio_regions.clone();
     e.click("Join previous");
-    let start = Instant::now();
-    while e.app.busy.is_some() {
-        assert!(start.elapsed() < Duration::from_secs(20));
-        std::thread::sleep(Duration::from_millis(8));
-        e.frame(vec![]);
-    }
+    e.finish_job();
     let result = &e.session().edit().audio_regions;
     assert_eq!(result.len(), 1, "{:?}", e.app.notice);
     assert_eq!(result[0].span.duration(), 2000.);
@@ -354,4 +393,171 @@ fn join_from_the_inspector_commits_once_for_both_video_and_audio() {
     assert_eq!(e.session().edit().audio_regions, before);
     e.key(Key::Y, Modifiers::CTRL);
     assert_eq!(e.session().edit().audio_regions.len(), 1);
+}
+
+#[test]
+fn drag_the_remaining_video_back_to_zero_without_restoring_the_deleted_front() {
+    use super::{session::Session, timeline::Item};
+    let dir = tempfile::tempdir().unwrap();
+    let video = sample(dir.path());
+    for size in [vec2(960., 640.), vec2(1320., 830.)] {
+        let mut e = Editor::new(dir.path(), size);
+        let doc = Document::open(&video, None).unwrap();
+        e.app.session = Some(Session::new(&e.ctx, doc, dir.path()));
+        e.settle();
+        e.app.session.as_mut().unwrap().seek(500.);
+        e.key(Key::C, Modifiers::NONE);
+        e.settle();
+        let y = e.find("Video").y;
+        let point = |fraction| pos2(111. + (size.x - 126.) * fraction, y);
+        e.click_at(point(0.1));
+        e.key(Key::Delete, Modifiers::NONE);
+        e.settle();
+        let before = e.session().edit().clone();
+        assert_eq!(before.clip_regions.len(), 1);
+        assert_eq!(before.clip_regions[0].span.start_ms, 500.);
+        e.drag(point(0.61), point(0.31));
+        let clip = &e.session().edit().clip_regions[0];
+        assert_eq!(clip.span.start_ms, 0.);
+        assert_eq!(clip.span.duration(), before.clip_regions[0].span.duration());
+        assert_eq!(clip.source_at(0.), 500.);
+        assert_eq!(e.session().selected, Some(Item::Video(0)));
+        e.key(Key::Z, Modifiers::CTRL);
+        assert_eq!(e.session().edit(), &before, "A drag must undo in one step");
+        e.key(Key::Y, Modifiers::CTRL);
+        e.settle();
+        assert_eq!(e.session().edit().clip_regions[0].span.start_ms, 0.);
+        // A handle trims, and dragging the ruler still scrubs.
+        e.drag(point(0.) + vec2(3., 0.), point(0.12));
+        let clip = &e.session().edit().clip_regions[0];
+        assert!(clip.span.start_ms > 100.);
+        assert_eq!(clip.source_start(), 500. + clip.span.start_ms);
+        let trimmed = e.session().edit().clone();
+        let ruler = e
+            .labels
+            .iter()
+            .find(|(text, p)| text == "00.000" && p.y < y && y - p.y < 55.)
+            .unwrap()
+            .1
+            .y;
+        e.drag(pos2(point(0.8).x, ruler), pos2(point(0.4).x, ruler));
+        assert_eq!(e.session().edit(), &trimmed);
+        assert!((e.session().cursor - 0.4 * trimmed.last_ms()).abs() < 2.);
+        e.click("Close gap before clip");
+        let clip = &e.session().edit().clip_regions[0];
+        assert_eq!(clip.span.start_ms, 0.);
+        assert_eq!(clip.source_start(), trimmed.clip_regions[0].source_start());
+        e.key(Key::Z, Modifiers::CTRL);
+        assert_eq!(e.session().edit(), &trimmed);
+    }
+}
+
+#[test]
+fn append_button_adds_independent_rows_and_keeps_the_project_on_import_failure() {
+    use super::{session::Session, timeline::Item};
+    use crate::rehearsal::fixture;
+    let dir = tempfile::tempdir().unwrap();
+    let video = sample(dir.path());
+    let mut e = Editor::new(dir.path(), vec2(1320., 880.));
+    let doc = Document::open(&video, None).unwrap();
+    e.app.session = Some(Session::new(&e.ctx, doc, dir.path()));
+    e.settle();
+    let original = e.session().edit().clone();
+    let end = original.last_ms();
+    e.click("Append video"); // Cancelling the chooser does nothing.
+    assert!(e.app.busy.is_none() && !e.session().history.dirty());
+    e.pick_video("Append video", fixture("delayed.mov"));
+    assert_eq!(
+        e.session().selected,
+        Some(Item::VideoLayer(0)),
+        "{:?}",
+        e.app.notice
+    );
+    assert_eq!(e.session().cursor, end);
+    assert!(e.session().edit().video_layers[0].has_audio);
+    assert!(e.session().history.dirty());
+    let linked = e.session().edit().clone();
+    e.pick_video("Relink video file", video);
+    assert_eq!(e.session().edit().video_layers.len(), 1);
+    assert_ne!(
+        e.session().edit().video_layers[0].video_path,
+        linked.video_layers[0].video_path
+    );
+    e.key(Key::Z, Modifiers::CTRL);
+    assert_eq!(e.session().edit(), &linked);
+    e.settle();
+    let y = e.find("Video 2").y;
+    let first = e.session().edit().clone();
+    assert_eq!(first.video_layers[0].span.start_ms, end);
+    e.drag(pos2(960., y), pos2(335., y));
+    let moved = e.session().edit();
+    assert_eq!(moved.video_layers[0].span.start_ms, 0.);
+    assert_eq!(moved.clip_regions, original.clip_regions);
+    e.key(Key::Z, Modifiers::CTRL);
+    assert_eq!(e.session().edit(), &first);
+    e.settle();
+    e.pick_video("Append video", fixture("portrait.mp4"));
+    e.find("Video 3");
+    let second = e.session().edit().clone();
+    assert_eq!(second.video_layers[1].span.start_ms, first.last_ms());
+    assert_eq!(second.video_layers[1].track_index, 1);
+    assert_eq!(second.video_layers[0], first.video_layers[0]);
+    assert!(!second.video_layers[1].has_audio);
+    e.pick_video("Append video", dir.path().join("missing.mp4"));
+    assert!(e.app.notice.is_some());
+    assert_eq!(e.session().edit(), &second);
+    e.key(Key::Z, Modifiers::CTRL);
+    assert_eq!(e.session().edit(), &first);
+    e.key(Key::Z, Modifiers::CTRL);
+    assert_eq!(e.session().edit(), &original);
+    assert!(!e.session().history.dirty());
+}
+
+#[test]
+fn split_and_rejoin_a_video_layer_only_if_the_settings_match() {
+    use super::{model::VideoLayer, session::Session, timeline::Item};
+    let dir = tempfile::tempdir().unwrap();
+    let video = sample(dir.path());
+    let doc = Document::open(&video, None).unwrap();
+    let mut e = Editor::new(dir.path(), vec2(1320., 880.));
+    let mut s = Session::new(&e.ctx, doc, dir.path());
+    s.place_video(VideoLayer::open(&video).unwrap(), None)
+        .unwrap();
+    let first = s.edit().clone();
+    s.seek(s.cursor + 700.);
+    e.app.session = Some(s);
+    e.settle();
+    e.key(Key::C, Modifiers::NONE);
+    e.settle();
+    let split = e.session().edit().clone();
+    assert_eq!(split.video_layers.len(), 2);
+    assert_eq!(split.video_layers[1].source_offset_ms, 700.);
+    e.click("Join next");
+    assert_eq!(e.session().edit(), &first);
+    e.key(Key::Z, Modifiers::CTRL);
+    assert_eq!(e.session().edit(), &split);
+    let s = e.app.session.as_mut().unwrap();
+    s.model().video_layers[1].size = 72.;
+    assert!(s.edit().join_pair(Item::VideoLayer(0), true).is_none());
+}
+
+#[test]
+fn drag_overlay_to_the_edge_of_the_preview_without_moving_the_cut() {
+    use super::{model::VideoLayer, session::Session};
+    let dir = tempfile::tempdir().unwrap();
+    let video = sample(dir.path());
+    let mut e = Editor::new(dir.path(), vec2(1320., 830.));
+    let mut s = Session::new(&e.ctx, Document::open(&video, None).unwrap(), dir.path());
+    let mut overlay = VideoLayer::open(&video).unwrap();
+    overlay.size = 48.;
+    s.place_video(overlay, None).unwrap();
+    let before = s.edit().clone();
+    e.app.session = Some(s);
+    e.settle();
+    e.drag(pos2(860., 305.), pos2(1250., 85.));
+    let layer = &e.session().edit().video_layers[0];
+    assert_eq!((layer.position.x, layer.position.y), (100., 0.));
+    assert_eq!(layer.span, before.video_layers[0].span);
+    e.key(Key::Z, Modifiers::CTRL);
+    assert_eq!(e.session().edit(), &before);
 }

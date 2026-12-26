@@ -163,35 +163,3 @@ fn dialog(
     let file = PathBuf::from(OsString::from_wide(&path[..len]));
     Ok(Some(file))
 }
-
-pub fn folder() -> Result<Option<PathBuf>, &'static str> {
-    use windows::Win32::{System::Com::*, UI::Shell::*};
-    // SAFETY: the dialog is used synchronously on the UI thread. Every
-    // successful COM initialization has a matching uninitialize and the
-    // shell's returned name is copied before freeing its allocation.
-    unsafe {
-        CoInitializeEx(None, COINIT_APARTMENTTHREADED)
-            .ok()
-            .map_err(|_| "Could not open the Windows folder picker.")?;
-        let choice = (|| -> windows::core::Result<Option<PathBuf>> {
-            let dialog: IFileOpenDialog =
-                CoCreateInstance(&FileOpenDialog, None, CLSCTX_INPROC_SERVER)?;
-            dialog.SetOptions(
-                dialog.GetOptions()? | FOS_PICKFOLDERS | FOS_FORCEFILESYSTEM | FOS_DONTADDTORECENT,
-            )?;
-            dialog.SetTitle(w!("Choose the recordings folder"))?;
-            if let Err(e) = dialog.Show(Some(GetActiveWindow())) {
-                if e.code().0 == 0x800704C7u32 as i32 {
-                    return Ok(None);
-                }
-                return Err(e);
-            }
-            let name = dialog.GetResult()?.GetDisplayName(SIGDN_FILESYSPATH)?;
-            let path = PathBuf::from(OsString::from_wide(name.as_wide()));
-            CoTaskMemFree(Some(name.0.cast()));
-            Ok(Some(path))
-        })();
-        CoUninitialize();
-        choice.map_err(|_| "Could not select this folder.")
-    }
-}

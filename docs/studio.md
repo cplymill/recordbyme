@@ -16,7 +16,9 @@ Open **RES Producer** from the Windows Start menu. This opens Studio. From Quick
 
 Use **F11** or the arrows above the preview to enlarge the picture. You can still move the overlay, start or stop your outputs, and mute audio. Press **Esc** to restore the panels.
 
-Studio saves the composed picture and one mixed stereo track. For independent microphone and desktop tracks in the editor, use the [quick recorder](using-record-by-me.md). Open **Output settings** with the gear or the quality summary in the bottom left. Select **Change folder…** while idle. A new window picks up the saved folder when it starts.
+Studio saves the composed picture and one mixed stereo track. For independent microphone and desktop tracks in the editor, use the [quick recorder](using-record-by-me.md).
+
+**Where does the MP4 go?** Select **Recordings** at the bottom right to open the folder. The default is **Videos → RES Producer**. In Preview 10, look at the three buttons at the bottom right. **Output settings** shows the save location and video quality. **Change folder…** sits between it and **Recordings**. Stop recording and streaming before you [choose a different folder](using-record-by-me.md#find-or-change-the-recordings-folder). In Preview 9, use the gear immediately left of **Record** and scroll to **Save to**.
 
 When you close Studio, it remembers your overlay, quality, hardware encoding preference, microphone filters and scene customizations. You choose what to capture and where to stream each time.
 

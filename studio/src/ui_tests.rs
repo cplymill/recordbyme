@@ -211,6 +211,67 @@ fn focus_enlarges_the_preview_and_keeps_audio_and_live_confirmation_reachable() 
 }
 
 #[test]
+fn update_notice_opens_the_installer_controls_only_on_click() {
+    use crate::style::tr;
+    for (width, height, target) in [
+        (1160., 755., tr("Update available")),
+        (900., 596., egui_phosphor::regular::ARROW_DOWN),
+    ] {
+        let mut screen = Screen::new(width, height);
+        screen.ctx.style_mut(|style| {
+            style.scroll_animation = eframe::egui::style::ScrollAnimation::none()
+        });
+        screen.studio.updates.simulate_update();
+        screen.settle();
+        assert!(screen.studio.dialog.is_none());
+        assert!(screen.labels.iter().any(|(text, _)| text == tr("Go live")));
+        assert!(screen.labels.iter().any(|(text, _)| text == tr("Record")));
+        screen.click(target);
+        assert_eq!(screen.studio.dialog, Some(Dialog::Settings));
+        screen.click(tr("Remind me later"));
+        assert!(!screen.studio.updates.available());
+    }
+}
+
+#[test]
+fn update_notice_waits_until_the_recording_is_saved() {
+    use crate::{encoder::Quality, style::tr};
+    use std::time::{Duration, Instant};
+
+    let dir = tempfile::tempdir().unwrap();
+    let mut screen = Screen::new(1160., 755.);
+    screen.studio.engine.dir = dir.path().to_owned();
+    screen.studio.engine.quality = Quality::new(320, 180, 30, 600);
+    screen.studio.engine.switch(Scene::Break);
+    screen.studio.updates.simulate_update();
+    let visible = |s: &Screen| s.labels.iter().any(|(t, _)| t == tr("Update available"));
+    screen.settle();
+    assert!(visible(&screen));
+    screen.click(tr("Record"));
+    assert!(screen.studio.engine.active());
+    let start = Instant::now();
+    while screen.studio.engine.active() {
+        assert!(start.elapsed() < Duration::from_secs(15));
+        assert!(screen.studio.dialog.is_none());
+        assert!(!visible(&screen) && !screen.studio.updates.available());
+        assert!(!screen.labels.iter().any(|(s, _)| s == tr("Change folder…")));
+        if let Some(task) = screen.studio.engine.recording()
+            && !task.stopping()
+            && task
+                .started
+                .is_some_and(|t| t.elapsed() >= Duration::from_millis(350))
+        {
+            screen.studio.record();
+        }
+        std::thread::sleep(Duration::from_millis(15));
+        screen.frame(vec![]);
+    }
+    screen.settle();
+    assert!(visible(&screen) && screen.studio.dialog.is_none());
+    crate::rehearsal::check_movie(screen.studio.engine.last.as_ref().unwrap());
+}
+
+#[test]
 fn about_explains_the_windows_rewrite_and_retains_project_credits() {
     use crate::style::{LANGUAGES, set_language, tr};
     for i in 0..LANGUAGES.len() {
@@ -257,6 +318,68 @@ fn about_explains_the_windows_rewrite_and_retains_project_credits() {
         }
     }
     set_language(0);
+}
+
+#[test]
+fn output_settings_and_folder_controls_stay_together_on_the_right() {
+    use crate::style::{LANGUAGES, set_language, tr};
+    for size in [vec2(900., 596.), vec2(1160., 755.)] {
+        let mut screen = Screen::new(size.x, size.y);
+        for language in 0..LANGUAGES.len() {
+            set_language(language);
+            screen.settle();
+            let [settings, change, recordings] =
+                ["Output settings", "Change folder…", "Recordings"].map(|label| {
+                    screen
+                        .labels
+                        .iter()
+                        .find(|(s, pos)| s == tr(label) && pos.y > size.y - 44.)
+                        .unwrap_or_else(|| panic!("Missing {label} for {language} at {size:?}"))
+                        .1
+                        .x
+                });
+            assert!(settings < change && change < recordings);
+            // Both gaps fit one neighboring button. The last one stays at the right edge.
+            assert!(change - settings < 205. && recordings - change < 205.);
+            assert!(recordings > size.x - 154. && recordings < size.x);
+        }
+        set_language(0);
+        screen.click("Output settings");
+        assert_eq!(screen.studio.dialog, Some(Dialog::Settings));
+        assert!(
+            screen
+                .labels
+                .iter()
+                .any(|(s, at)| s == "Change folder…" && at.y < size.y * 0.5)
+        );
+        assert!(
+            screen
+                .labels
+                .iter()
+                .any(|(s, _)| s.contains("Videos / RES Producer"))
+        );
+        screen.click("Done");
+        let (summary, at) = screen
+            .labels
+            .iter()
+            .find(|(s, pos)| s.contains("kbps") && pos.y > size.y - 44.)
+            .expect("The quality shortcut should remain at the bottom left");
+        assert!(at.x < size.x / 2.);
+        let label = summary.clone();
+        screen.click(&label);
+        assert_eq!(screen.studio.dialog, Some(Dialog::Settings));
+        screen.click("Done");
+        screen.studio.engine.last = Some("a previous recording.mp4".into());
+        screen.settle();
+        for label in [
+            "Edit last take",
+            "Output settings",
+            "Recordings",
+            "Change folder…",
+        ] {
+            assert!(screen.labels.iter().any(|(s, _)| s == label), "{label}");
+        }
+    }
 }
 
 #[test]

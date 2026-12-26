@@ -189,6 +189,26 @@ impl Gain {
         self.volume.clamp(0., 4.) * if self.normalize { 1.35 } else { 1. }
     }
 }
+// A local movie on its own timeline row. Source offsets are independent of
+// the primary recording and survive moving, trimming and splitting.
+record!(VideoLayer {
+    #[serde(flatten)]
+    span: Span = Span::default(),
+    video_path: String = String::new(),
+    track_index: usize = 0,
+    source_offset_ms: f64 = 0.,
+    source_duration_ms: f64 = 0.,
+    speed: f64 = 1.,
+    aspect: f32 = 16. / 9.,
+    has_audio: bool = false,
+    muted: bool = false,
+    gain: Gain = Gain::default(),
+    size: f32 = 100.,
+    position: Position = Position::default(),
+    #[serde(flatten)]
+    extra: Extra = Extra::new()
+});
+
 record!(Audio {
     #[serde(flatten)]
     span: Span = Span::default(),
@@ -331,6 +351,8 @@ record!(Edit {
     pointer: Pointer = Pointer::default(),
     zoom_regions: Vec<Zoom> = vec![], trim_regions: Vec<Span> = vec![],
     clip_regions: Vec<Clip> = vec![], speed_regions: Vec<Clip> = vec![],
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    video_layers: Vec<VideoLayer> = vec![],
     annotation_regions: Vec<Annotation> = vec![], audio_regions: Vec<Audio> = vec![],
     auto_captions: Vec<Cue> = vec![], auto_caption_settings: CaptionStyle = CaptionStyle::default(),
     source_audio_track_settings_by_clip: BTreeMap<String, TrackSettings> = BTreeMap::new(),

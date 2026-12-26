@@ -16,6 +16,7 @@ const EPSILON: f64 = 0.001;
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Pair {
     Video(usize),
+    VideoLayer(usize),
     Audio(usize, usize),
 }
 
@@ -50,6 +51,22 @@ impl Edit {
                     }
                 }
                 Some(Pair::Video(left))
+            }
+            Item::VideoLayer(i) => {
+                let left = if next { i } else { i.checked_sub(1)? };
+                let a = self.video_layers.get(left)?;
+                let b = self.video_layers.get(left + 1)?;
+                if (a.span.end_ms - b.span.start_ms).abs() > EPSILON
+                    || (a.source_at(a.span.end_ms) - b.source_offset_ms).abs() > EPSILON
+                {
+                    return None;
+                }
+                // A single clip cannot retain two different placements, audio
+                // settings or effects. Compare everything except the cut.
+                let mut tail = b.clone();
+                tail.span.clone_from(&a.span);
+                tail.source_offset_ms = a.source_offset_ms;
+                (a == &tail).then_some(Pair::VideoLayer(left))
             }
             Item::Audio(i) => {
                 let selected = self.audio_regions.get(i)?;
@@ -240,6 +257,13 @@ impl Workspace {
             Pair::Video(i) => {
                 let item = s.model().join_video(i);
                 s.select(item);
+                s.commit(false);
+            }
+            Pair::VideoLayer(i) => {
+                let layers = &mut s.model().video_layers;
+                let end = layers.remove(i + 1).span.end_ms;
+                layers[i].span.end_ms = end;
+                s.select(Item::VideoLayer(i));
                 s.commit(false);
             }
             Pair::Audio(left, right) => {

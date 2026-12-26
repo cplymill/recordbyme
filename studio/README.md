@@ -20,7 +20,7 @@ cargo test --release --locked --offline
 cargo run --release --locked --offline --bin package -- windows
 ```
 
-The last command writes `release/native-<version>/RESProducer-<version>-windows-x64.exe`. Run that one file to install. It opens a per-user setup screen. An optional desktop shortcut starts Studio.
+The last command writes `release/native-<version>/RESProducer-<version>-windows-x64.exe`. Run that one file to install. Setup shows the per-user application folder and a separate [recordings folder](../docs/using-record-by-me.md#find-or-change-the-recordings-folder). Preview 10 upgrades earlier native installations to `%LOCALAPPDATA%\Programs\RES Producer` and refreshes Start menu and existing desktop shortcuts. The checkbox adds a desktop shortcut if one is missing.
 
 The first build needs an internet connection or a populated Cargo cache. After `cargo fetch`, the Windows build, standard tests and package verification work offline. The project uses Windows Media Foundation. If you have a Windows N edition, see [Microsoft’s Media Feature Pack instructions](https://support.microsoft.com/en-us/windows/experience/platform-variants/media-feature-pack-for-windows-n).
 
@@ -37,7 +37,7 @@ cargo run --locked --bin recordbyme -- --edit "C:\Videos\Demo.recordly"
 
 ## Verify a package
 
-Packaging runs the new installer's `--verify` mode before replacing an existing build. It exercises file installation, upgrade, shortcut creation and removal, and cleanup inside a temporary directory. The installed app encodes and opens a temporary video, checks the speech engine, loads a background, renders the included cursor styles, saves and reloads a project and produces sample MP4, caption and GIF exports. The check leaves the real installation, Start menu, desktop, registry and capture devices alone. It does not exercise uninstaller self-deletion.
+Packaging runs the new installer's `--verify` mode before replacing an existing build. In a temporary directory it creates an installation under the previous name, upgrades it to `RES Producer`, checks shortcut retargeting and removal, then repeats the upgrade at the new location and checks cleanup. The installed app encodes and opens a temporary video, checks the speech engine, loads a background, renders the included cursor styles, saves and reloads a project and produces sample MP4, caption and GIF exports. The check leaves the real installation, Start menu, desktop, registry and capture devices alone. It does not exercise uninstaller self-deletion.
 
 To repeat this on a local installer, set `$installer` to its full path, then run the following.
 
@@ -52,7 +52,7 @@ The local build is unsigned. The package's file hashes detect corruption. They d
 
 ## Test coverage
 
-The default release suite uses temporary media, egui input events, Windows ML, two local RTMP receivers and locally generated test certificates. It checks recording and streaming together, audio routing, timeline edits, voice-over, export, project compatibility, interrupted recording recovery, credential-free UI behavior and setup routines. The source archive includes small compatibility samples in `studio/tests/data/`. The tests use no external media commands.
+The default release suite uses temporary media, egui input events, Windows ML, two local RTMP receivers and locally generated test certificates. It checks recording and streaming together, audio routing, timeline drags, layered video imports, frame and audio timing across cuts, voice-over, export, project compatibility, interrupted recording recovery, credential-free UI behavior and setup routines. The source archive includes small compatibility samples in `studio/tests/data/`. The tests use no external media commands.
 
 Run an individual opt-in test with `cargo test --release --locked --offline --bin recordbyme TEST_NAME -- --ignored --nocapture`. Read its requirements before running it.
 
@@ -73,7 +73,7 @@ Run an individual opt-in test with `cargo test --release --locked --offline --bi
 | `export_avatar_reel` | Set `STUDIO_SAMPLE_DIR` to an existing empty folder for the silent gallery demo. The test simulates face movement and speech for all 20 avatars, then decodes every frame of the resulting 1080p MP4. |
 | `export_sample_scenes` | An empty `STUDIO_SAMPLE_DIR` for two silent scene videos |
 | `full_size_clip_rehearsal` | The preceding scene videos in the same directory. Records scene changes and an avatar at 1080p60. |
-| `layered_full_hd_project_exports_with_audio_and_subtitles` | Temporary 1080p60 project, cut, camera overlay, zoom, arrow, captions, automatic and CPU MP4 exports with full decode |
+| `layered_full_hd_project_exports_with_audio_and_subtitles` | Temporary 1080p60 project, cut and move, appended video with audio, camera overlay, zoom, arrow, captions, automatic and CPU MP4 exports with full decode |
 | `public_ingest_handshakes_without_keys_or_media` | TLS and RTMP handshakes with both services. Stops before publication, authentication or media transfer. |
 | `hardware_dual_stream_and_recording` | An H.264 GPU encoder, two encrypted loopback receivers and a simultaneous 1080p60 MP4. Checks matching packets, keyframes, clip sound and mute. |
 | `downloaded_model_loads_in_rust` | Downloads and verifies the Small model in temporary storage, then runs local transcription on silence. |

@@ -1,12 +1,7 @@
 //! Local media files and their companion audio tracks.
-use super::Result;
 pub use super::video::Decoder;
 use serde_json::Value;
-use std::{
-    fs,
-    io::Read,
-    path::{Component, Path, PathBuf, Prefix},
-};
+use std::path::{Path, PathBuf};
 
 pub const VIDEO: &[&str] = &[
     "mp4", "mov", "m4v", "mkv", "webm", "avi", "ts", "mts", "wmv", "gif",
@@ -22,48 +17,7 @@ pub fn extension_is(path: &Path, exts: &[&str]) -> bool {
         .is_some_and(|s| exts.iter().any(|e| s.eq_ignore_ascii_case(e)))
 }
 
-pub fn local_path(name: &str, base: &Path) -> Result<PathBuf> {
-    let name = name.trim();
-    let path = if name
-        .get(..5)
-        .is_some_and(|s| s.eq_ignore_ascii_case("file:"))
-    {
-        url::Url::parse(name)
-            .ok()
-            .filter(|u| u.host().is_none())
-            .and_then(|u| u.to_file_path().ok())
-            .ok_or("Choose a file on a local drive.")?
-    } else {
-        let p = Path::new(name);
-        if name.is_empty() || name.contains('\0') || p.has_root() && !p.is_absolute() {
-            return Err("Invalid media location.".into());
-        }
-        base.join(p)
-    };
-    if !path.is_absolute()
-        || !matches!(path.components().next(),Some(Component::Prefix(p)) if matches!(p.kind(),Prefix::Disk(_) | Prefix::VerbatimDisk(_)))
-        || path
-            .components()
-            .any(|c| matches!(c,Component::Normal(n) if n.to_string_lossy().contains(':')))
-    {
-        return Err("Only files on local drives are supported.".into());
-    }
-    Ok(path)
-}
-
-pub fn read_small(file: &Path, limit: u64) -> Result<Vec<u8>> {
-    let input =
-        fs::File::open(file).map_err(|e| format!("Could not open {}. {e}", file.display()))?;
-    let mut bytes = Vec::new();
-    input
-        .take(limit + 1)
-        .read_to_end(&mut bytes)
-        .map_err(|e| e.to_string())?;
-    if bytes.len() as u64 > limit {
-        return Err(format!("{} is too large to load.", file.display()));
-    }
-    Ok(bytes)
-}
+pub use recordbyme::storage::{local_path, read_small};
 
 /// Timing data saved next to legacy recording audio, in recording-clock
 /// milliseconds. Quick Record already writes both channels on the video clock.

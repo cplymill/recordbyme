@@ -164,10 +164,12 @@ impl Studio {
             1,
             c.mint,
         );
+        let mut controls_end = studio.right();
         if !self.editor {
             let width = (end - studio.right() - 14.).min(296.);
             let quick = area(studio.right() + 6., 13., (width * 0.58).round(), 38.);
             let editor = area(quick.right() + 8., 13., width - quick.width(), 38.);
+            controls_end = editor.right();
             if button(
                 ui,
                 quick,
@@ -196,9 +198,12 @@ impl Studio {
                 self.engine.notice = Some(error);
             }
         }
+        let gear = area(w - 342., 13., 38., 38.);
+        let room = (gear.left() - controls_end - 20.).min(186.);
+        let notice = (room >= 142.).then(|| area(gear.left() - room - 10., 15., room, 34.));
         if self
             .updates
-            .settings_button(ui, area(w - 342., 13., 38., 38.), tr("Output settings"))
+            .settings_button(ui, gear, tr("Output settings"), notice)
         {
             self.show(Dialog::Settings);
         }
@@ -719,31 +724,54 @@ impl Studio {
     }
 
     fn footer(&mut self, ui: &mut Ui, r: Rect) {
-        let y = r.center().y;
         let c = colors(ui);
         ui.painter().rect_filled(r, 0, c.panel);
         line(ui, r.left_top(), r.right_top());
-        let quality = area(10., r.top() + 5., 332., 34.);
-        let action = hit(ui, quality, "quality", true);
-        if action.hovered() {
-            ui.painter().rect_filled(quality, 7, c.hover);
+        let item = |x, width| area(x, r.top() + 5., width, 34.);
+        let mut end = r.right() - 12.;
+        let mut next = |width| {
+            let rect = item(end - width, width);
+            end = rect.left() - 8.;
+            rect
+        };
+        let folder = next(154.);
+        let idle = !self.engine.active() && !self.closing;
+        if idle && !self.editor {
+            let change = next(164.);
+            if button(
+                ui,
+                change,
+                tr("Change folder…"),
+                icon::PENCIL_SIMPLE,
+                c.ink,
+                true,
+            )
+            .on_hover_text(crate::library::display_directory(&self.engine.dir).as_ref())
+            .clicked()
+            {
+                self.change_recordings_folder();
+            }
         }
-        if action.on_hover_text(tr("Output settings")).clicked() {
+        let settings = next(180.);
+        if button(
+            ui,
+            settings,
+            tr("Output settings"),
+            icon::SLIDERS_HORIZONTAL,
+            c.ink,
+            true,
+        )
+        .clicked()
+        {
             self.show(Dialog::Settings);
         }
-        text(
-            ui,
-            pos2(26., y),
-            Align2::CENTER_CENTER,
-            icon::SLIDERS_HORIZONTAL,
-            19.,
-            c.soft,
-        );
-        let last = self.engine.last.is_some() && !self.engine.active() && !self.closing;
-        if last
-            && button(
+
+        let last = self.engine.last.is_some() && idle;
+        if last {
+            let edit = next(150.);
+            if button(
                 ui,
-                area(r.right() - 324., r.top() + 5., 150., 34.),
+                edit,
                 tr("Edit last take"),
                 icon::FILM_SLATE,
                 c.ink,
@@ -751,66 +779,47 @@ impl Studio {
             )
             .on_hover_text(format!("{}  ·  Ctrl+E", tr("Edit last take")))
             .clicked()
-        {
-            self.edit_last();
-        }
-        let e = &self.engine;
-        let label = format!(
-            "{}   ·   {} kbps   ·   {}",
-            e.quality.label(),
-            e.quality.kbps,
-            tr(e.codec.name())
-        );
-        let g = fitted(ui, &label, quality.width() - 58., 13.5, c.soft);
-        let edge = 46. + g.size().x;
-        ui.painter()
-            .galley(pos2(44., y - g.size().y * 0.5), g, c.soft);
-        text(
-            ui,
-            pos2(edge + 12., y),
-            Align2::CENTER_CENTER,
-            icon::CARET_UP,
-            14.,
-            c.soft,
-        );
-        let folder = area(r.right() - 166., r.top() + 5., 154., 34.);
-        let res = hit(ui, folder, "folder", true);
-        if res.hovered() {
-            ui.painter().rect_filled(folder, 7, c.hover);
-        }
-        text(
-            ui,
-            folder.left_center() + vec2(18., 0.),
-            Align2::CENTER_CENTER,
-            icon::FOLDER_OPEN,
-            20.,
-            c.soft,
-        );
-        title_in(
-            ui,
-            area(folder.left() + 36., folder.top(), folder.width() - 42., 34.),
-            Align2::LEFT_CENTER,
-            tr("Recordings"),
-            14.,
-            if res.hovered() { c.mint } else { c.soft },
-        );
-        if res.on_hover_text(e.dir.display().to_string()).clicked() {
-            let windows = std::env::var_os("WINDIR").unwrap_or_default();
-            if std::process::Command::new(std::path::Path::new(&windows).join("explorer.exe"))
-                .arg(&e.dir)
-                .spawn()
-                .is_err()
             {
+                self.edit_last();
+            }
+        }
+
+        let e = &self.engine;
+        let directory = crate::library::display_directory(&e.dir);
+        if button(ui, folder, tr("Recordings"), icon::FOLDER_OPEN, c.ink, true)
+            .on_hover_text(directory.as_ref())
+            .clicked()
+            && !cfg!(any(test, feature = "screenshots"))
+        {
+            if crate::library::reveal(&e.dir).is_err() {
                 self.engine.notice = Some(tr("Could not open the recordings folder.").into());
             }
             return;
         }
-        let info = area(
-            quality.right() + 12.,
-            r.top(),
-            folder.left() - quality.right() - 24. - if last { 158. } else { 0. },
-            r.height(),
-        );
+        let mut info = item(16., (end - 16.).max(0.));
+        let mut open_quality = false;
+        // The recording status and the saved filename take precedence over
+        // the format summary when a compact window cannot fit both.
+        if info.width() >= 478. || (idle && !last && e.dropped() == 0) {
+            let quality = item(info.left(), info.width().min(313.));
+            let label = format!(
+                "{}   ·   {} kbps   ·   {}",
+                e.quality.label(),
+                e.quality.kbps,
+                tr(e.codec.name())
+            );
+            let action = hit(ui, quality, "quality", true);
+            title_in(
+                ui,
+                quality,
+                Align2::LEFT_CENTER,
+                &label,
+                13.5,
+                if action.hovered() { c.mint } else { c.soft },
+            );
+            open_quality = action.on_hover_text(tr("Output settings")).clicked();
+            info.min.x = quality.right() + 12.;
+        }
         if e.dropped() > 0 {
             clipped(
                 ui,
@@ -854,6 +863,24 @@ impl Studio {
                 13.5,
                 colors(ui).mint,
             );
+        } else if info.width() >= 175. {
+            let name = std::path::Path::new(directory.as_ref())
+                .file_name()
+                .map(|v| v.to_string_lossy())
+                .unwrap_or_else(|| directory.clone());
+            let name = name.trim();
+            clipped(
+                ui,
+                info,
+                &format!("{}  ·  {}", tr("Save to"), name),
+                13.5,
+                c.soft,
+            );
+            ui.interact(info, ui.id().with("recordings-location"), Sense::hover())
+                .on_hover_text(directory.as_ref());
+        }
+        if open_quality {
+            self.show(Dialog::Settings);
         }
     }
 }

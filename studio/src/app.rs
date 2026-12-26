@@ -593,8 +593,6 @@ impl eframe::App for Studio {
         } else {
             self.outline.tick(ctx)
         }
-        self.updates
-            .tick(ctx, !self.engine.active() && !self.closing);
         if self.closing && !self.engine.active() {
             if std::mem::take(&mut self.quit_app) {
                 let _ = writeln!(std::io::stdout().lock(), "quit");
@@ -603,6 +601,8 @@ impl eframe::App for Studio {
             return;
         }
         self.shortcuts(ctx);
+        self.updates
+            .tick(ctx, !self.engine.active() && !self.closing);
         self.update_texture(ctx);
         CentralPanel::default()
             .frame(egui::Frame::NONE.fill(style::canvas(ctx).bg))

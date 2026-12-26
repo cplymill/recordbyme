@@ -5,6 +5,7 @@ use super::{
     settings::Settings,
     subtitles::clock,
     timeline::Item,
+    workspace::Event,
 };
 use crate::style::*;
 use eframe::egui::*;
@@ -14,6 +15,7 @@ use std::path::Path;
 #[derive(Clone, Copy, PartialEq)]
 enum Lane {
     Video,
+    VideoLayer(usize),
     Audio(usize),
     Zoom,
     Note(usize),
@@ -21,6 +23,12 @@ enum Lane {
 }
 fn lanes(e: &Edit) -> Vec<Lane> {
     let mut rows = vec![Lane::Video];
+    for v in &e.video_layers {
+        let lane = Lane::VideoLayer(v.track_index);
+        if rows.last() != Some(&lane) {
+            rows.push(lane);
+        }
+    }
     let mut audio: Vec<_> = e.audio_regions.iter().map(|a| a.track_index).collect();
     audio.sort_unstable();
     audio.dedup();
@@ -40,6 +48,7 @@ fn lanes(e: &Edit) -> Vec<Lane> {
 fn lane(edit: &Edit, item: Item) -> Lane {
     match item {
         Item::Video(_) => Lane::Video,
+        Item::VideoLayer(i) => Lane::VideoLayer(edit.video_layers[i].track_index),
         Item::Zoom(_) => Lane::Zoom,
         Item::Audio(i) => Lane::Audio(edit.audio_regions[i].track_index),
         Item::Note(i) => Lane::Note(edit.annotation_regions[i].track_index),
@@ -50,6 +59,11 @@ impl Lane {
     fn info(self, ui: &Ui) -> (&'static str, String, Color32) {
         match self {
             Self::Video => (icon::FILM_STRIP, tr("Video").into(), colors(ui).video),
+            Self::VideoLayer(i) => (
+                icon::FILM_STRIP,
+                format!("{} {}", tr("Video"), i + 2),
+                colors(ui).purple,
+            ),
             Self::Audio(i) => (
                 icon::WAVEFORM,
                 format!("{} {}", tr("Audio"), i + 1),
@@ -85,12 +99,31 @@ impl Axis {
 }
 
 impl Session {
-    fn track_tools(&mut self, ui: &mut Ui, r: Rect, settings: &Settings) {
+    fn track_tools(
+        &mut self,
+        ui: &mut Ui,
+        r: Rect,
+        settings: &Settings,
+        event: &mut Option<Event>,
+    ) {
         let y = r.top() + 7.;
         let at = |x| area(x, y, 33., 32.);
+        if button(
+            ui,
+            area(14., y, 155., 32.),
+            tr("Append video"),
+            icon::FILM_STRIP,
+            colors(ui).mint,
+            !self.occupied(),
+        )
+        .on_hover_text(tr("Append to the end on a new video layer"))
+        .clicked()
+        {
+            *event = Some(Event::AddVideo(None));
+        }
         let add = button(
             ui,
-            area(14., y, 145., 32.),
+            area(176., y, 128., 32.),
             tr("Add layer"),
             icon::PLUS,
             colors(ui).ink,
@@ -99,13 +132,12 @@ impl Session {
         if !self.occupied() {
             Popup::menu(&add).show(|ui| {
                 ui.set_min_width(202.);
-                self.add_menu(ui)
+                self.add_menu(ui, event)
             });
         }
-        let mid = r.center().x;
         let c = colors(ui);
         let available = !self.occupied();
-        let mut x = 166.;
+        let mut x = 311.;
         for (width, min_w, label, help, glyph, cmd) in [
             (
                 78.,
@@ -173,7 +205,7 @@ impl Session {
         }
         if button(
             ui,
-            area(mid - 68., y, 136., 32.),
+            area(r.right() - 404., y, 136., 32.),
             if self.expanded {
                 tr("Collapse")
             } else {
@@ -238,10 +270,10 @@ impl Session {
         self.scale = (self.scale * factor).clamp(1., 80.);
         self.scroll = about - (about - self.scroll) * old / self.scale;
     }
-    pub fn tracks(&mut self, ui: &mut Ui, r: Rect, settings: &Settings) {
+    pub fn tracks(&mut self, ui: &mut Ui, r: Rect, settings: &Settings, event: &mut Option<Event>) {
         ui.painter().rect_filled(r, 0, colors(ui).panel);
         line(ui, r.left_top(), r.right_top());
-        self.track_tools(ui, r, settings);
+        self.track_tools(ui, r, settings, event);
         let header = r.top() + 45.;
         let clip = area(
             r.left() + 111.,
@@ -255,7 +287,22 @@ impl Session {
         let visible_rows = ((lanes_rect.height() / 34.).floor() as usize).clamp(1, rows.len());
         let h = (lanes_rect.height() / visible_rows as f32).min(56.);
         let max_y = h * (rows.len() - visible_rows) as f32;
-        let total = self.edit().last_ms().max(1.);
+        if std::mem::take(&mut self.reveal_layer)
+            && let Some(Item::VideoLayer(i)) = self.selected
+            && let Some(v) = self.edit().video_layers.get(i)
+            && let Some(n) = rows
+                .iter()
+                .position(|row| *row == Lane::VideoLayer(v.track_index))
+        {
+            self.track_scroll = (n + 1).saturating_sub(visible_rows) as f32 * h;
+        }
+        // Freeze the scale from button-down until release, especially when
+        // the clip being dragged defines the right edge of the timeline.
+        let total = match self.drag.as_ref().map(|d| &d.what) {
+            Some(Move::Layer(_, _, _, original, _)) => original.last_ms(),
+            _ => self.edit().last_ms(),
+        }
+        .max(1.);
         let before = total / self.scale;
         let hovered = ui.ctx().pointer_hover_pos().filter(|p| r.contains(*p));
         if let Some(p) = hovered {
@@ -289,9 +336,13 @@ impl Session {
             first: self.scroll,
         };
         let response = ui.interact(clip, ui.id().with("timeline"), Sense::click_and_drag());
-        let pointer = response
-            .interact_pointer_pos()
-            .or_else(|| response.hover_pos());
+        let pointer = if response.drag_started() {
+            ui.input(|i| i.pointer.press_origin())
+        } else {
+            response
+                .interact_pointer_pos()
+                .or_else(|| response.hover_pos())
+        };
         let mut hit = None;
         let mut add_caption = None;
         let scale = axis.ms * 94.;
@@ -401,7 +452,7 @@ impl Session {
                     if edge != Edge::Both {
                         ui.ctx().set_cursor_icon(CursorIcon::ResizeHorizontal)
                     } else {
-                        ui.ctx().set_cursor_icon(CursorIcon::PointingHand)
+                        ui.ctx().set_cursor_icon(CursorIcon::Grab)
                     }
                     hit = Some((item, span.clone(), edge));
                 }
@@ -430,6 +481,21 @@ impl Session {
                                 )
                             });
                         (format!("{} {}{tag}", tr("Clip"), i + 1), sound)
+                    }
+                    Item::VideoLayer(i) => {
+                        let v = &self.edit().video_layers[i];
+                        let path = Path::new(&v.video_path);
+                        let mut name = path
+                            .file_name()
+                            .unwrap_or_default()
+                            .to_string_lossy()
+                            .into_owned();
+                        if v.muted {
+                            name.push_str(&format!("  ·  {}", tr("Muted")));
+                        }
+                        let sound = (v.has_audio && !v.muted)
+                            .then(|| (path.to_owned(), 0, v.source_offset_ms, v.speed));
+                        (name, sound)
                     }
                     Item::Caption(i) => (self.edit().auto_captions[i].text.clone(), None),
                     Item::Zoom(i) => (
@@ -501,7 +567,15 @@ impl Session {
                     );
                 }
                 if hovered && !response.dragged() && !name.is_empty() {
-                    response.clone().on_hover_text(name);
+                    let tip = if matches!(item, Item::Video(_) | Item::VideoLayer(_)) {
+                        format!(
+                            "{name}\n{}",
+                            tr("Drag the middle to move the clip. Drag an edge to trim it.")
+                        )
+                    } else {
+                        name
+                    };
+                    response.clone().on_hover_text(tip);
                 }
                 if selected && region.width() > 25. {
                     for x in [left + 5., right - 5.] {
@@ -659,10 +733,15 @@ impl Session {
         hit: Option<(Item, Span, Edge)>,
         axis: Axis,
     ) {
-        if response.drag_stopped() {
-            self.drag = None;
-        }
-        let Some(p) = response.interact_pointer_pos() else {
+        let stopping = response.drag_stopped();
+        let Some(p) = response.interact_pointer_pos().or_else(|| {
+            stopping
+                .then(|| ui.input(|i| i.pointer.latest_pos()))
+                .flatten()
+        }) else {
+            if stopping {
+                self.drag = None;
+            }
             return;
         };
         let t = axis.t(p.x).round().clamp(0., self.edit().last_ms());
@@ -671,15 +750,13 @@ impl Session {
             if let Some((item, _, _)) = hit {
                 self.select(item)
             }
-        } else if response.drag_started() {
+            return;
+        }
+        if response.drag_started() {
             self.playing = None;
             let what = if let Some((item, span, edge)) = hit {
                 self.select(item);
-                if matches!(item, Item::Video(_)) && edge == Edge::Both {
-                    Move::Scrub
-                } else {
-                    Move::Layer(item, span, edge, self.history.current.clone())
-                }
+                Move::Layer(item, span, edge, self.history.current.clone(), self.cursor)
             } else {
                 Move::Scrub
             };
@@ -687,25 +764,58 @@ impl Session {
                 begin: ui.input(|i| i.pointer.press_origin()).unwrap_or(p),
                 what,
             });
-        } else if response.dragged()
-            && let Some(d) = &self.drag
-        {
+        }
+        if !(response.dragged() || stopping) {
+            return;
+        }
+        let finished = stopping.then(|| self.drag.take()).flatten();
+        if let Some(d) = finished.as_ref().or(self.drag.as_ref()) {
             match d.what.clone() {
                 Move::Scrub => self.seek(t),
-                Move::Layer(item, span, edge, original) => {
+                Move::Layer(item, span, edge, original, cursor) => {
                     let delta = ((p.x - d.begin.x) as f64 * axis.ms).round();
                     let total = original.last_ms();
+                    let video = matches!(item, Item::Video(_) | Item::VideoLayer(_));
                     let snap = |t: f64| {
-                        if self.snap && (t - self.cursor).abs() < axis.ms * 6. {
-                            self.cursor
+                        if self.snap && (t - cursor).abs() < axis.ms * 6. {
+                            cursor
                         } else {
                             t
                         }
                     };
                     let (a, b) = match edge {
                         Edge::Both => {
-                            let a = snap(span.start_ms + delta)
-                                .clamp(0., (total - span.duration()).max(0.));
+                            let (lo, hi) = original.video_bounds(item);
+                            let limit = if video {
+                                hi - span.duration()
+                            } else {
+                                total - span.duration()
+                            };
+                            let mut a = span.start_ms + delta;
+                            if self.snap && video {
+                                let mut distance = axis.ms * 6.;
+                                let proposed = a;
+                                let mut consider = |target: f64| {
+                                    let d = (target - proposed).abs();
+                                    if d < distance {
+                                        distance = d;
+                                        a = target
+                                    }
+                                };
+                                consider(lo);
+                                consider(cursor);
+                                for other in original.items().filter(|x| {
+                                    *x != item && matches!(x, Item::Video(_) | Item::VideoLayer(_))
+                                }) {
+                                    if let Some(s) = original.span(other) {
+                                        consider(s.end_ms);
+                                        consider(s.start_ms - span.duration());
+                                    }
+                                }
+                            } else if !video {
+                                a = snap(a);
+                            }
+                            a = a.clamp(lo, limit.max(lo));
                             (a, a + span.duration())
                         }
                         Edge::Start => (
@@ -717,11 +827,17 @@ impl Session {
                             snap(span.end_ms + delta).max(span.start_ms + 1.).min(total),
                         ),
                     };
-                    // Every drag sample is relative to the press. Reversing
-                    // direction restores trimmed source frames and timed words.
+                    // Recompute from the original press, never the prior frame.
                     let mut updated = (*original).clone();
                     if updated.set_range(item, a, b, edge == Edge::Both).is_ok() {
                         *self.model() = updated;
+                        if video && edge == Edge::Both {
+                            self.cursor = if span.contains(cursor) {
+                                a + (cursor - span.start_ms)
+                            } else {
+                                a
+                            };
+                        }
                     } else {
                         ui.ctx().set_cursor_icon(CursorIcon::NotAllowed);
                         return;

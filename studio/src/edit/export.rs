@@ -241,6 +241,13 @@ mod tests {
         e.webcam.enabled = true;
         e.add_zoom(0., false, Default::default()).unwrap();
         e.add_note(30., "figure", String::new()).unwrap();
+        // Exercise a new video layer on both encoders after closing a cut.
+        e.set_range(Item::Video(1), 500., 1550., true).unwrap();
+        let layer = crate::edit::model::VideoLayer::open(&crate::rehearsal::fixture("delayed.mov"))
+            .unwrap();
+        let item = e.append_video(layer).unwrap();
+        e.set_range(item, 1550., 2550., false).unwrap();
+        e.add_cue(1700., "Closing clip".into()).unwrap();
         let path = source.with_extension("recordly");
         doc.save(&path).unwrap();
         let mut doc = Document::open(&path, None).unwrap();
@@ -260,11 +267,14 @@ mod tests {
             assert_eq!([info.width, info.height], [1920, 1080]);
             assert_eq!(info.fps, 60.);
             assert_eq!(info.audio_count, 1);
-            assert!((info.duration - 1550.).abs() < 1.);
+            assert!((info.duration - 2550.).abs() < 1.);
             for (ext, stamp) in [("srt", "00:00:00,550"), ("vtt", "00:00:00.550")] {
                 let text = std::fs::read_to_string(edited.with_extension(ext)).unwrap();
                 assert!(
-                    text.contains("After the edit") && text.contains(stamp),
+                    text.contains("After the edit")
+                        && text.contains(stamp)
+                        && text.contains("Closing clip")
+                        && text.replace(',', ".").contains("00:00:01.700"),
                     "{text}"
                 );
             }

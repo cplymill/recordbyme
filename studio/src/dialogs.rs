@@ -346,10 +346,67 @@ impl Studio {
         }
     }
 
+    pub(super) fn change_recordings_folder(&mut self) {
+        if self.editor || self.engine.active() || self.closing {
+            return;
+        }
+        match crate::library::choose_folder() {
+            Ok(Some(dir)) => {
+                self.engine.dir = dir;
+                self.dialog_error = None;
+            }
+            Ok(None) => {}
+            Err(error) => {
+                self.engine.notice = Some(error);
+                if self.dialog == Some(Dialog::Settings) {
+                    self.dialog_error = Some(tr("Choose a folder you can write to."));
+                }
+            }
+        }
+    }
+
     fn settings(&mut self, ui: &mut Ui) {
         let running = self.engine.active();
         let compact = ui.ctx().content_rect().height() < 670.;
         let c = colors(ui);
+        ui.horizontal(|ui| {
+            let path = crate::library::display_directory(&self.engine.dir);
+            let reserve = if self.editor {
+                ui.available_width() * 0.5
+            } else {
+                204.
+            };
+            let width = (ui.available_width() - reserve).max(80.);
+            let (rect, path_response) = ui.allocate_exact_size(vec2(width, 34.), Sense::hover());
+            text(
+                ui,
+                rect.left_center() + vec2(11., 0.),
+                Align2::CENTER_CENTER,
+                icon::FOLDER_OPEN,
+                19.,
+                c.soft,
+            );
+            clipped(
+                ui,
+                area(rect.left() + 28., rect.top(), width - 32., rect.height()),
+                &format!("{}  ·  {}", tr("Save to"), path),
+                14.,
+                c.soft,
+            );
+            path_response.on_hover_text(path.as_ref());
+            if self.editor {
+                note(ui, tr("Change it under More → Recordings Path."));
+            } else if ui
+                .add_enabled(
+                    !running,
+                    egui::Button::new(tr("Change folder…")).min_size(vec2(194., 34.)),
+                )
+                .clicked()
+            {
+                self.change_recordings_folder();
+            }
+        });
+        ui.separator();
         ui.columns(2, |columns| {
             let ui = &mut columns[0];
             ui.strong(tr("Video quality"));
@@ -462,53 +519,6 @@ impl Studio {
                 );
                 if res.on_hover_text(caption).clicked() {
                     *placement = preset;
-                }
-            }
-        });
-        ui.separator();
-        let e = &mut self.engine;
-        ui.horizontal(|ui| {
-            let path = crate::library::display_directory(&e.dir);
-            let reserve = if self.editor {
-                ui.available_width() * 0.5
-            } else {
-                204.
-            };
-            let width = (ui.available_width() - reserve).max(80.);
-            let (rect, path_response) = ui.allocate_exact_size(vec2(width, 34.), Sense::hover());
-            text(
-                ui,
-                rect.left_center() + vec2(11., 0.),
-                Align2::CENTER_CENTER,
-                icon::FOLDER_OPEN,
-                19.,
-                c.soft,
-            );
-            clipped(
-                ui,
-                area(rect.left() + 28., rect.top(), width - 32., rect.height()),
-                &format!("{}  ·  {}", tr("Save to"), path),
-                14.,
-                c.soft,
-            );
-            path_response.on_hover_text(path.as_ref());
-            if self.editor {
-                note(ui, tr("Change it under More → Recordings Path."));
-            } else if ui
-                .add_enabled(
-                    !running,
-                    egui::Button::new(tr("Change folder…")).min_size(vec2(194., 34.)),
-                )
-                .clicked()
-                && !cfg!(any(test, feature = "screenshots"))
-            {
-                match crate::library::choose_folder() {
-                    Ok(Some(dir)) => e.dir = dir,
-                    Ok(None) => {}
-                    Err(error) => {
-                        e.notice = Some(error);
-                        self.dialog_error = Some(tr("Choose a folder you can write to."));
-                    }
                 }
             }
         });

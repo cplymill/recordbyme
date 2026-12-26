@@ -124,7 +124,8 @@ impl Workspace {
                         Dialog::Help=>{
                             display(ui,tr("Editing a recording"));
                             for (title,copy) in [
-                                (tr("Trim and cut"),tr("Drag a clip edge to trim. To remove a middle section, split at each end, select the middle piece and press Delete.")),
+                                (tr("Append video"),tr("Choose a video to add it at the end on its own row. Drag the ruler to scrub.")),
+                                (tr("Trim and cut"),tr("Drag the middle to move a clip or an edge to trim it. To remove a section, split at both ends, select it and press Delete.")),
                                 (tr("Show the details"),tr("Add a zoom, then click the preview to set its focus. Drag a camera or annotation anywhere on the preview.")),
                                 (tr("Audio and narration"),tr("Choose a video clip and detach recording audio to edit each track. Record a voice-over over a free passage, then listen and keep or redo the take.")),
                                 (tr("Save and share"),tr("Ctrl+S saves an editable project. Keep your media files where they are. Ctrl+E exports an MP4 with sound or a silent GIF.")),
@@ -168,7 +169,12 @@ impl Workspace {
             return;
         };
         display(ui, tr("Export your edit"));
-        let has_audio = !s.doc.source.tracks.is_empty() || !s.edit().audio_regions.is_empty();
+        let has_audio = !s.doc.source.tracks.is_empty()
+            || !s.edit().audio_regions.is_empty()
+            || s.edit()
+                .video_layers
+                .iter()
+                .any(|v| v.has_audio && !v.muted);
         let has_cues = !s.edit().auto_captions.is_empty();
         let out = &mut s.model().output;
         let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), 39.), Sense::hover());

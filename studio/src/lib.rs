@@ -4,6 +4,8 @@ pub mod flv;
 pub mod foundation;
 pub mod http;
 pub mod mp4;
+pub mod recordings;
+pub mod storage;
 pub mod stream;
 pub mod wallpapers;
 

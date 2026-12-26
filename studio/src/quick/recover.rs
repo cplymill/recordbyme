@@ -115,7 +115,10 @@ fn cursor(take: &Take, duration: f64) -> Vec<CursorPoint> {
 }
 
 pub fn recover(root: &Path, dir: &Path, progress: &Progress) -> Result<Saved> {
-    let take = Take::open(root, dir).map_err(|e| e.to_string())?;
+    let source = recordbyme::recordings::library_roots(root)
+        .find(|folder| dir.parent() == Some(folder.as_path()))
+        .ok_or("This interrupted recording is no longer available.")?;
+    let take = Take::open(&source, dir).map_err(|e| e.to_string())?;
     progress.update("Recovering screen video", 0.05)?;
     let (main, info) = remux(root, &take, take::SCREEN, progress)?;
     progress.update("Recovering camera", 0.4)?;

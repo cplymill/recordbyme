@@ -1,12 +1,14 @@
 //! User-controlled update checks shared by all three Windows interfaces.
 //! Network work runs off the UI thread. A download never executes itself.
+mod activity;
 mod feed;
 use crate::{
     edit::Job,
     library,
-    style::{colors, tr},
+    style::{self, colors, tr},
 };
 use eframe::egui::{self, Context, Ui};
+use egui_phosphor::regular as icon;
 use feed::{Catalog, Release};
 use recordbyme::bundle::VERSION;
 use serde::{Deserialize, Serialize};
@@ -17,18 +19,50 @@ use std::{
 
 const PREFS: &str = "updates.json";
 const INTERVAL: u64 = 6 * 60 * 60;
-#[derive(Default, Serialize, Deserialize)]
+const PREVIEW_BUILD: bool = !env!("CARGO_PKG_VERSION_PRE").is_empty();
+#[derive(Serialize, Deserialize)]
 #[serde(default)]
 struct Choices {
     auto: bool,
-    preview: bool,
+    // Only persist a release channel when the user has chosen one. Checking
+    // manually or snoozing a preview must not opt a future stable build in.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    preview: Option<bool>,
     skipped: String,
     remind: u64,
     dismissed: Vec<String>,
     impressions: Vec<(String, u8)>,
 }
 
+impl Default for Choices {
+    fn default() -> Self {
+        Self {
+            auto: true,
+            preview: None,
+            skipped: String::new(),
+            remind: 0,
+            dismissed: Vec::new(),
+            impressions: Vec::new(),
+        }
+    }
+}
+
 impl Choices {
+    fn previews(&self, preview_build: bool) -> bool {
+        self.preview.unwrap_or(preview_build)
+    }
+
+    fn load() -> Self {
+        library::load::<Option<Self>>(PREFS).unwrap_or_else(|| Self {
+            preview: library::legacy()
+                .and_then(|root| {
+                    crate::edit::project::read_json(&root.join("app-settings.json")).ok()
+                })
+                .and_then(|data| data["experimentalUpdatesEnabled"].as_bool()),
+            ..Self::default()
+        })
+    }
+
     fn admits(&self, item: &feed::Notice) -> bool {
         !self.dismissed.contains(&item.id)
             && !self.impressions.iter().any(|(id, count)| {
@@ -70,26 +104,16 @@ pub struct Updates {
     installer: Option<PathBuf>,
     error: Option<String>,
     expanded: bool,
+    focus_update: bool,
+    activity: activity::Activity,
     shown: Vec<String>,
 }
 
 impl Updates {
     pub fn new(editor: bool) -> Self {
-        let choices = library::load::<Option<Choices>>(PREFS).unwrap_or_else(|| {
-            let preview = library::legacy()
-                .and_then(|root| {
-                    crate::edit::project::read_json(&root.join("app-settings.json")).ok()
-                })
-                .and_then(|data| data["experimentalUpdatesEnabled"].as_bool())
-                .unwrap_or(false);
-            Choices {
-                preview,
-                ..Default::default()
-            }
-        });
         let last = library::load::<u64>("last-update-check.json");
-        Self {
-            choices,
+        let updates = Self {
+            choices: Choices::load(),
             editor,
             next: now()
                 .saturating_add(15)
@@ -99,8 +123,17 @@ impl Updates {
             installer: None,
             error: None,
             expanded: false,
+            focus_update: false,
+            activity: activity::Activity::default(),
             shown: Vec::new(),
+        };
+        #[cfg(all(feature = "screenshots", not(test)))]
+        if std::env::var("STUDIO_VIEW").as_deref() == Ok("update") {
+            let mut sample = updates;
+            sample.simulate_update();
+            return sample;
         }
+        updates
     }
     fn persist(&mut self) {
         if let Err(e) = library::store(PREFS, &self.choices) {
@@ -108,7 +141,7 @@ impl Updates {
         }
     }
     fn check(&mut self, manual: bool) {
-        if self.job.is_some() {
+        if self.job.is_some() || self.activity.quiet {
             return;
         }
         self.error = None;
@@ -117,7 +150,7 @@ impl Updates {
             self.choices.remind = 0;
             self.persist();
         }
-        let preview = self.choices.preview;
+        let preview = self.choices.previews(PREVIEW_BUILD);
         let editor = self.editor;
         self.next = now().saturating_add(INTERVAL);
         self.job = Some(
@@ -128,6 +161,9 @@ impl Updates {
         );
     }
     fn latest(&self) -> Option<&Release> {
+        if self.activity.quiet {
+            return None;
+        }
         self.results
             .as_ref()?
             .releases
@@ -135,7 +171,7 @@ impl Updates {
             .filter(|r| r.tag != self.choices.skipped && self.choices.remind <= now())
     }
     fn download(&mut self, r: Release) {
-        if self.job.is_some() {
+        if self.job.is_some() || self.activity.quiet {
             return;
         }
         self.error = None;
@@ -148,6 +184,28 @@ impl Updates {
         }));
     }
     pub fn tick(&mut self, ctx: &Context, idle: bool) {
+        let time = now();
+        let due = self.choices.auto && time >= self.next;
+        let pending = self.job.is_some()
+            || self.results.as_ref().is_some_and(|data| {
+                data.releases
+                    .first()
+                    .is_some_and(|r| r.tag != self.choices.skipped)
+                    || !data.notices.is_empty()
+            });
+        self.activity.update(idle, due || pending || self.expanded);
+        // A worker can finish just as capture starts. Leave its result queued
+        // until idle, including errors and the last-check timestamp write.
+        if self.activity.quiet {
+            if idle {
+                ctx.request_repaint_after(Duration::from_secs(1));
+            }
+            return;
+        }
+        if pending {
+            // A different RES Producer window can start or stop a recording.
+            ctx.request_repaint_after(Duration::from_secs(1));
+        }
         if let Some(result) = self.job.as_mut().and_then(Job::poll) {
             self.job = None;
             match result {
@@ -160,17 +218,30 @@ impl Updates {
                 Err(e) => self.error = Some(e),
             }
         }
+        let background = !cfg!(any(test, feature = "screenshots"));
+        if self.job.is_none() && due && background {
+            // Respect an opt-out or channel change in another open window.
+            let saved = Choices::load();
+            if saved.previews(PREVIEW_BUILD) != self.choices.previews(PREVIEW_BUILD) {
+                self.results = None;
+                self.installer = None;
+            }
+            self.choices = saved;
+            if !self.choices.auto {
+                return;
+            }
+            let last = library::load::<u64>("last-update-check.json");
+            if last > time || time >= last.saturating_add(INTERVAL) {
+                self.check(false)
+            } else {
+                self.next = last.saturating_add(INTERVAL);
+            }
+        }
+        // In a motionless Quick Record bar or editor a newly started check
+        // must wake the UI again without waiting for mouse activity.
         if self.job.is_some() {
             ctx.request_repaint_after(Duration::from_millis(120));
-        } else if self.choices.auto && idle && !cfg!(any(test, feature = "screenshots")) {
-            if now() >= self.next {
-                let last = library::load::<u64>("last-update-check.json").min(now());
-                if now() >= last.saturating_add(INTERVAL) {
-                    self.check(false)
-                } else {
-                    self.next = last.saturating_add(INTERVAL);
-                }
-            }
+        } else if self.choices.auto && background {
             ctx.request_repaint_after(Duration::from_secs(self.next.saturating_sub(now()).max(1)));
         }
     }
@@ -178,31 +249,81 @@ impl Updates {
     pub fn available(&self) -> bool {
         self.latest().is_some()
     }
-    pub fn settings_button(&self, ui: &mut Ui, rect: egui::Rect, label: &str) -> bool {
-        let release = self.available();
-        let unread = self.results.as_ref().is_some_and(|data| {
-            data.notices
-                .iter()
-                .any(|item| !self.shown.contains(&item.id) && self.choices.admits(item))
-        });
-        let title = if release {
-            format!("{label}  ·  {}", tr("Update available"))
-        } else {
-            label.to_owned()
-        };
-        let clicked = crate::style::icon_btn(
-            ui,
-            rect,
-            &title,
-            egui_phosphor::regular::GEAR_SIX,
-            colors(ui).soft,
-        );
-        if release || unread {
-            ui.painter().circle_filled(
-                rect.right_top() + egui::vec2(-6., 6.),
-                3.5,
-                colors(ui).mint,
-            );
+    pub fn settings_button(
+        &mut self,
+        ui: &mut Ui,
+        rect: egui::Rect,
+        label: &str,
+        notice: Option<egui::Rect>,
+    ) -> bool {
+        let c = colors(ui);
+        if let Some(release) = self.latest() {
+            let message = tr("Update available");
+            let target = notice.unwrap_or(rect);
+            let action = style::hit(ui, target, "available-update", ui.is_enabled());
+            let tip = format!("{message}  ·  RES Producer {}", release.version);
+            action.widget_info(|| {
+                egui::WidgetInfo::labeled(egui::WidgetType::Button, ui.is_enabled(), &tip)
+            });
+            let (fill, ink) = if action.hovered() {
+                (c.mint, c.bg)
+            } else {
+                (c.select, c.mint)
+            };
+            style::paint(ui, target, 9, fill, c.mint);
+            if let Some(badge) = notice {
+                style::text(
+                    ui,
+                    badge.left_center() + egui::vec2(19., 0.),
+                    egui::Align2::CENTER_CENTER,
+                    icon::DOWNLOAD_SIMPLE,
+                    18.,
+                    ink,
+                );
+                let mut text = badge;
+                text.min.x += 32.;
+                text.max.x -= 10.;
+                style::centered_title(ui, text, message, 14., ink);
+            } else {
+                // Keep the gear and its original hit area on compact toolbars.
+                style::text(
+                    ui,
+                    rect.center(),
+                    egui::Align2::CENTER_CENTER,
+                    icon::GEAR_SIX,
+                    20.,
+                    ink,
+                );
+                let corner = rect.right_top() + egui::vec2(-8., 8.);
+                ui.painter().circle_filled(corner, 8., c.mint);
+                style::text(
+                    ui,
+                    corner,
+                    egui::Align2::CENTER_CENTER,
+                    icon::ARROW_DOWN,
+                    13.,
+                    c.bg,
+                );
+            }
+            if action.on_hover_text(tip).clicked() {
+                self.expanded = true;
+                self.focus_update = true;
+                return true;
+            }
+            if notice.is_none() {
+                return false;
+            }
+        }
+        let unread = !self.activity.quiet
+            && self.results.as_ref().is_some_and(|data| {
+                data.notices
+                    .iter()
+                    .any(|item| !self.shown.contains(&item.id) && self.choices.admits(item))
+            });
+        let clicked = style::icon_btn(ui, rect, label, icon::GEAR_SIX, c.soft);
+        if unread {
+            ui.painter()
+                .circle_filled(rect.right_top() + egui::vec2(-6., 6.), 3.5, c.mint);
         }
         clicked
     }
@@ -246,10 +367,12 @@ impl Updates {
             changed |= ui
                 .checkbox(&mut self.choices.auto, tr("Check automatically when idle"))
                 .changed();
+            let mut preview = self.choices.previews(PREVIEW_BUILD);
             if ui
-                .checkbox(&mut self.choices.preview, tr("Include preview releases"))
+                .checkbox(&mut preview, tr("Include preview releases"))
                 .changed()
             {
+                self.choices.preview = Some(preview);
                 self.results = None;
                 self.installer = None;
                 self.choices.skipped.clear();
@@ -257,12 +380,25 @@ impl Updates {
                 changed = true;
             }
             ui.horizontal_wrapped(|ui| {
-                if ui.button(tr("Check for updates")).clicked() {
-                    self.check(true)
+                if ui
+                    .add_enabled(
+                        !self.activity.quiet,
+                        egui::Button::new(tr("Check for updates")),
+                    )
+                    .clicked()
+                {
+                    self.check(true);
+                    ui.ctx().request_repaint();
                 }
                 ui.hyperlink_to(tr("Releases"), feed::PAGE);
             });
         });
+        if self.activity.quiet {
+            if changed {
+                self.persist();
+            }
+            return;
+        }
         if let Some(job) = &self.job {
             let (label, n) = job.progress.status();
             ui.add(egui::ProgressBar::new(n).text(tr(&label)));
@@ -270,11 +406,14 @@ impl Updates {
                 job.progress.cancel();
             }
         } else if let Some(latest) = self.latest().cloned() {
-            ui.strong(format!(
+            let heading = ui.strong(format!(
                 "RES Producer {}  ·  {:.0} MB",
                 latest.version,
                 latest.size as f64 / 1_000_000.
             ));
+            if std::mem::take(&mut self.focus_update) {
+                heading.scroll_to_me(Some(egui::Align::Center));
+            }
             if !latest.notes.is_empty() {
                 ui.collapsing(tr("Release notes"), |ui| {
                     ui.label(&latest.notes);
@@ -341,16 +480,16 @@ impl Updates {
     }
 }
 
-#[cfg(test)]
+#[cfg(any(test, feature = "screenshots"))]
 impl Updates {
     pub(crate) fn simulate_update(&mut self) {
         let release = Release {
             version: semver::Version::parse("9.0.1").unwrap(),
             tag: "v9.0.1".into(),
             name: String::new(),
-            size: 1,
+            size: 52_500_000,
             digest: String::new(),
-            notes: String::new(),
+            notes: "Sample release for the offline interface check.".into(),
         };
         self.results = Some(Catalog {
             releases: vec![release],
@@ -392,9 +531,58 @@ mod tests {
         assert!(!prefs.admits(&unlimited));
     }
     #[test]
+    fn defaults_follow_the_build_without_overwriting_saved_preferences() {
+        let default = Choices::default();
+        assert!(default.auto && default.previews(true) && !default.previews(false));
+        assert_eq!(
+            PREVIEW_BUILD,
+            !semver::Version::parse(VERSION).unwrap().pre.is_empty()
+        );
+        let partial: Choices = serde_json::from_str(r#"{"remind": 42}"#).unwrap();
+        assert!(partial.auto && partial.previews(true));
+        let saved = serde_json::to_value(&partial).unwrap();
+        assert!(saved.get("preview").is_none());
+        let on_stable: Choices = serde_json::from_value(saved).unwrap();
+        assert!(!on_stable.previews(false));
+        for enabled in [false, true] {
+            let prior = serde_json::json!({"auto": enabled, "preview": enabled});
+            let choices: Choices = serde_json::from_value(prior).unwrap();
+            assert_eq!(choices.auto, enabled);
+            assert_eq!(choices.previews(false), enabled);
+            assert_eq!(choices.previews(true), enabled);
+        }
+    }
+
+    #[test]
+    fn a_finished_check_waits_for_idle_and_never_downloads_on_its_own() {
+        let ctx = Context::default();
+        let mut updates = Updates::new(false);
+        updates.simulate_update();
+        let data = updates.results.take().unwrap();
+        updates.job = Some(Job::start("Simulated check", move |_| {
+            Ok(Outcome::Checked(data))
+        }));
+        updates.tick(&ctx, false);
+        assert!(!updates.available() && updates.job.is_some());
+        let start = std::time::Instant::now();
+        while updates.job.is_some() {
+            assert!(start.elapsed() < Duration::from_secs(5));
+            updates.tick(&ctx, true);
+            std::thread::yield_now();
+        }
+        assert!(updates.available() && updates.installer.is_none());
+        updates.tick(&ctx, false);
+        assert!(!updates.available());
+        updates.check(true);
+        assert!(updates.job.is_none());
+        updates.tick(&ctx, true);
+        assert!(updates.available());
+    }
+
+    #[test]
     fn skipped_release_and_deferred_reminders_do_not_reappear_early() {
         let mut updates = Updates::new(false);
-        assert!(!updates.choices.auto && !updates.available());
+        assert!(updates.choices.auto && !updates.available());
         updates.simulate_update();
         assert!(updates.available());
         updates.choices.remind = now() + 3600;

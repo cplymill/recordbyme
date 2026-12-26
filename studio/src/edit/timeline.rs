@@ -2,9 +2,12 @@
 //! continuous output clock used by playback, audio mixing and both exporters.
 use super::{Result, media::Track, model::*};
 
+pub(super) const MAX_MS: f64 = 2_419_200_000.;
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Item {
     Video(usize),
+    VideoLayer(usize),
     Audio(usize),
     Zoom(usize),
     Note(usize),
@@ -16,17 +19,17 @@ pub struct Time {
     pub output: f64,
     pub timeline: f64,
     pub source: f64,
-    pub clip: usize,
+    pub clip: Option<usize>,
 }
 
 #[derive(Clone, Debug)]
-struct Segment {
-    output: f64,
-    start: f64,
-    end: f64,
+pub(super) struct Segment {
+    pub output: f64,
+    pub start: f64,
+    pub end: f64,
     source: f64,
     speed: f64,
-    clip: usize,
+    pub clip: Option<usize>,
 }
 #[derive(Clone, Copy, Eq, PartialEq)]
 pub enum Clock {
@@ -78,7 +81,7 @@ impl Segment {
 
 #[derive(Clone, Debug)]
 pub struct Map {
-    segments: Vec<Segment>,
+    pub(super) segments: Vec<Segment>,
     pub duration: f64,
     ordered_sources: bool,
 }
@@ -86,27 +89,68 @@ pub struct Map {
 impl Map {
     pub fn new(edit: &Edit) -> Self {
         assert!(!edit.clip_regions.is_empty(), "A timeline requires video");
-        let mut result = Self {
-            segments: Vec::with_capacity(edit.clip_regions.len()),
-            duration: 0.,
-            ordered_sources: true,
-        };
-        for (i, clip) in edit.clip_regions.iter().enumerate() {
-            result.segments.push(Segment {
-                output: result.duration,
-                start: clip.span.start_ms,
-                end: clip.span.end_ms,
-                source: clip.source_start(),
-                speed: clip.speed,
-                clip: i,
-            });
-            result.duration += clip.span.duration();
+        let mut segments: Vec<_> = edit
+            .clip_regions
+            .iter()
+            .enumerate()
+            .map(|(i, c)| Segment {
+                start: c.span.start_ms,
+                end: c.span.end_ms,
+                source: c.source_start(),
+                speed: c.speed,
+                clip: Some(i),
+                output: 0.,
+            })
+            .collect();
+        // Playback keeps the union of visible video intervals. Fill only holes
+        // between primary clips, so overlaps neither repeat nor extend time.
+        if !edit.video_layers.is_empty() {
+            let mut layers: Vec<_> = edit.video_layers.iter().map(|v| &v.span).collect();
+            layers.sort_by(|a, b| a.start_ms.total_cmp(&b.start_ms));
+            let mut until: f64 = 0.;
+            let mut primary = 0;
+            for span in layers {
+                let mut start = span.start_ms.max(until);
+                until = until.max(span.end_ms);
+                while start < span.end_ms {
+                    let mut end = span.end_ms;
+                    if let Some(c) = edit.clip_regions.get(primary) {
+                        if c.span.end_ms <= start {
+                            primary += 1;
+                            continue;
+                        }
+                        if c.span.start_ms <= start {
+                            start = c.span.end_ms;
+                            continue;
+                        }
+                        end = end.min(c.span.start_ms);
+                    }
+                    segments.push(Segment {
+                        start,
+                        end,
+                        output: 0.,
+                        source: start,
+                        speed: 1.,
+                        clip: None,
+                    });
+                    start = end;
+                }
+            }
+            segments.sort_by(|a, b| a.start.total_cmp(&b.start));
         }
-        result.ordered_sources = result
-            .segments
+        let mut duration = 0.;
+        for s in &mut segments {
+            s.output = duration;
+            duration += s.end - s.start;
+        }
+        let ordered_sources = segments
             .windows(2)
             .all(|w| w[0].limit(Clock::Source) <= w[1].source);
-        result
+        Self {
+            segments,
+            duration,
+            ordered_sources,
+        }
     }
     pub fn at_output(&self, t: f64) -> Time {
         let i = self
@@ -124,7 +168,7 @@ impl Map {
         self.segments[i].at(t)
     }
     pub fn timeline_for_source(&self, t: f64, end: bool) -> f64 {
-        for s in &self.segments {
+        for s in self.segments.iter().filter(|s| s.clip.is_some()) {
             let local = (t - s.source) / s.speed;
             if local >= 0. && (local < s.end - s.start || end && local <= s.end - s.start) {
                 return s.start + local;
@@ -196,7 +240,7 @@ impl Map {
     }
 }
 
-fn next_id<'a>(prefix: &str, spans: impl Iterator<Item = &'a Span>) -> String {
+pub(super) fn next_id<'a>(prefix: &str, spans: impl Iterator<Item = &'a Span>) -> String {
     let max = spans
         .filter_map(|s| {
             s.id.strip_prefix(prefix)?
@@ -257,6 +301,7 @@ impl Edit {
     pub fn span(&self, item: Item) -> Option<&Span> {
         Some(match item {
             Item::Video(i) => &self.clip_regions.get(i)?.span,
+            Item::VideoLayer(i) => &self.video_layers.get(i)?.span,
             Item::Audio(i) => &self.audio_regions.get(i)?.span,
             Item::Zoom(i) => &self.zoom_regions.get(i)?.span,
             Item::Note(i) => &self.annotation_regions.get(i)?.span,
@@ -266,13 +311,21 @@ impl Edit {
     pub fn items(&self) -> impl Iterator<Item = Item> + '_ {
         (0..self.clip_regions.len())
             .map(Item::Video)
+            .chain((0..self.video_layers.len()).map(Item::VideoLayer))
             .chain((0..self.zoom_regions.len()).map(Item::Zoom))
             .chain((0..self.annotation_regions.len()).map(Item::Note))
             .chain((0..self.audio_regions.len()).map(Item::Audio))
             .chain((0..self.auto_captions.len()).map(Item::Caption))
     }
     pub fn last_ms(&self) -> f64 {
-        self.clip_regions.last().map_or(0., |c| c.span.end_ms)
+        self.video_layers.iter().map(|v| v.span.end_ms).fold(
+            self.clip_regions.last().map_or(0., |c| c.span.end_ms),
+            f64::max,
+        )
+    }
+    /// The End key places the playhead just past the last visible frame.
+    pub(super) fn frame_time(&self, t: f64) -> f64 {
+        t.min((self.last_ms() - 0.001).max(0.))
     }
     pub fn track(&self, clip: &Clip, track: &Track) -> Gain {
         self.source_audio_track_settings_by_clip
@@ -282,7 +335,7 @@ impl Edit {
             .cloned()
             .unwrap_or_default()
     }
-    fn retain_captions(&mut self) {
+    pub(super) fn retain_captions(&mut self) {
         if !self.auto_captions.is_empty() {
             Map::new(self).map_cues(&mut self.auto_captions, Clock::Timeline, Clock::Timeline);
         }
@@ -299,6 +352,10 @@ impl Edit {
                     .retain(|a| a.parent() != Some(clip.span.id.as_str()));
                 self.source_audio_track_settings_by_clip
                     .remove(&clip.span.id);
+                self.retain_captions();
+            }
+            Item::VideoLayer(i) => {
+                self.video_layers.remove(i);
                 self.retain_captions();
             }
             Item::Audio(i) => {
@@ -361,6 +418,14 @@ impl Edit {
                 self.clip_regions[i].span.end_ms = t;
                 self.clip_regions.insert(i + 1, right);
             }
+            Item::VideoLayer(i) => {
+                let mut tail = self.video_layers[i].clone();
+                tail.span.id = next_id("video", self.video_layers.iter().map(|v| &v.span));
+                tail.source_offset_ms = tail.source_at(t);
+                tail.span.start_ms = t;
+                self.video_layers[i].span.end_ms = t;
+                self.video_layers.insert(i + 1, tail);
+            }
             Item::Audio(i) => {
                 let new_id = self.audio_id();
                 let right = self.audio_regions[i].split_at(t, new_id);
@@ -379,6 +444,9 @@ impl Edit {
         let scale = clip.speed / speed;
         let range = &clip.span;
         let new_end = range.start_ms + range.duration() * scale;
+        if new_end > MAX_MS {
+            return Err("The slower clip would exceed the timeline limit.".into());
+        }
         if new_end - range.start_ms < 1. {
             return Err("A clip must last at least one millisecond.".into());
         }
@@ -435,20 +503,124 @@ impl Edit {
         Ok(())
     }
 
+    fn move_video(&mut self, item: Item, start: f64, end: f64) -> Result<()> {
+        let (min, max) = self.video_bounds(item);
+        if start < min || end > max + 0.001 {
+            return Err("Move the clip into a gap on its video row.".into());
+        }
+        let old = self.span(item).ok_or("Select a video clip.")?.clone();
+        let delta = start - old.start_ms;
+        if delta.abs() < 0.000001 {
+            return Ok(());
+        }
+        let shift = |s: &mut Span| {
+            s.start_ms += delta;
+            s.end_ms += delta;
+        };
+        // The primary recording owns its detached source tracks and zooms.
+        if let Item::Video(_) = item {
+            for a in &mut self.audio_regions {
+                if a.parent() == Some(old.id.as_str()) {
+                    shift(&mut a.span)
+                }
+            }
+            for z in &mut self.zoom_regions {
+                if z.span.start_ms >= old.start_ms && z.span.end_ms <= old.end_ms {
+                    shift(&mut z.span)
+                }
+            }
+            self.zoom_regions
+                .sort_by(|a, b| a.span.start_ms.total_cmp(&b.span.start_ms));
+        }
+        // Captions and notes on a stand-alone ending follow that footage.
+        // Moving an overlay must leave the underlying recording's edits alone.
+        let underneath: Vec<_> = if let Item::VideoLayer(i) = item {
+            self.clip_regions
+                .iter()
+                .map(|c| &c.span)
+                .chain(
+                    self.video_layers
+                        .iter()
+                        .enumerate()
+                        .filter(|(j, _)| *j != i)
+                        .map(|(_, v)| &v.span),
+                )
+                .filter(|s| s.start_ms < old.end_ms && old.start_ms < s.end_ms)
+                .collect()
+        } else {
+            vec![]
+        };
+        let follows = |s: &Span| {
+            s.start_ms >= old.start_ms
+                && s.end_ms <= old.end_ms
+                && !underneath
+                    .iter()
+                    .any(|b| b.start_ms < s.end_ms && s.start_ms < b.end_ms)
+        };
+        for a in &mut self.annotation_regions {
+            if follows(&a.span) {
+                shift(&mut a.span)
+            }
+        }
+        for cue in &mut self.auto_captions {
+            if follows(&cue.span) {
+                shift(&mut cue.span);
+                for w in &mut cue.words {
+                    w.start_ms += delta;
+                    w.end_ms += delta;
+                }
+            }
+        }
+        for m in &mut self.markers {
+            if old.contains(*m) && !underneath.iter().any(|s| s.contains(*m)) {
+                *m += delta;
+            }
+        }
+        self.markers.sort_by(f64::total_cmp);
+        let span = match item {
+            Item::Video(i) => {
+                let clip = &mut self.clip_regions[i];
+                // Pin the source timestamp before changing the timeline start.
+                // Otherwise dragging to zero would restore the deleted opening.
+                clip.source_start_ms = Some(clip.source_start());
+                &mut clip.span
+            }
+            Item::VideoLayer(i) => &mut self.video_layers[i].span,
+            _ => unreachable!(),
+        };
+        span.start_ms = start;
+        span.end_ms = end;
+        self.retain_captions();
+        Ok(())
+    }
+
     pub fn set_range(&mut self, item: Item, start: f64, end: f64, moving: bool) -> Result<()> {
         let span = self.span(item).ok_or("Select a timeline item.")?;
         if !start.is_finite()
             || !end.is_finite()
             || start < 0.
-            || end > self.last_ms().max(span.end_ms) + 0.01
+            || end > MAX_MS
+            || (!matches!(item, Item::VideoLayer(_))
+                && !(moving && matches!(item, Item::Video(_)))
+                && end > self.last_ms().max(span.end_ms) + 0.01)
             || end - start < 1.
         {
             return Err("Keep the selection inside the timeline.".into());
         }
         let delta = start - span.start_ms;
+        if moving
+            && matches!(item, Item::Video(_) | Item::VideoLayer(_))
+            && ((end - start) - span.duration()).abs() > 0.001
+        {
+            return Err("Moving a video must preserve its duration.".into());
+        }
         let target = match item {
+            Item::Video(_) | Item::VideoLayer(_) if moving => {
+                return self.move_video(item, start, end);
+            }
+            Item::VideoLayer(i) => return self.trim_layer(i, start, end),
             Item::Video(i) => {
-                if moving || start < span.start_ms || end > span.end_ms {
+                if start < span.start_ms || end > span.end_ms {
                     return Err("Trim the clip from either end.".into());
                 }
                 let c = &mut self.clip_regions[i];

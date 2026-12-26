@@ -370,6 +370,19 @@ fn webcam(ui: &mut Ui, e: &mut Edit) -> super::Result<()> {
     Ok(())
 }
 
+fn playback_speed(ui: &mut Ui, current: f64) -> f64 {
+    let mut speed = current;
+    ComboBox::from_id_salt("speed")
+        .selected_text(format!("{}   {speed}×", tr("Playback")))
+        .width(ui.available_width())
+        .show_ui(ui, |ui| {
+            for s in [0.25, 0.5, 0.75, 1., 1.25, 1.5, 1.75, 2., 3., 4.] {
+                ui.selectable_value(&mut speed, s, format!("{s}×"));
+            }
+        });
+    speed
+}
+
 fn gain(ui: &mut Ui, v: &mut Gain) {
     slider(ui, tr("Volume"), &mut v.volume, 0.0..=2.);
     ui.checkbox(&mut v.normalize, tr("Normalize"));
@@ -432,9 +445,14 @@ impl Session {
         }
     }
     fn clip_settings(&mut self, ui: &mut Ui, event: &mut Option<Event>) -> super::Result<()> {
-        let i = match self.selected {
+        let item = self
+            .selected
+            .filter(|s| matches!(s, Item::Video(_) | Item::VideoLayer(_)))
+            .or_else(|| self.video_at_cursor());
+        let i = match item {
             Some(Item::Video(i)) => i,
-            _ => self.video_at_cursor(),
+            Some(Item::VideoLayer(i)) => return self.layer_settings(ui, i, event),
+            _ => return Ok(()),
         };
         section(ui, &format!("{} {}", tr("Video clip"), i + 1));
         let clip = &self.edit().clip_regions[i];
@@ -447,19 +465,23 @@ impl Session {
                 self.doc.source.info.height
             ),
         );
-        let mut speed = clip.speed;
-        ComboBox::from_id_salt("speed")
-            .selected_text(format!("Playback   {speed}×"))
-            .width(ui.available_width())
-            .show_ui(ui, |ui| {
-                for s in [0.25, 0.5, 0.75, 1., 1.25, 1.5, 1.75, 2., 3., 4.] {
-                    ui.selectable_value(&mut speed, s, format!("{s}×"));
-                }
-            });
+        let speed = playback_speed(ui, clip.speed);
         if speed != clip.speed {
             self.model().retime(i, speed)?;
         }
-        self.trim_tools(ui, Item::Video(i), event);
+        let item = Item::Video(i);
+        let target = self.edit().video_bounds(item).0;
+        let span = &self.edit().clip_regions[i].span;
+        if span.start_ms > target + 0.001
+            && action(ui, icon::ARROW_LEFT, tr("Close gap before clip"))
+        {
+            let end = target + span.duration();
+            self.model().set_range(item, target, end, true)?;
+            self.select(item);
+            self.seek(target);
+            self.scroll = self.scroll.min(target);
+        }
+        self.trim_tools(ui, item, event);
         if self.doc.source.tracks.is_empty() {
             hint(ui, tr("This video has no source audio."));
             return Ok(());
@@ -495,6 +517,63 @@ impl Session {
                 e.source_audio_track_settings_by_clip.clear();
             }
         }
+        Ok(())
+    }
+    fn layer_settings(
+        &mut self,
+        ui: &mut Ui,
+        i: usize,
+        event: &mut Option<Event>,
+    ) -> super::Result<()> {
+        let layer = &self.edit().video_layers[i];
+        section(
+            ui,
+            &format!("{} {}", tr("Video layer"), layer.track_index + 2),
+        );
+        ui.add(Label::new(file_label(&layer.video_path)).truncate())
+            .on_hover_text(&layer.video_path);
+        if ui
+            .small_button(tr("Relink video file"))
+            .on_hover_text(tr("Updates every clip that uses this file."))
+            .clicked()
+        {
+            *event = Some(Event::AddVideo(Some(i)));
+        }
+        let speed = playback_speed(ui, layer.speed);
+        if speed != layer.speed {
+            self.model().retime_layer(i, speed)?;
+        }
+        self.trim_tools(ui, Item::VideoLayer(i), event);
+        let layer = &mut self.model().video_layers[i];
+        section(ui, tr("Clip audio"));
+        if layer.has_audio {
+            ui.checkbox(&mut layer.muted, tr("Mute this clip"));
+            gain(ui, &mut layer.gain);
+        } else {
+            hint(ui, tr("This video has no source audio."));
+        }
+        section(ui, tr("Position"));
+        slider(ui, tr("Size (%)"), &mut layer.size, 1.0..=100.);
+        ui.horizontal_wrapped(|ui| {
+            ui.add(
+                DragValue::new(&mut layer.position.x)
+                    .prefix("X ")
+                    .range(0.0..=100.),
+            );
+            ui.add(
+                DragValue::new(&mut layer.position.y)
+                    .prefix("Y ")
+                    .range(0.0..=100.),
+            );
+        });
+        hint(
+            ui,
+            if layer.size >= 100. {
+                tr("Reduce the size to move the video in the preview.")
+            } else {
+                tr("Drag this layer on the preview.")
+            },
+        );
         Ok(())
     }
     fn trim_tools(&mut self, ui: &mut Ui, item: Item, event: &mut Option<Event>) {

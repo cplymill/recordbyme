@@ -75,6 +75,23 @@ impl Bar {
     }
 }
 #[test]
+fn update_highlights_the_gear_without_opening_or_resizing_the_toolbar() {
+    let mut b = Bar::new();
+    b.ctx
+        .style_mut(|s| s.scroll_animation = eframe::egui::style::ScrollAnimation::none());
+    b.app.updates.simulate_update();
+    b.settle();
+    assert!(b.app.panel.is_none());
+    assert_eq!(b.app.height, SIZE[1]);
+    b.label("Record");
+    b.click(b.label(egui_phosphor::regular::ARROW_DOWN));
+    assert_eq!(b.app.panel, Some(Panel::Settings));
+    b.label("Download installer");
+    b.click(b.label("Skip this version"));
+    assert!(!b.app.updates.available());
+}
+
+#[test]
 fn recording_requires_a_source_and_audio_and_camera_are_opt_in() {
     let mut b = Bar::new();
     assert_eq!(b.app.height, SIZE[1]);

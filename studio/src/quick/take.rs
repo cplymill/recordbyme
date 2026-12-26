@@ -84,8 +84,8 @@ impl Take {
         .then_some(stamp)
     }
     pub fn library(root: &Path) -> Vec<(PathBuf, String)> {
-        Self::discover(root)
-            .into_iter()
+        recordbyme::recordings::library_roots(root)
+            .flat_map(|dir| Self::discover(&dir))
             .filter_map(|dir| {
                 let t = Self::stamp(&dir)?;
                 let bytes = dir.join(SCREEN).metadata().ok()?.len();

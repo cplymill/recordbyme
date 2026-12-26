@@ -48,15 +48,15 @@ impl Take {
 fn place(edit: &mut Edit, path: &Path, start: f64, duration: f64) -> Option<Item> {
     let map = Map::new(edit);
     let mut parts = vec![];
-    for clip in &edit.clip_regions {
-        let a = map.at_timeline(clip.span.start_ms).output;
-        let b = a + clip.span.duration();
+    for clip in &map.segments {
+        let a = clip.output;
+        let b = a + (clip.end - clip.start);
         let first = start.max(a);
         let last = (start + duration).min(b);
         if first >= last {
             continue;
         }
-        let left = clip.span.start_ms + first - a;
+        let left = clip.start + first - a;
         parts.push(Audio {
             span: Span::new("", left, left + (last - first)),
             audio_path: path.to_string_lossy().into_owned(),

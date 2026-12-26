@@ -63,6 +63,8 @@ pub(crate) fn edit_take(
     edit.delete(Item::Video(0))?;
     edit.add_cue(460., "RES Producer".into())?;
     edit.add_note(550., "figure", String::new())?;
+    let kept = edit.clip_regions[0].span.duration();
+    edit.set_range(Item::Video(0), 0., kept, true)?;
     edit.output.export_backend_preference = "cpu".into();
     edit.output.mp4_frame_rate = 30;
     edit.output.write_srt = true;

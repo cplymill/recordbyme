@@ -47,13 +47,39 @@ impl Audio {
     }
 }
 
-fn plan(source: &Source, e: &Edit) -> Result<Vec<Piece>> {
+fn plan(source: &Source, e: &Edit, map: &Map) -> Result<Vec<Piece>> {
     let mut pieces = vec![];
-    let mut elapsed = 0.;
-    for clip in &e.clip_regions {
-        let span = &clip.span;
-        let out = |t: f64| samples(elapsed + (t - span.start_ms));
-        if !clip.muted {
+    // Each layer contributes its soundtrack once, even where it spans
+    // several cuts on the primary video row. A silent layer stays silent.
+    for layer in &e.video_layers {
+        let gain = layer.gain.level();
+        if layer.muted || !layer.has_audio || gain <= 0. {
+            continue;
+        }
+        let path = media::local_path(&layer.video_path, Path::new(""))?;
+        if !path.is_file() || !media::extension_is(&path, media::VIDEO) {
+            return Err(format!("Missing video layer. {}", path.display()));
+        }
+        let start = map.at_timeline(layer.span.start_ms).output;
+        pieces.push(Piece {
+            path,
+            stream: 0,
+            start: samples(start),
+            end: samples(start + layer.span.duration()),
+            offset: layer.source_offset_ms,
+            speed: layer.speed,
+            gain,
+            duck: 0.,
+            voice: false,
+            clean: false,
+        });
+    }
+    for span in &map.segments {
+        let out = |t: f64| samples(span.output + (t - span.start));
+        if let Some(i) = span.clip
+            && !e.clip_regions[i].muted
+        {
+            let clip = &e.clip_regions[i];
             for tr in &source.tracks {
                 let Some(part) = tr.portion(clip) else {
                     continue;
@@ -77,8 +103,8 @@ fn plan(source: &Source, e: &Edit) -> Result<Vec<Piece>> {
             }
         }
         for a in &e.audio_regions {
-            let start = a.span.start_ms.max(span.start_ms);
-            let end = a.span.end_ms.min(span.end_ms);
+            let start = a.span.start_ms.max(span.start);
+            let end = a.span.end_ms.min(span.end);
             let gain = a.gain.level();
             if start >= end || gain <= 0. {
                 continue;
@@ -110,7 +136,6 @@ fn plan(source: &Source, e: &Edit) -> Result<Vec<Piece>> {
         if pieces.len() > 100_000 {
             return Err("The timeline has too many simultaneous edits.".into());
         }
-        elapsed += span.duration();
     }
     pieces.sort_by_key(|p| p.start);
     Ok(pieces)
@@ -194,9 +219,10 @@ pub struct Mixer {
 }
 impl Mixer {
     pub fn new(source: &Source, e: &Edit, start_ms: f64) -> Result<Self> {
-        let length = samples(Map::new(e).duration);
+        let map = Map::new(e);
+        let length = samples(map.duration);
         let next = samples(start_ms).min(length);
-        let pieces = plan(source, e)?
+        let pieces = plan(source, e, &map)?
             .into_iter()
             .filter(|p| p.end > next)
             .collect();

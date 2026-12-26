@@ -18,9 +18,9 @@
 
 **Windows 应用和安装程序已用 Rust 完全重写。** 你可以录制屏幕、剪辑视频，也可以同时在 YouTube 和 Twitch 直播。直播时可在本地保留一份 MP4，切换到自带音频的休息视频，或把摄像头画面和虚拟形象放到画面的任意位置。
 
-**[下载 Windows x64 版 Preview 8](https://github.com/cplymill/RES-Producer/releases/download/v2.0.0-preview.8/RESProducer-2.0.0-preview.8-windows-x64.exe)** · [发行说明和 SHA-256](https://github.com/cplymill/RES-Producer/releases/tag/v2.0.0-preview.8) · [Rust 源码 ZIP](https://github.com/cplymill/RES-Producer/releases/download/v2.0.0-preview.8/RESProducer-2.0.0-preview.8-source.zip)
+**[下载 Windows x64 版 Preview 11](https://github.com/cplymill/RES-Producer/releases/download/v2.0.0-preview.11/RESProducer-2.0.0-preview.11-windows-x64.exe)** · [发行说明和 SHA-256](https://github.com/cplymill/RES-Producer/releases/tag/v2.0.0-preview.11) · [Rust 源码 ZIP](https://github.com/cplymill/RES-Producer/releases/download/v2.0.0-preview.11/RESProducer-2.0.0-preview.11-source.zip)
 
-> 此安装程序（52.5 MB）未经数字签名，包含全部三个工具。**正在使用 Preview 7 或更早的预览版？** 请手动安装一次 Preview 8，以便从改名后的仓库检查更新。旧版桌面应用请参阅 [Record By Me 1.x 版本](https://github.com/cplymill/RES-Producer/releases/tag/v1.6.0)和 [1.x 使用指南（英文）](https://github.com/cplymill/RES-Producer/blob/81a96258def6ffb3d8fb5edc42bec0f9a783ee8e/docs/using-record-by-me.md)。
+> 此安装程序（52.9 MB）未经数字签名，包含全部三个工具。**正在使用 Preview 7 或更早的预览版？** 请手动安装一次 Preview 11，以便从改名后的仓库检查更新。旧版桌面应用请参阅 [Record By Me 1.x 版本](https://github.com/cplymill/RES-Producer/releases/tag/v1.6.0)和 [1.x 使用指南（英文）](https://github.com/cplymill/RES-Producer/blob/81a96258def6ffb3d8fb5edc42bec0f9a783ee8e/docs/using-record-by-me.md)。
 
 [![工作室预览中的落日和左下角的 Orbit，右侧有混音器和两个直播平台，下方有五个场景](docs/media/native-studio.png)](docs/media/native-studio.png)
 
@@ -30,7 +30,9 @@
 | --- | --- | --- |
 | [直播工作室](docs/studio.md) | 直播、演示或录下观众看到的画面 | 合成画面和混合后的立体声音轨。可分别控制录制和直播。 |
 | [快速录制](docs/using-record-by-me.md#record-a-screen-or-window) | 录制后再调整旁白、电脑声音或摄像头位置 | 屏幕视频 MP4 和独立的配套文件。请把它们放在一起。 |
-| [视频编辑器](docs/using-record-by-me.md#edit-a-take) | 剪辑录制内容、导入视频或继续编辑已保存的项目 | 支持剪切、变速、缩放、图层、本地字幕、旁白和 MP4 或 GIF 导出。 |
+| [视频编辑器](docs/using-record-by-me.md#edit-a-take) | 剪辑录制内容、导入视频或继续编辑已保存的项目 | 在单独的图层上追加视频，移动和修剪片段，调整速度和缩放，添加字幕或旁白，导出 MP4 或 GIF。 |
+
+[在末尾追加视频](docs/using-record-by-me.md#add-another-video-at-the-end) · [剪辑后消除空隙](docs/using-record-by-me.md#move-a-trimmed-clip-to-the-start) · [查找录制文件](docs/using-record-by-me.md#find-or-change-the-recordings-folder)
 
 ![快速录制工具栏中的捕获来源、声音、麦克风、摄像头和倒计时](docs/media/native-quick.png)
 

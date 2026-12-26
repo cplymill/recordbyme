@@ -182,27 +182,96 @@ fn install_folder(stage: tempfile::TempDir, root: &Path) -> io::Result<Option<Pa
     Ok(None)
 }
 
+pub fn previous_install(root: &Path) -> io::Result<Option<PathBuf>> {
+    let legacy = root.with_file_name(bundle::LEGACY_BASE);
+    if legacy.try_exists()? && regular(&legacy)?.is_dir() && legacy.join(RECEIPT).try_exists()? {
+        return Ok(Some(legacy));
+    }
+    Ok(None)
+}
+
+// Keep the first installation usable until the new files and their shell
+// entries are in place. A failed registration can be retried from Setup.
+fn deploy(
+    stage: tempfile::TempDir,
+    root: &Path,
+    register: impl FnOnce(Option<&Path>) -> io::Result<()>,
+) -> io::Result<String> {
+    let previous = previous_install(root)?;
+    if let Some(legacy) = &previous {
+        verify_listing(legacy)?;
+        idle(legacy, false)?;
+    }
+    let backup = install_folder(stage, root)?;
+    let mut messages = Vec::new();
+    if let Some(path) = backup {
+        messages.push(format!(
+            "Extra files from your earlier installation are in {}.",
+            path.display()
+        ));
+    }
+    if let Err(e) = register(previous.as_deref()) {
+        messages.push(format!(
+            "Installed in {}. Windows couldn’t finish registering the app or its shortcuts. Run setup again to retry. {e}", root.display()
+        ));
+    } else {
+        messages.push("Find RES Producer in your Start menu.".into());
+        if let Some(legacy) = previous {
+            match retire(&legacy) {
+                Ok(true) => messages.push(format!("Your other files stayed in {}.", legacy.display())),
+                Ok(false) => {}
+                Err(e) => messages.push(format!("The new app is ready. Close any older windows and run setup again to finish cleaning up {}. {e}",legacy.display())),
+            }
+        }
+    }
+    Ok(messages.join("\n"))
+}
+
+// Re-check the old files after registration. Never recursively delete a
+// program folder, which may also contain projects or other personal files.
+fn retire(root: &Path) -> io::Result<bool> {
+    let list = verify_listing(root)?;
+    idle(root, false)?;
+    remove_listed(root, &list, false)?;
+    fs::remove_file(root.join(RECEIPT))?;
+    if fs::read_dir(root)?.next().is_some() {
+        return Ok(true);
+    }
+    fs::remove_dir(root)?;
+    Ok(false)
+}
+
 pub fn verify(path: &Path) -> io::Result<()> {
     // Exercise the actual file transactions without touching the profile's
     // Programs folder, Start menu, desktop, registry or live uninstaller.
     let work = tempfile::tempdir()?;
     let root = work.path().join(bundle::BASE);
-    for _ in 0..2 {
+    let legacy = work.path().join(bundle::LEGACY_BASE);
+    // Reproduce a previous native installation, move it to the renamed
+    // directory, then exercise another upgrade at the new location.
+    for pass in 0..3 {
         let staging = tempfile::tempdir_in(work.path())?;
         bundle::unpack(path, &staging, |_| Ok(()))?;
-        if install_folder(staging, &root)
-            .map_err(|e| io::Error::other(format!("Test install or upgrade failed. {e}")))?
-            .is_some()
-        {
-            return Err(io::Error::other(
-                "Unexpected files remained after the test upgrade.",
-            ));
+        if pass == 0 {
+            install_folder(staging, &legacy)?;
+            continue;
+        }
+        let mut registered = false;
+        let status = deploy(staging, &root, |prior| {
+            if prior != (pass == 1).then_some(legacy.as_path()) {
+                return Err(io::Error::other("Unexpected migration source."));
+            }
+            shell::verify_links(&work, prior)?;
+            registered = true;
+            Ok(())
+        })?;
+        if !registered || legacy.try_exists()? || !root.join(APP).is_file() {
+            return Err(io::Error::other(format!("Test upgrade failed. {status}")));
         }
     }
     bundle::verify_program(&root.join(APP), 120)?;
     let list = verify_listing(&root)?;
     idle(&root, false).map_err(|e| io::Error::other(format!("Test removal failed. {e}")))?;
-    shell::verify_links(&work)?;
     remove_listed(&root, &list, false)?;
     fs::remove_file(root.join(RECEIPT))?;
     fs::remove_dir(root)?;
@@ -219,25 +288,10 @@ pub fn install(paths: &Paths, desktop: bool, progress: &Progress) -> io::Result<
         progress.step((n * 850.) as u32)
     })?;
     progress.step(880)?;
-    let old = install_folder(stage, &paths.root)?;
-    progress.value.store(950, Ordering::Release);
-    // At this point the verified files have been committed. A locked Start
-    // menu should not discard a working installation or hide the backup.
-    let message = match old {
-        Some(p) => format!(
-            "Extra files from your earlier installation are in {}.",
-            p.display()
-        ),
-        None => String::new(),
-    };
-    match shell::register(paths, desktop) {
-        Ok(()) if message.is_empty() => Ok("Find RES Producer in your Start menu.".into()),
-        Ok(()) => Ok(message),
-        Err(e) => Ok(format!(
-            "Installed in {}. Windows couldn’t finish registering the app or its shortcuts. Run setup again to retry. {e} {message}",
-            paths.root.display()
-        )),
-    }
+    deploy(stage, &paths.root, |previous| {
+        progress.value.store(950, Ordering::Release);
+        shell::register(paths, desktop, previous)
+    })
 }
 
 pub fn uninstall(paths: &Paths, progress: &Progress) -> io::Result<String> {
@@ -294,6 +348,71 @@ mod tests {
         .unwrap();
         staging
     }
+    #[test]
+    fn renamed_upgrade_keeps_media_and_registers_before_retiring_the_previous_app() {
+        let work = tempfile::tempdir().unwrap();
+        let old = work.path().join(bundle::LEGACY_BASE);
+        let new = work.path().join(bundle::BASE);
+        install_folder(stage(work.path(), "v1"), &old).unwrap();
+        fs::write(old.join("personal.mp4"), b"keep").unwrap();
+        let report = deploy(stage(work.path(), "v2"), &new, |from| {
+            assert_eq!(from, Some(old.as_path()));
+            assert!(old.join(APP).is_file() && new.join(APP).is_file());
+            Ok(())
+        })
+        .unwrap();
+        assert!(report.contains("other files"));
+        assert_eq!(fs::read(old.join("personal.mp4")).unwrap(), b"keep");
+        assert!(!old.join(APP).exists() && !old.join(RECEIPT).exists());
+        assert_eq!(fs::read(new.join(APP)).unwrap(), b"v2");
+        deploy(stage(work.path(), "v3"), &new, |from| {
+            assert!(from.is_none());
+            Ok(())
+        })
+        .unwrap();
+        assert_eq!(fs::read(new.join(APP)).unwrap(), b"v3");
+    }
+
+    #[test]
+    fn a_registration_failure_retains_both_apps_and_a_retry_finishes_migration() {
+        let work = tempfile::tempdir().unwrap();
+        let old = work.path().join(bundle::LEGACY_BASE);
+        let new = work.path().join(bundle::BASE);
+        install_folder(stage(work.path(), "v1"), &old).unwrap();
+        let report = deploy(stage(work.path(), "v2"), &new, |_| {
+            Err(io::Error::other("busy menu"))
+        })
+        .unwrap();
+        assert!(report.contains("busy menu"));
+        verify_listing(&old).unwrap();
+        verify_listing(&new).unwrap();
+        deploy(stage(work.path(), "v2"), &new, |from| {
+            assert_eq!(from, Some(old.as_path()));
+            Ok(())
+        })
+        .unwrap();
+        assert!(!old.exists());
+        verify_listing(&new).unwrap();
+    }
+
+    #[test]
+    fn upgrade_rejects_a_conflicting_target_or_modified_source() {
+        let work = tempfile::tempdir().unwrap();
+        let old = work.path().join(bundle::LEGACY_BASE);
+        let new = work.path().join(bundle::BASE);
+        install_folder(stage(work.path(), "v1"), &old).unwrap();
+        fs::create_dir(&new).unwrap();
+        fs::write(new.join("private.txt"), b"keep").unwrap();
+        assert!(deploy(stage(work.path(), "v2"), &new, |_| panic!()).is_err());
+        assert_eq!(fs::read(new.join("private.txt")).unwrap(), b"keep");
+        verify_listing(&old).unwrap();
+        fs::rename(&new, work.path().join("other")).unwrap();
+        fs::write(old.join(APP), b"changed").unwrap();
+        assert!(deploy(stage(work.path(), "v2"), &new, |_| panic!()).is_err());
+        assert_eq!(fs::read(old.join(APP)).unwrap(), b"changed");
+        assert!(!new.exists());
+    }
+
     #[test]
     fn upgrade_removes_only_verified_preview_one_helpers() {
         let work = tempfile::tempdir().unwrap();

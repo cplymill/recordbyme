@@ -30,7 +30,8 @@ pub enum Tab {
 }
 #[derive(Clone)]
 pub enum Move {
-    Layer(Item, Span, Edge, Arc<Edit>),
+    Layer(Item, Span, Edge, Arc<Edit>, f64),
+    VideoLayer(usize, Position),
     Scrub,
     Note(usize, Position),
     Camera(f32, f32),
@@ -80,6 +81,7 @@ pub struct History {
     pub current: Arc<Edit>,
     saved: Option<Arc<Edit>>,
     grouped: Option<Instant>,
+    dragging: bool,
     pub revision: u64,
 }
 impl History {
@@ -91,6 +93,7 @@ impl History {
             saved: Some(current.clone()),
             current,
             grouped: None,
+            dragging: false,
             revision: 0,
         }
     }
@@ -114,11 +117,12 @@ impl History {
         if edit == self.current.as_ref() {
             return false;
         }
-        if !group
-            || self
-                .grouped
-                .is_none_or(|t| t.elapsed() > Duration::from_millis(500))
-        {
+        // A pointer gesture stays one edit through pauses and the final
+        // mouse-up. Separate gestures should never merge into each other.
+        let continued = self
+            .grouped
+            .is_some_and(|t| self.dragging || group && t.elapsed() <= Duration::from_millis(500));
+        if !continued {
             self.past.push(self.current.clone());
             let limit = if edit
                 .annotation_regions
@@ -135,7 +139,7 @@ impl History {
         }
         self.future.clear();
         self.current = Arc::new(edit.clone());
-        self.grouped = group.then(Instant::now);
+        self.grouped = (self.dragging || group).then(Instant::now);
         self.revision += 1;
         true
     }
@@ -170,6 +174,7 @@ pub struct Session {
     pub scale: f64,
     pub scroll: f64,
     pub track_scroll: f32,
+    pub reveal_layer: bool,
     pub expanded: bool,
     pub snap: bool,
     pub drag: Option<Drag>,
@@ -207,6 +212,7 @@ impl Session {
             scale: 1.,
             scroll: 0.,
             track_scroll: 0.,
+            reveal_layer: false,
             expanded: false,
             snap: true,
             drag: None,
@@ -240,6 +246,10 @@ impl Session {
             .into_owned()
     }
     pub fn commit(&mut self, group: bool) {
+        if self.drag.is_some() && !self.history.dragging {
+            self.history.dragging = true;
+            self.history.grouped = None;
+        }
         if self.history.commit(&self.doc.project.editor, group) {
             self.map = Map::new(self.edit());
             self.cursor = self.cursor.min(self.edit().last_ms());
@@ -247,11 +257,15 @@ impl Session {
                 self.selected = None
             }
         }
+        if self.drag.is_none() && self.history.dragging {
+            self.history.dragging = false;
+            self.history.grouped = None;
+        }
     }
     pub fn select(&mut self, item: Item) {
         self.selected = Some(item);
         self.tab = match item {
-            Item::Video(_) => Tab::Clip,
+            Item::Video(_) | Item::VideoLayer(_) => Tab::Clip,
             Item::Zoom(_) => Tab::Zoom,
             Item::Audio(_) => Tab::Audio,
             Item::Note(_) => Tab::Note,
@@ -274,8 +288,15 @@ impl Session {
     pub fn position(&self) -> f64 {
         self.map.at_timeline(self.cursor).output
     }
-    pub fn video_at_cursor(&self) -> usize {
-        self.map.at_timeline(self.cursor).clip
+    pub fn video_at_cursor(&self) -> Option<Item> {
+        let time = self.map.at_timeline(self.cursor);
+        let t = self.edit().frame_time(time.timeline);
+        self.edit()
+            .video_layers
+            .iter()
+            .rposition(|v| v.span.contains(t))
+            .map(Item::VideoLayer)
+            .or_else(|| time.clip.map(Item::Video))
     }
     pub fn seek(&mut self, t: f64) {
         if self.recording.is_some() {
@@ -439,10 +460,11 @@ impl Session {
                 let item = selected
                     .filter(|&s| {
                         matches!(s, Item::Caption(_))
-                            || (matches!(s, Item::Video(_) | Item::Audio(_))
+                            || (matches!(s, Item::Video(_) | Item::VideoLayer(_) | Item::Audio(_))
                                 && self.edit().span(s).is_some_and(|v| v.contains(t)))
                     })
-                    .unwrap_or(Item::Video(self.video_at_cursor()));
+                    .or_else(|| self.video_at_cursor())
+                    .ok_or("Place the playhead inside a video clip.")?;
                 self.model().split(item, t)?;
                 self.select(item);
             }
@@ -477,6 +499,13 @@ impl Session {
                         a.unlink();
                         self.model().add_audio(a)
                     }
+                    Item::VideoLayer(i) => {
+                        let layer = self.edit().video_layers[i].clone();
+                        let item = self.model().duplicate_video_layer(layer)?;
+                        self.seek(self.edit().span(item).unwrap().start_ms);
+                        self.reveal_layer = true;
+                        item
+                    }
                     Item::Note(i) => {
                         let mut a = self.edit().annotation_regions[i].clone();
                         let item = self.model().add_note(t, &a.kind, a.content.clone())?;
@@ -492,7 +521,7 @@ impl Session {
                         *created = a;
                         item
                     }
-                    _ => return Err("Select an annotation or an audio layer.".into()),
+                    _ => return Err("Select a video layer, annotation or audio layer.".into()),
                 };
                 self.select(item);
             }

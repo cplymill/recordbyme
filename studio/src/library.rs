@@ -15,15 +15,13 @@ pub fn local() -> Option<PathBuf> {
     if cfg!(any(test, feature = "screenshots")) {
         return None;
     }
-    let root = PathBuf::from(std::env::var_os("LOCALAPPDATA")?);
-    root.is_absolute().then(|| root.join("Record By Me/Native"))
+    recordbyme::storage::local()
 }
 pub fn legacy() -> Option<PathBuf> {
     if cfg!(any(test, feature = "screenshots")) {
         return None;
     }
-    let root = PathBuf::from(std::env::var_os("APPDATA")?);
-    root.is_absolute().then(|| root.join("Record By Me"))
+    recordbyme::storage::legacy()
 }
 pub fn load<T: serde::de::DeserializeOwned + Default>(file: &str) -> T {
     local()
@@ -38,25 +36,11 @@ pub fn store<T: Serialize>(file: &str, settings: &T) -> Result<(), String> {
     save_bytes(&root.join(file), &data)
 }
 
-#[derive(Default, Serialize, Deserialize)]
-#[serde(default, rename_all = "camelCase")]
-struct Directory {
-    recordings_dir: Option<PathBuf>,
-}
 pub fn display_directory(path: &Path) -> std::borrow::Cow<'_, str> {
     if cfg!(any(test, feature = "screenshots")) {
         "Videos / RES Producer".into()
     } else {
         path.to_string_lossy()
-    }
-}
-fn default_recordings(profile: &Path) -> PathBuf {
-    let current = profile.join("Videos/RES Producer");
-    let previous = profile.join("Videos/Record By Me");
-    if !current.is_dir() && previous.is_dir() {
-        previous
-    } else {
-        current
     }
 }
 pub fn recordings() -> Result<PathBuf, String> {
@@ -65,39 +49,28 @@ pub fn recordings() -> Result<PathBuf, String> {
             .map_err(|e| e.to_string())?
             .with_file_name("test-recordings"));
     }
-    let configured = load::<Directory>("directory.json")
-        .recordings_dir
-        .or_else(|| {
-            let json = read_json(&legacy()?.join("recordings-settings.json")).ok()?;
-            let folder = media::local_path(json["recordingsDir"].as_str()?, Path::new("")).ok()?;
-            folder.is_dir().then_some(folder)
-        });
-    if let Some(path) = configured
-        && path.is_dir()
-    {
-        return media::local_path(&path.to_string_lossy(), Path::new(""));
+    let mut output = recordbyme::recordings::Folder::current()?;
+    if let Err(error) = output.apply() {
+        // A blocked default (for example, a file with the same name)
+        // should not strand users outside Settings or reuse an old folder.
+        if !output.choose()? {
+            return Err(error);
+        }
+        output.apply()?;
     }
-    let profile = PathBuf::from(std::env::var_os("USERPROFILE").ok_or("No Windows profile.")?);
-    if !profile.is_absolute() {
-        return Err("Invalid Windows profile.".into());
-    }
-    let dir = default_recordings(&profile);
-    fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-    Ok(dir)
+    Ok(output.path)
 }
+
 pub fn choose_folder() -> Result<Option<PathBuf>, String> {
-    let Some(path) = crate::picker::folder()? else {
+    if cfg!(any(test, feature = "screenshots")) {
         return Ok(None);
-    };
-    let path = media::local_path(&path.to_string_lossy(), Path::new(""))?;
-    tempfile::NamedTempFile::new_in(&path).map_err(|_| "Choose a folder you can write to.")?;
-    store(
-        "directory.json",
-        &Directory {
-            recordings_dir: Some(path.clone()),
-        },
-    )?;
-    Ok(Some(path))
+    }
+    let mut output = recordbyme::recordings::Folder::current()?;
+    if !output.choose()? {
+        return Ok(None);
+    }
+    output.apply()?;
+    Ok(Some(output.path))
 }
 
 #[derive(Default, Serialize, Deserialize)]
@@ -146,15 +119,16 @@ impl Recent {
         store("recent.json", &data)
     }
     pub fn list(dir: &Path) -> Vec<PathBuf> {
-        Self::read().entries(dir)
+        Self::read().entries(recordbyme::recordings::library_roots(dir))
     }
-    fn entries(self, dir: &Path) -> Vec<PathBuf> {
+    fn entries(self, roots: impl IntoIterator<Item = PathBuf>) -> Vec<PathBuf> {
         let mut saved = self.paths;
         let mut excluded: std::collections::HashSet<_> = self.hidden.into_iter().collect();
         saved.retain(|p| excluded.insert(p.clone()));
         // Keep a bounded set of newest entries regardless of enumeration order.
         let mut files = std::collections::BTreeSet::new();
-        for folder in std::iter::once(dir.to_owned())
+        for folder in roots
+            .into_iter()
             .chain(legacy().map(|r| r.join("recordings")))
             .flat_map(|base| [base.join("Projects"), base])
         {
@@ -233,31 +207,6 @@ pub fn start(mode: &str, file: Option<&Path>) -> Result<(), String> {
 mod tests {
     use super::*;
     #[test]
-    fn defaults_to_res_producer_and_reuses_existing_recordings() {
-        let temp = tempfile::tempdir().unwrap();
-        let home = temp.path();
-        let old = home.join("Videos/Record By Me");
-        let new = home.join("Videos/RES Producer");
-        assert_eq!(default_recordings(home), new);
-        fs::create_dir_all(&old).unwrap();
-        assert_eq!(default_recordings(home), old);
-        fs::create_dir_all(&new).unwrap();
-        assert_eq!(default_recordings(home), new);
-        assert!(old.is_dir());
-        let conflict = home.join("conflict");
-        let earlier = conflict.join("Videos/Record By Me");
-        fs::create_dir_all(&earlier).unwrap();
-        fs::write(conflict.join("Videos/RES Producer"), b"unrelated").unwrap();
-        assert_eq!(default_recordings(&conflict), earlier);
-        let other = home.join("other");
-        fs::create_dir_all(other.join("Videos")).unwrap();
-        fs::write(other.join("Videos/Record By Me"), b"unrelated").unwrap();
-        assert_eq!(
-            default_recordings(&other),
-            other.join("Videos/RES Producer")
-        );
-    }
-    #[test]
     fn finds_legacy_project_subfolder_and_respects_removed_items_until_reopened() {
         let root = tempfile::tempdir().unwrap();
         let folder = root.path().join("Projects");
@@ -269,16 +218,40 @@ mod tests {
         }
         let recent: Recent =
             serde_json::from_value(serde_json::json!({"paths":[old,old]})).unwrap();
-        assert_eq!(recent.entries(root.path()), vec![old.clone(), new.clone()]);
+        assert_eq!(
+            recent.entries([root.path().to_owned()]),
+            vec![old.clone(), new.clone()]
+        );
         let mut recent = Recent::default();
         recent.update(&new, true);
         let mut restored: Recent =
             serde_json::from_value(serde_json::to_value(&recent).unwrap()).unwrap();
-        assert_eq!(recent.entries(root.path()), vec![old.clone()]);
+        assert_eq!(recent.entries([root.path().to_owned()]), vec![old.clone()]);
         assert!(new.is_file());
         restored.update(&new, false);
-        assert_eq!(restored.entries(root.path()), vec![new, old]);
+        assert_eq!(restored.entries([root.path().to_owned()]), vec![new, old]);
     }
+    #[test]
+    fn earlier_recordings_and_projects_are_listed_without_moving_media() {
+        let temp = tempfile::tempdir().unwrap();
+        let new = temp.path().join("RES Producer");
+        let old = temp.path().join("Record By Me");
+        fs::create_dir(&new).unwrap();
+        fs::create_dir_all(old.join("Projects")).unwrap();
+        let clip = old.join("Studio.mp4");
+        let project = old.join("Projects").join("Edit.recordly");
+        let recent = new.join("Quick.mp4");
+        for path in [&clip, &project, &recent] {
+            fs::write(path, []).unwrap();
+        }
+        let mut library = Recent::default();
+        library.update(&clip, true);
+        let paths = library.entries([new.clone(), old]);
+        assert_eq!(paths.len(), 2);
+        assert!(paths.contains(&project) && paths.contains(&recent));
+        assert!(clip.exists() && !new.join("Studio.mp4").exists());
+    }
+
     #[test]
     fn library_does_not_list_companions_or_temporary_files() {
         let root = tempfile::tempdir().unwrap();

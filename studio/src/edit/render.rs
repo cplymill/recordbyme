@@ -46,6 +46,7 @@ pub struct Renderer {
     webcam: Option<(String, MovingImage)>,
     background: Option<(String, f32, Background)>,
     images: HashMap<String, (String, Pixmap)>,
+    layers: HashMap<usize, (String, MovingImage)>,
     screen_mask: Option<Stencil>,
     webcam_mask: Option<Stencil>,
     fonts: Fonts,
@@ -67,6 +68,7 @@ impl Renderer {
             webcam: None,
             background: None,
             images: HashMap::new(),
+            layers: HashMap::new(),
             screen_mask: None,
             webcam_mask: None,
             fonts: Fonts::default(),
@@ -177,7 +179,7 @@ impl Renderer {
         Ok(())
     }
 
-    pub fn frame(&mut self, edit: &Edit, time: Time) -> Result<Pixmap> {
+    fn primary(&mut self, edit: &Edit, time: Time, index: usize) -> Result<Pixmap> {
         let target = edit.layout(self.size, &self.source.info);
         let radius = edit.border_radius.clamp(0., 50.) * target.w.min(target.h) / 100.;
         let mut canvas = self.backdrop(
@@ -196,7 +198,7 @@ impl Renderer {
             PixmapRef::from_bytes(self.decoder.frame(ms)?, self.decoded[0], self.decoded[1])
                 .ok_or("Invalid decoded frame.")?;
         let crop = Rect::new(0., 0., 1., 1.).sub(&edit.crop_region);
-        let current = &edit.clip_regions[time.clip];
+        let current = &edit.clip_regions[index];
         let at = |offset: f64| {
             let t = (time.timeline + offset).clamp(current.span.start_ms, current.span.end_ms);
             motion::camera(edit, &source.cursor, t, current.source_at(t))
@@ -237,6 +239,41 @@ impl Renderer {
         self.cursor
             .draw(&mut canvas, &source.cursor, ms, edit, region, target);
         self.camera_overlay(&mut canvas, &edit.webcam, ms, camera.scale)?;
+        Ok(canvas)
+    }
+
+    pub fn frame(&mut self, edit: &Edit, time: Time) -> Result<Pixmap> {
+        let mut canvas = if let Some(i) = time.clip {
+            self.primary(edit, time, i)?
+        } else {
+            // An independent tail must never inherit a frozen camera, cursor
+            // or last frame of the main recording.
+            let mut p = Pixmap::new(self.size[0], self.size[1]).ok_or("Invalid frame size.")?;
+            p.fill(tiny_skia::Color::BLACK);
+            p
+        };
+        if !edit.video_layers.is_empty() || !self.layers.is_empty() {
+            let t = edit.frame_time(time.timeline);
+            self.layers.retain(|row, (name, _)| {
+                edit.video_layers
+                    .iter()
+                    .any(|v| v.track_index == *row && v.span.contains(t) && *name == v.video_path)
+            });
+            for layer in edit.video_layers.iter().filter(|v| v.span.contains(t)) {
+                if self.layers.len() >= 8 && !self.layers.contains_key(&layer.track_index) {
+                    return Err("Reduce the number of overlapping video layers.".into());
+                }
+                let movie = match self.layers.entry(layer.track_index) {
+                    std::collections::hash_map::Entry::Occupied(entry) => entry.into_mut(),
+                    std::collections::hash_map::Entry::Vacant(entry) => {
+                        let src = MovingImage::open(Path::new(&layer.video_path), self.size)?;
+                        entry.insert((layer.video_path.clone(), src))
+                    }
+                };
+                let image = movie.1.frame(layer.source_at(t), false)?;
+                paint::image(&mut canvas, image, layer.placement(self.size));
+            }
+        }
         self.annotations(&mut canvas, edit, time.timeline)?;
         if edit.auto_caption_settings.enabled
             && edit.output.burn_captions

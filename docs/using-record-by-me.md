@@ -8,15 +8,28 @@ Run the **RES Producer** Windows x64 installer once. The **RES Producer** folder
 - **Quick Record** opens a floating toolbar. Choose this when you want to adjust the camera, pointer, system sound and microphone separately after recording.
 - **Video Editor** opens your projects and recordings. You can also drop a video or project file on this window.
 
-**Upgrading from Preview 7 or earlier?** Download the [Windows installer](https://github.com/cplymill/RES-Producer/releases/tag/v2.0.0-preview.8) and run it once. Earlier versions check the old repository address. After upgrading, open **Settings → About and updates** and turn on **Include preview releases** to see future previews.
+**Upgrading from Preview 7 or earlier?** Download the newest Windows installer from [RES Producer releases](https://github.com/cplymill/RES-Producer/releases) and run it once. Earlier versions check the old repository address. In Preview 8, open **Settings → About and updates**, enable **Include preview releases** and select **Check for updates**.
 
-The installer updates earlier native previews in place. Your older desktop installation and recordings can stay in place. Settings for the native preview are separate. It can reuse your existing recordings folder and recent projects.
+Close Studio, Quick Record and Video Editor before upgrading. Starting with Preview 10, setup installs the app in `%LOCALAPPDATA%\Programs\RES Producer` and refreshes the three Start menu shortcuts and any existing app desktop shortcut. The separate 1.x desktop app can stay installed.
 
 In **Settings**, use **Language → Edit lexicon** to [rename controls or add a language](lexicon.md). To see your changes, save the text file, choose **Check file** and restart all app windows.
 
 Older projects with built-in pointers or backgrounds display new designs. Custom artwork stays linked to its original file. To check the version and read about the rewrite, open **Settings → About and updates**.
 
 Recording and playback use Windows media components. On a Windows N edition, install the [Media Feature Pack](https://support.microsoft.com/en-us/windows/experience/platform-variants/media-feature-pack-for-windows-n) and restart before opening the app.
+
+## Find or change the recordings folder
+
+New recordings go to **Videos → RES Producer** unless you already chose a folder. In Studio, select **Recordings** at the bottom right to open the current folder in File Explorer. You can record without going live.
+
+- **During setup** in Preview 10, select **Change folder…** beside **Recordings folder**. Choose **Use default** to return to **Videos → RES Producer**. Setup saves your choice when it installs the app.
+- **In Studio**, stop recording and streaming first. In Preview 10, the three buttons at the bottom right are **Output settings**, **Change folder…** and **Recordings**. Open **Output settings** to see **Save to** in the first row, or select **Change folder…** directly.
+- **In Preview 9**, select the gear just left of **Record** or click the quality summary at the bottom left. Scroll down to **Save to → Change folder…**.
+- **In Quick Record**, select the gear near the right end of the toolbar. In **Video Editor**, open preferences with the gear and look for **Recordings folder**.
+
+![Studio Output settings with the save location and Change folder button in the first row](media/native-lexicon.png)
+
+Choose a writable local folder. Reopen any other app windows that were already running so they pick up the new location. Existing videos and their editing files stay together where they were saved. If you used the earlier default, look in **Videos → Record By Me** for those recordings.
 
 ## Record a screen or window
 
@@ -50,7 +63,21 @@ Use the tools down the left side to adjust the frame, pointer, camera, captions,
 | Reframe the picture | Use **Canvas** for the aspect ratio, padding, background, crop, shadow and rounded corners. The camera controls are separate. |
 | Reuse a look | Save a named **Preset**. To stop copying the last saved style to new recordings, turn off **Reuse saved styles on new recordings** in Preferences. |
 
-The timeline shows the original positions of cuts. Playback and export skip the removed sections. To see more tracks at once, use **Expand tracks**.
+### Add another video at the end
+
+![Append video and a second row with a closing clip after the recording](media/native-append.png)
+
+1. Open your first recording in **Video Editor**. Click **Append video** beside **Add layer** above the timeline, then choose one video. You can also use **Add layer → Append video**.
+2. The playhead jumps to the join. The new clip starts on **Video 2** at the end of the current edit. Repeat for **Video 3** and later rows. Click the ruler just before a join and press **Space** to play through it.
+3. Select a new clip to adjust its speed, size, position or audio. Each video brings its first embedded audio track, if present. Overlapping videos play together, with the newer row drawn over earlier rows. Use **Mute this clip** or lower the volume if you only want one soundtrack.
+4. Press **Ctrl+S** to save the project. Keep the original media files with it. If an added file moves, select its clip and choose **Relink video file**. This updates all added pieces that use that file. Reopen projects with video layers in Preview 11 or later. To keep a copy for an older preview, use **Ctrl+Shift+S** to save the layered edit under a new name.
+5. Press **Ctrl+E** and choose **Export MP4…** to make one video to share. The editor leaves the source files unchanged.
+
+### Move a trimmed clip to the start
+
+Place the playhead where the footage should begin and press **C**. Select the piece to the left and press **Delete**. Grab the **middle of the remaining clip** and drag it left until its leading edge reaches **00:00**. The frame you kept stays at the start. Audio linked to the clip moves with it. A single **Ctrl+Z** undoes the drag. When the gap is too long to drag across, select the remaining clip on the main video row and choose **Close gap before clip** in **Clip**. It stops at the previous clip or at zero. [See the button and the gap on the timeline](media/native-close-gap.png).
+
+Drag a clip’s edge to trim it. Drag the ruler or an empty part of the timeline to scrub through the video. Clips on the same row stop at their neighbors. Video on a separate row can overlap them. Empty gaps are skipped in playback and export. Use **Expand tracks** to see more rows.
 
 ## Add narration and edit sound
 
@@ -76,7 +103,15 @@ With **Quick add on timeline** on, hover over an empty space in the Captions row
 2. Press **Ctrl+E** or choose **Export**. Select **MP4 video** for a movie with audio, or **GIF animation** for a silent animation. Choose a size and frame rate. MP4 and GIF remember their own frame rates. Check the output dimensions and duration above the export button. If you have captions, choose whether to put them on the picture or save separate subtitle files.
 3. Give the export a new filename. Use **Show in folder** to find the result. Check the exported file before sharing it.
 
-**F1** opens editor help. The gear opens preferences, including theme, language, keyboard shortcuts, the recordings folder and **About and updates**. Checks while idle are optional. A downloaded installer is verified and left for you to launch after closing the app.
+**F1** opens editor help. The gear opens preferences, including theme, language, keyboard shortcuts, the recordings folder and **About and updates**.
+
+## Get updates
+
+From Preview 9 onward, RES Producer checks for updates every six hours while the app is open and idle. Preview builds include preview releases by default. Stable builds default to stable releases. Saved choices carry over when you upgrade. To change either option or check now, open **Settings → About and updates**.
+
+When a newer version is available, select **Update available** in the toolbar. In Quick Record and smaller windows, look for the highlighted gear with a down arrow. The notice waits while you record or stream. It never opens a dialog on its own.
+
+Read the release notes, choose **Remind me later** for a three-hour delay, or select **Skip this version**. To install, choose **Download installer** and wait for verification. Select **Show in folder**, close all RES Producer windows and run the installer.
 
 ## Move a project
 

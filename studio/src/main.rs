@@ -100,7 +100,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     if !dir.is_absolute() {
         return Err("Invalid recordings folder".into());
     }
-    if !cfg!(feature = "screenshots") {
+    if editor && !cfg!(feature = "screenshots") {
         std::fs::create_dir_all(&dir)?;
     }
     let image =

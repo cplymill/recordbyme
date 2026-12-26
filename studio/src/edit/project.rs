@@ -2,14 +2,13 @@
 //! anything. Only a user-initiated save replaces a project, in one rename.
 use super::{
     Result,
-    media::{self, Info, Track, extension_is, local_path, read_small},
+    media::{self, Info, Track, extension_is, local_path},
     model::*,
     timeline::{Clock, Map},
 };
 use serde_json::{Value, json};
 use std::{
     fs,
-    io::Write,
     path::{Path, PathBuf},
     sync::Arc,
 };
@@ -28,28 +27,21 @@ pub struct Document {
     pub warnings: Vec<String>,
 }
 
-pub fn save_bytes(path: &Path, bytes: &[u8]) -> Result<()> {
-    let parent = path.parent().ok_or("Choose a destination folder.")?;
-    let mut temp = tempfile::NamedTempFile::new_in(parent).map_err(|e| e.to_string())?;
-    temp.write_all(bytes)
-        .and_then(|_| temp.as_file().sync_all())
-        .map_err(|e| e.to_string())?;
-    temp.persist(path)
-        .map_err(|e| format!("Could not save {}. {}", path.display(), e.error))?;
-    Ok(())
-}
-pub fn read_json(path: &Path) -> Result<Value> {
-    let bytes = read_small(path, 64 * 1024 * 1024)?;
-    serde_json::from_slice(bytes.strip_prefix(&[0xef, 0xbb, 0xbf]).unwrap_or(&bytes))
-        .map_err(|e| format!("Invalid JSON in {}. {e}", path.display()))
-}
+pub use recordbyme::storage::{read_json, save_bytes};
 
 fn legacy_fields(v: &mut Value) -> Result<()> {
-    if !matches!(v["version"].as_u64(), Some(1 | 2))
+    let supported = match v["version"].as_u64() {
+        Some(1 | 2) => true,
+        Some(3) => v["editor"]["videoLayers"]
+            .as_array()
+            .is_some_and(|layers| !layers.is_empty()),
+        _ => false,
+    };
+    if !supported
         || v["videoPath"].as_str().is_none_or(|p| p.trim().is_empty())
         || !v["editor"].is_object()
     {
-        return Err("Choose a version 1 or 2 RES Producer project with a video path.".into());
+        return Err("Choose a supported RES Producer project with a video path. Layered projects need a video layer list.".into());
     }
     // Early desktop projects identified narration and detached microphones
     // by the generated file name. Respect explicit roles in newer projects.
@@ -171,6 +163,9 @@ fn normalize_media(edit: &mut Edit, dir: &Path, warnings: &mut Vec<String>) -> R
     }
     if let Some(path) = &mut edit.webcam.source_path {
         canonicalize_reference(path, dir, media::VIDEO, warnings)?;
+    }
+    for layer in &mut edit.video_layers {
+        canonicalize_reference(&mut layer.video_path, dir, media::VIDEO, warnings)?;
     }
     for a in &mut edit.audio_regions {
         for path in std::iter::once(&mut a.audio_path).chain(a.unfiltered_audio_path.iter_mut()) {
@@ -298,7 +293,19 @@ impl Edit {
         Ok(())
     }
 
+    // A layered edit can contain footage from several independent source
+    // clocks. Keep its captions in timeline time. Single-source projects
+    // retain the original v2 timestamp convention.
+    fn caption_clock(&self) -> Clock {
+        if self.video_layers.is_empty() {
+            Clock::Source
+        } else {
+            Clock::Timeline
+        }
+    }
+
     pub fn initialize(&mut self, duration: f64) -> Result<()> {
+        self.validate_video_layers()?;
         self.crop_region.constrain();
         self.webcam.crop_region.constrain();
         // Some old projects were saved while the capture was still being
@@ -374,8 +381,9 @@ impl Edit {
         // Earlier native previews could store collapsed captions in a gap.
         self.auto_captions.retain(|c| c.span.duration() > 0.);
         if self.items().any(|item| {
-            self.span(item)
-                .is_none_or(|s| s.start_ms < 0. || s.duration() <= 0. || s.end_ms > 2_419_200_000.)
+            self.span(item).is_none_or(|s| {
+                s.start_ms < 0. || s.duration() <= 0. || s.end_ms > super::timeline::MAX_MS
+            })
         }) {
             return Err(
                 "A timeline item has an invalid duration. Check the project before reopening it."
@@ -383,7 +391,8 @@ impl Edit {
             );
         }
         let map = Map::new(self);
-        map.map_cues(&mut self.auto_captions, Clock::Source, Clock::Timeline);
+        let from = self.caption_clock();
+        map.map_cues(&mut self.auto_captions, from, Clock::Timeline);
         Ok(())
     }
 
@@ -449,10 +458,7 @@ impl Edit {
 impl Project {
     pub fn decode(mut raw: Value) -> Result<Self> {
         legacy_fields(&mut raw)?;
-        let mut project: Project = serde_json::from_value(raw)
-            .map_err(|e| format!("Unsupported project property. {e}"))?;
-        project.version = 2;
-        Ok(project)
+        serde_json::from_value(raw).map_err(|e| format!("Unsupported project property. {e}"))
     }
     pub fn encode(&self, duration: f64) -> Result<Vec<u8>> {
         let mut project = self.clone();
@@ -461,7 +467,11 @@ impl Project {
             return Err("The timeline is empty.".into());
         }
         let map = Map::new(edit);
-        map.map_cues(&mut edit.auto_captions, Clock::Timeline, Clock::Source);
+        // Older native editors reject v3 instead of silently exporting
+        // only the first recording and misreading multi-source captions.
+        project.version = if edit.video_layers.is_empty() { 2 } else { 3 };
+        let to = edit.caption_clock();
+        map.map_cues(&mut edit.auto_captions, Clock::Timeline, to);
         edit.trim_regions.clear();
         let mut last = 0.;
         for c in &edit.clip_regions {
@@ -606,6 +616,9 @@ impl Source {
         };
         same(&self.video)
             || self.tracks.iter().any(|t| same(&t.path))
+            || e.video_layers
+                .iter()
+                .any(|v| same(Path::new(&v.video_path)))
             || e.webcam
                 .source_path
                 .as_deref()
