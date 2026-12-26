@@ -248,7 +248,7 @@ mod tests {
         let item = e.append_video(layer).unwrap();
         e.set_range(item, 1550., 2550., false).unwrap();
         e.add_cue(1700., "Closing clip".into()).unwrap();
-        let path = source.with_extension("recordly");
+        let path = source.with_extension("resproj");
         doc.save(&path).unwrap();
         let mut doc = Document::open(&path, None).unwrap();
         for backend in ["auto", "cpu"] {

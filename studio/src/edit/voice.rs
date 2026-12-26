@@ -153,16 +153,7 @@ impl Recording {
 }
 
 pub fn cleanup() -> audio::Cleanup {
-    use crate::library;
-    library::load::<Option<audio::Cleanup>>("narration.json")
-        .or_else(|| {
-            super::project::read_json(&library::legacy()?.join("app-settings.json"))
-                .ok()
-                .and_then(|mut v| {
-                    serde_json::from_value(v.get_mut("recordly.narration.micCleanup")?.take()).ok()
-                })
-        })
-        .unwrap_or_default()
+    crate::library::load("narration.json")
 }
 pub fn microphones() -> Vec<(String, cpal::Device)> {
     if cfg!(any(test, feature = "screenshots")) {

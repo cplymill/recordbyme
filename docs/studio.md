@@ -1,6 +1,6 @@
 # Record or go live in RES Producer Studio
 
-[First recording](#make-a-first-recording) · [Break scenes](#set-up-starting-soon-and-be-right-back) · [Streaming](#stream-to-youtube-or-twitch) · [Avatar guide](avatar-v1.md) · [Editing a take](using-record-by-me.md#edit-a-take)
+[First recording](#make-a-first-recording) · [Break scenes](#set-up-starting-soon-and-be-right-back) · [Streaming](#stream-to-youtube-or-twitch) · [End a stream](#finish-a-stream) · [Avatar guide](avatar-v1.md) · [Editing a take](using-res-producer.md#edit-a-take)
 
 Open **RES Producer** from the Windows Start menu. This opens Studio. From Quick Record, select **Studio** or press **Alt+S**. The microphone, desktop audio, camera and streaming destinations start off. You can record locally without a streaming account.
 
@@ -16,9 +16,9 @@ Open **RES Producer** from the Windows Start menu. This opens Studio. From Quick
 
 Use **F11** or the arrows above the preview to enlarge the picture. You can still move the overlay, start or stop your outputs, and mute audio. Press **Esc** to restore the panels.
 
-Studio saves the composed picture and one mixed stereo track. For independent microphone and desktop tracks in the editor, use the [quick recorder](using-record-by-me.md).
+Studio saves the composed picture and one mixed stereo track. For independent microphone and desktop tracks in the editor, use the [quick recorder](using-res-producer.md).
 
-**Where does the MP4 go?** Select **Recordings** at the bottom right to open the folder. The default is **Videos → RES Producer**. In Preview 10, look at the three buttons at the bottom right. **Output settings** shows the save location and video quality. **Change folder…** sits between it and **Recordings**. Stop recording and streaming before you [choose a different folder](using-record-by-me.md#find-or-change-the-recordings-folder). In Preview 9, use the gear immediately left of **Record** and scroll to **Save to**.
+**Where does the MP4 go?** Select **Recordings** at the bottom right to open the folder. The default is **Videos → RES Producer**. **Output settings** shows the save location and video quality. **Change folder…** sits between it and **Recordings**. Stop recording and streaming before you [choose a different folder](using-res-producer.md#find-or-change-the-recordings-folder).
 
 When you close Studio, it remembers your overlay, quality, hardware encoding preference, microphone filters and scene customizations. You choose what to capture and where to stream each time.
 
@@ -26,7 +26,7 @@ When you close Studio, it remembers your overlay, quality, hardware encoding pre
 
 Choose **Prompter** beside the gear or press **Ctrl+P**. Move the reading window close to the lens. To begin when your presentation starts, turn on **Follow output** and choose **Read script**. Switch from **Starting soon** to a presenter scene when you are ready. The reader holds your place on **Be right back** and resumes when you return.
 
-See the [teleprompter guide](using-record-by-me.md#read-from-the-built-in-teleprompter) for script files, keyboard controls, mirrored glass and a capture check.
+See the [teleprompter guide](using-res-producer.md#read-from-the-built-in-teleprompter) for script files, keyboard controls, mirrored glass and a capture check.
 
 ## Set up Starting soon and Be right back
 
@@ -34,8 +34,8 @@ Use **F5** for **Starting soon** and **F4** for **Be right back**. Each has its 
 
 1. Before you record or stream, select **Customize** next to **Scenes**. Choose the tab for the scene you want.
 2. Enter a title, optional subtitle and color for the built-in animation. To replace it, select **Choose video or image**. Videos can be local MP4, M4V, MOV, MKV or WebM files. Stills can be PNG or JPEG. A 16∶9 picture fills the scene. Other shapes keep their proportions with black bars.
-3. Check **Volume** and **Mute clip audio** for each video. You can set both tabs before clicking **Save and preview**. The selected tab starts playing, and the other scene is ready on its shortcut.
-4. Choose your opening scene, check the preview, and start **Record** or **Go live**. Press **F1**, **F2** or **F3** when you want to appear. Switch scenes any time without stopping your outputs. Select a video scene again to restart it.
+3. Check **Volume** and **Mute clip audio** for each video. You can set up all your scenes before clicking **Save and preview**. The selected tab starts playing.
+4. Choose your opening scene, check the preview, and start **Record** or **Go live**. Press **F1**, **F2** or **F3** when you want to appear. Select an opening or break scene again to restart its video. See [Finish a stream](#finish-a-stream) for F6.
 
 ![Customize a Starting soon video and its audio](media/windows-scene-settings.png)
 
@@ -45,7 +45,7 @@ During playback, **Clip audio** adjusts the sound for the recording, streams and
 
 ![A video scene with its own sound and local listening turned off](media/windows-clip-audio.png)
 
-Studio remembers the local file location on this PC. Keep that file in place. If it cannot be read, Studio shows the silent built-in animation. Choose **Replace video or image** or **Use built-in animation** under **Customize** to change it. Stop your outputs before editing the two scenes. You can still adjust the active clip's volume and mute while live.
+Studio remembers the local file location on this PC. Keep that file in place. If it cannot be read, Studio shows the silent built-in animation. Choose **Replace video or image** or **Use built-in animation** under **Customize** to change it. Stop your outputs before changing scene files and titles. You can still adjust the active clip's volume and mute while live.
 
 ## Use a face-tracked avatar
 
@@ -67,11 +67,40 @@ If there is no camera, connect it and select **Refresh cameras** beside the list
 2. Under **Destinations**, choose **Set key** beside **YouTube** or **Twitch**. Paste just that service's stream key. **Use key** enables that destination. Repeat for the second platform if needed.
 3. Keys stay in the Studio session unless you check **Remember in Windows Credential Manager**. Select the service again to replace or remove its key. Saved destinations must be enabled each time you launch Studio.
 4. Choose a scene and click **Go live**. Confirm the destinations, scene, audio and upload requirement. When a camera or avatar is on screen, check its name. **Live face** shows a reminder that your real eyes and mouth will be visible. The final button names the channels that will receive the stream. Sending can make the channel live immediately.
-5. Check each service's dashboard for stream health, preview and live status. **Sending** means Studio is transmitting. Use **End stream** to stop both connections and confirm the broadcast has ended on each service.
+5. In Preview 15, choose **Record a local copy** before confirming if you want an MP4. This is off for each new stream. **Recording locally** means an existing recording will continue. You can also select **Record** while live.
+6. Check each service's dashboard for stream health, preview and live status. **Sending** means Studio is transmitting. Select **End stream** to [finish the broadcast](#finish-a-stream).
 
-You can record at the same time. Stopping the recording leaves the stream running. Ending the stream leaves the recording running. Right-click the RES Producer notification icon in Windows to show controls, stop the recording or request confirmation to end a stream.
+**Stop rec** leaves the stream running. By default a recording continues if a stream ends or a connection fails. Look for **REC** in the preview and check for any recording error. Right-click the RES Producer notification icon in Windows to show controls, stop the recording or request confirmation to end a stream.
 
 **For a rehearsal**, select Twitch alone and check **Twitch bandwidth test only**. This sends media to [Twitch Inspector](https://inspector.twitch.tv/) with live viewing disabled, as described in [Twitch's broadcasting guide](https://dev.twitch.tv/docs/video-broadcast/). For YouTube, check visibility in the [Live Control Room](https://support.google.com/youtube/answer/2907883?hl=en) before sending video.
+
+## Finish a stream
+
+In Preview 13, choose **End stream** and confirm to disconnect both destinations. A local recording continues until you select **Stop rec**.
+
+In Preview 15, **End stream** and **F6** both open a confirmation while you’re live. You can play an ending, disconnect right away with **End now**, or choose **Cancel** to stay on air.
+
+### Set up your ending
+
+1. Before recording or streaming, open **Scenes → Customize → Ending**.
+2. For the built-in animation, enter a message and optional channel name and choose a color. You can also choose a PNG or JPEG. **Show for** sets the duration from 1 to 120 seconds. The default is 10 seconds.
+3. For a video, select **Choose video or image**. Use **Volume** or **Mute clip audio** to set the soundtrack. The video plays once at its own length. The microphone and desktop audio stay muted for every ending.
+4. **Fade into ending** blends the last picture already on air into the ending over 0.4 seconds. Turn it off for a direct cut. Choose **Stop local recording with the stream** if you normally want the MP4 to finish with the broadcast.
+5. Select **Save and preview**. Press **F6** again to replay the preview. Choose another scene before going live. During a local recording without a stream, F6 switches scenes and leaves the recorder running.
+
+![Preview 15 ending controls for the closing message, duration, fade and recording](media/native-ending.png)
+
+### While you’re live
+
+Choose **End stream → Play outro and end**. The confirmation lets you change the recording choice for this broadcast. A countdown replaces the top controls. Studio disconnects all active destinations at the end, even if the window is minimized. Check each channel’s dashboard to confirm its status.
+
+![Preview 15 confirmation with Play outro and end, End now and Cancel](media/native-end-stream.png)
+
+- **Cancel ending** takes you back to the previous scene. A scene video restarts from the beginning. If the source is gone, Studio stays on a silent break.
+- **End now** skips the remaining time and disconnects. If the ending has already started, a continuing recording stays on a silent card.
+- **If a file is missing or fails to play**, Studio uses the silent built-in ending for the saved duration. Keep your local file in place and preview it before each show.
+
+A recording that continues after the outro stays on the silent ending or the video’s last frame. Choose a presenter scene to bring your sources back, or select **Stop rec** to finish the MP4. Open **Recordings** to find it. A Twitch bandwidth test uses the ordinary stop confirmation.
 
 ## Switch scenes
 
@@ -84,6 +113,7 @@ These shortcuts work while Studio has focus and no dialog is open.
 | F3 | Camera or avatar alone |
 | F4 | Be right back, with only the assigned clip's audio |
 | F5 | Starting soon, with only the assigned clip's audio |
+| F6 | Preview the ending or, while streaming, open the confirmation in Preview 15 |
 | F11 | Enlarge or restore the preview. Esc also restores the controls. |
 | Ctrl+M | Mute or unmute your microphone, or choose one if it is off |
 | Ctrl+P | Open or bring forward the teleprompter. Also works in Quick Record. |

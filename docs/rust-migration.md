@@ -2,11 +2,11 @@
 
 RES Producer 2.x is a complete rewrite of the Windows application and installer in Rust. Studio adds simultaneous YouTube and Twitch streaming, custom scenes with sound, and face-tracked avatars. Quick Record keeps media tracks separate for the editor. The three windows share one editable language catalog.
 
-The native build contains no Recordly application code, artwork or language files. The Git repository began as a fork of Recordly. Its history and [license notices](../LICENSE.md) remain. Reading previous project formats and finding existing recordings are deliberate compatibility features. The new [backgrounds and pointers](../studio/assets/ARTWORK.md) can change the appearance of older projects.
+The Windows application, installer and packaging tools are written in Rust. Older projects can be imported without installing a previous client. Built-in [backgrounds and pointers](../studio/assets/ARTWORK.md) may look different in an imported project. See [license notices](../LICENSE.md) for the project history.
 
 The 2.x Windows x64 application has a Cargo workspace at the repository root. `studio/src/main.rs` starts Studio, Quick Record or the video editor. Each window is another invocation of the same native program. There is no Node.js runtime, web server, preload bridge, web view or JavaScript bundle in the Windows package.
 
-See the [build instructions](../studio/README.md), [recording and editing guide](using-record-by-me.md), [Studio guide](studio.md) and [Avatar v1 format](avatar-v1.md).
+See the [build instructions](../studio/README.md), [RES Producer user guide](using-res-producer.md), [Studio guide](studio.md) and [Avatar v1 format](avatar-v1.md).
 
 ## What changed
 
@@ -18,7 +18,8 @@ See the [build instructions](../studio/README.md), [recording and editing guide]
 | Display, window and camera capture, source outline, pointer metadata | `capture.rs`, `capture/camera.rs`, `capture/camera/`, `capture/outline.rs`, `quick/pointer.rs` |
 | Microphone and system sound, echo and noise reduction, clip monitoring | `audio.rs`, `audio/cleanup.rs` |
 | Camera placement, avatar design, tracking and scene rendering | `avatar.rs`, `avatar_dialog.rs`, `avatar_dialog/`, `avatar_sheet.rs`, `art.rs`, `art/`, `live_face.rs`, `live_face/`, `tracking.rs`, `scene.rs` |
-| Starting soon and Be right back | `cards.rs`, `clip.rs`, `clip_dialog.rs` |
+| Starting soon, Be right back and Ending | `cards.rs`, `clip.rs`, `clip_dialog.rs` |
+| Stream countdown, cancellation and local recording choice | `engine/ending.rs`, `engine.rs`, `flv.rs`, `publish.rs` |
 | Shared recording clock, encoding and MP4 output | `engine.rs`, `input.rs`, `encoder.rs`, `foundation/`, `stream.rs`, `stream/software.rs`, `mp4.rs`, `mp4/boxes.rs`, `recording.rs` |
 | Media inspection and playback | `edit/probe.rs`, `edit/probe/iso.rs`, `edit/video.rs`, `edit/video/`, `edit/sound/` |
 | YouTube and Twitch, independent output queues and credentials | `destination.rs`, `flv.rs`, `publish.rs` |
@@ -30,7 +31,7 @@ See the [build instructions](../studio/README.md), [recording and editing guide]
 | User-controlled update checks, installer downloads and notices | `updates/`, `http.rs` |
 | Windows setup, removal, packaging, source archive and verification | `bundle.rs`, `bin/setup.rs`, `bin/install/`, `bin/package.rs`, `bin/runtime/`, `edit/verify.rs` |
 
-The full development repository also retains the previous desktop client and platform helpers for compatibility work. The native source archive contains only the Rust workspace and its required data, documentation and notices. Both the full workspace and the archive can build the Windows installer without the previous client. The native preview targets Windows x64. The existing macOS and Linux clients are separate legacy builds.
+The repository and the standalone source archive both build the Windows x64 application and installer from the Rust workspace. The separate desktop client and its platform helpers have been retired.
 
 ## Runtime boundaries
 
@@ -48,9 +49,9 @@ Studio sends the same composited output to independent recording and streaming q
 
 Custom videos and the editor use the same local video decoder and stereo audio reader. A bounded queue pairs each picture with its block of sound. If audio ends early, the rest of the pass is silent. If audio runs long, the last picture ends the pass. The next pass starts from the beginning of both tracks.
 
-Quick Record preserves a screen MP4, session metadata, and selected camera, audio and pointer companions. The MP4 audio track identifies the recorded sources even if its session file gets lost. When a separate audio file is missing, the editor falls back to the embedded mix. With all selected tracks present it uses just the separate tracks. Recovery writes a new take from an interrupted recording and leaves the original fragments alone. The native library does not automatically delete older recordings.
+Quick Record preserves a screen MP4, a companion named `name.res-session.json`, and selected camera, audio and pointer companions. The MP4 audio track identifies the recorded sources even if its session file gets lost. When a separate audio file is missing, the editor falls back to the embedded mix. With all selected tracks present it uses just the separate tracks. Recovery writes a new take from an interrupted recording and leaves the original fragments alone. The native library does not automatically delete older recordings.
 
-The editor opens versions 1 and 2 of the project format, including `.openscreen`, and version 3 layered projects. It writes version 2 `.recordly` files for edits with one video source. Adding a video layer switches the saved project to version 3 so older native previews cannot silently export only the first video. Removing all added video layers returns the next save to version 2. Saving stores edits and references to media. Unknown top-level and editor settings are retained. A retimed split can carry an explicit `sourceStartMs`. Detached sound can carry a `recordingClipId`. Older versions may ignore newer fields. Use **Save As** to preserve the older project.
+Preview 14 saves editable projects with the .resproj extension. Use **Open → All files** or drag an older file into the editor. The importer checks the document structure for versions 1 and 2 and for version 3 with layers. Saving an imported project prompts for a new .resproj file. One video source uses version 2. Adding a video layer switches the saved project to version 3 so older native previews cannot silently export only the first video. Removing all added video layers returns the next save to version 2. Saving stores edits and references to media. Unknown top-level and editor settings are retained. A retimed split can carry an explicit `sourceStartMs`. Detached sound can carry a `recordingClipId`. Older versions may ignore newer fields. Use **Save As** to preserve the older project.
 
 Version 3 requires a nonempty `videoLayers` list. Each added clip references a local file, its own source offset, speed, row, placement and audio settings. Split pieces stay on one row. A drag changes timeline placement while retaining the original source offset. Detached source audio linked to a clip follows its cuts, moves and speed changes. Independently moved sounds and narration keep their own timing.
 
@@ -71,7 +72,7 @@ The editor reuses one Rust compositor for playback and export. It preserves olde
 | `%USERPROFILE%\Videos\Record By Me` | Earlier recordings stay in place so project references keep working. With the new default selected, the library also looks here for existing media, projects and recoverable takes. |
 | `%LOCALAPPDATA%\Record By Me\Native` | Personal lexicon, native preferences, recent items, optional speech model, fonts and update cache |
 | `%LOCALAPPDATA%\Record By Me\Studio\layout.toml` | Studio layout, processing settings, encoding preferences and scene customizations |
-| `%APPDATA%\Record By Me` | Older profile. Selected settings and recent items can be read from it. |
+| `%APPDATA%\Record By Me` | Earlier local recording paths, shortcut bindings and recent items. RES Producer manages its own appearance, editor preferences, backgrounds, narration and update preferences. |
 | Windows Credential Manager | Stream keys that you explicitly choose to remember |
 
 Studio starts with capture sources and destinations off. Keys stay out of project files. **Go live** requires an explicit confirmation. A keyless connection check or local RTMP test cannot verify a real account, channel permissions, bitrate limits or audience delivery.
@@ -82,4 +83,4 @@ The first automatic check waits at least 15 seconds after launch. A successful c
 
 ## Compatibility checks
 
-The native tests include a synthetic project serialized by the 1.6 desktop editor. It uses relative paths and checks the camera layer, annotations, captions, audio levels and edits across a save and export. Use the [standard and opt-in tests](../studio/README.md) for code changes. Before a public release, try an isolated Windows install, upgrade and removal, then verify a real webcam and microphone on the intended hardware. Test a private or restricted broadcast only with a channel owner's permission. Check the recording, preview and export separately. Keep original projects and sidecars until you have checked their output.
+The native tests include a synthetic version 1.6 project. It uses relative paths and checks the camera layer, annotations, captions, audio levels and edits across a save and export. Use the [standard and opt-in tests](../studio/README.md) for code changes. Before a public release, try an isolated Windows install, upgrade and removal, then verify a real webcam and microphone on the intended hardware. Test a private or restricted broadcast only with a channel owner's permission. Check the recording, preview and export separately. Keep original projects and sidecars until you have checked their output.

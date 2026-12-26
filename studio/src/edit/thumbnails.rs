@@ -14,7 +14,7 @@ use std::{
 };
 
 const LIMIT: u64 = 160 * 1024;
-const KEY: &str = "\"recordByMePreview\"";
+const KEYS: [&str; 2] = ["\"resProducerPreview\"", "\"recordByMePreview\""];
 pub fn encode(image: &ColorImage) -> Option<String> {
     let [w, h] = image.size;
     if w == 0 || h == 0 {
@@ -35,7 +35,10 @@ fn embedded(project: &Path) -> Option<Vec<u8>> {
     let prefix = BufReader::new(fs::File::open(project).ok()?.take(LIMIT));
     for line in prefix.lines().take(5) {
         let line = line.ok()?;
-        if let Some(value) = line.trim_start().strip_prefix(KEY) {
+        if let Some(value) = KEYS
+            .iter()
+            .find_map(|key| line.trim_start().strip_prefix(key))
+        {
             let value = value
                 .trim_start()
                 .strip_prefix(':')?
@@ -126,19 +129,41 @@ mod tests {
     use super::*;
     use crate::edit::model::Project;
     #[test]
+    fn imported_preview_carries_over_under_the_native_key() {
+        let dir = tempfile::tempdir().unwrap();
+        let file = dir.path().join("first.import");
+        let image = ColorImage::filled([160, 90], eframe::egui::Color32::BLUE);
+        let png = encode(&image).unwrap();
+        let data = serde_json::json!({
+            "recordByMePreview":png, "videoPath":"clip.mp4","version":2,"editor":{}
+        });
+        fs::write(&file, serde_json::to_vec_pretty(&data).unwrap()).unwrap();
+        assert_eq!(read(&file).unwrap().pixels[0], eframe::egui::Color32::BLUE);
+        let mut project = Project::decode(data).unwrap();
+        project.editor.initialize(2000.).unwrap();
+        let saved = project.encode(2000.).unwrap();
+        let fields: serde_json::Value = serde_json::from_slice(&saved).unwrap();
+        assert_eq!(fields["resProducerPreview"], png);
+        assert!(fields.get("recordByMePreview").is_none());
+        let new = file.with_extension(media::PROJECT_EXT);
+        fs::write(&new, saved).unwrap();
+        assert_eq!(read(&new).unwrap().pixels[0], eframe::egui::Color32::BLUE);
+    }
+
+    #[test]
     fn new_previews_stay_in_the_project_and_old_adjacent_pngs_are_read_only() {
         let dir = tempfile::tempdir().unwrap();
-        let file = dir.path().join("A.recordly");
+        let file = dir.path().join("A.resproj");
         let red = ColorImage::filled([640, 360], eframe::egui::Color32::RED);
         let data = encode(&red).unwrap();
-        let adjacent = dir.path().join("A.recordly.preview.png");
+        let adjacent = dir.path().join("A.resproj.preview.png");
         let old = STANDARD.decode(&data).unwrap();
         fs::write(&file, b"{}").unwrap();
         fs::write(&adjacent, &old).unwrap();
         assert_eq!(read(&file).unwrap().size, [192, 108]);
         let blue = ColorImage::filled([300, 450], eframe::egui::Color32::BLUE);
         let mut project = Project {
-            record_by_me_preview: encode(&blue),
+            res_producer_preview: encode(&blue),
             ..Default::default()
         };
         project.editor.initialize(2000.).unwrap();

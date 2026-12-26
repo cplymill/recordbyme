@@ -211,8 +211,8 @@ mod tests {
         let root = tempfile::tempdir().unwrap();
         let folder = root.path().join("Projects");
         fs::create_dir(&folder).unwrap();
-        let old = folder.join("Legacy.openscreen");
-        let new = folder.join("Edited.recordly");
+        let old = folder.join("Previous.RESPROJ");
+        let new = folder.join("Edited.resproj");
         for file in [&old, &new] {
             fs::write(file, []).unwrap();
         }
@@ -239,7 +239,7 @@ mod tests {
         fs::create_dir(&new).unwrap();
         fs::create_dir_all(old.join("Projects")).unwrap();
         let clip = old.join("Studio.mp4");
-        let project = old.join("Projects").join("Edit.recordly");
+        let project = old.join("Projects").join("Edit.resproj");
         let recent = new.join("Quick.mp4");
         for path in [&clip, &project, &recent] {
             fs::write(path, []).unwrap();
@@ -260,7 +260,7 @@ mod tests {
             "test-webcam.mp4",
             "test.mic.webm",
             ".unfinished.mp4",
-            "a.recordly",
+            "a.resproj",
             "notes.txt",
         ] {
             fs::write(root.path().join(file), []).unwrap();
@@ -268,6 +268,6 @@ mod tests {
         let items = Recent::list(root.path());
         assert_eq!(items.len(), 2);
         assert!(items.contains(&root.path().join("test.mp4")));
-        assert!(items.contains(&root.path().join("a.recordly")));
+        assert!(items.contains(&root.path().join("a.resproj")));
     }
 }

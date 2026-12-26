@@ -1,6 +1,6 @@
 [package]
 name = "recordbyme"
-version = "2.0.0-preview.13"
+version = "2.0.0-preview.15"
 edition = "2024"
 repository = "https://github.com/cplymill/RES-Producer"
 license = "AGPL-3.0-only"

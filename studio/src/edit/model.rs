@@ -1,4 +1,4 @@
-//! On-disk .recordly v2 data. Times are milliseconds on the editable timeline.
+//! RES Producer project data, versions 2 and 3. Times are milliseconds on the editable timeline.
 //! Keep extension fields so that editing a project does not erase unrelated settings.
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -23,8 +23,8 @@ macro_rules! record {
 
 record!(Project {
     version: u32 = 2,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    record_by_me_preview: Option<String> = None,
+    #[serde(alias = "recordByMePreview", skip_serializing_if = "Option::is_none")]
+    res_producer_preview: Option<String> = None,
     #[serde(skip_serializing_if = "Option::is_none")]
     project_id: Option<String> = None,
     video_path: String = String::new(),
@@ -280,11 +280,26 @@ record!(BlurTuning {
     extra: Extra = Extra::new()
 });
 
+// Unrecognized curve identifiers have always used the classic cubic curve.
+// Normalize on input, including imported presets, so saves use the same vocabulary as the UI.
+fn read_easing<'de, D: serde::Deserializer<'de>>(deserializer: D) -> Result<String, D::Error> {
+    let curve = String::deserialize(deserializer)?;
+    Ok(match curve.as_str() {
+        "glide" | "linear" | "smooth" | "snappy" | "classic" => curve,
+        _ => "classic".into(),
+    })
+}
+
 record!(Motion {
     connect_zooms: bool = true, zoom_in_duration_ms: f64 = 1522.575, zoom_in_overlap_ms: f64 = 500.,
     zoom_out_duration_ms: f64 = 1015.05, connected_zoom_gap_ms: f64 = 1500.,
-    connected_zoom_duration_ms: f64 = 1000., zoom_in_easing: String = "recordly".into(),
-    zoom_out_easing: String = "recordly".into(), connected_zoom_easing: String = "glide".into(),
+    connected_zoom_duration_ms: f64 = 1000.,
+    #[serde(deserialize_with = "read_easing")]
+    zoom_in_easing: String = "classic".into(),
+    #[serde(deserialize_with = "read_easing")]
+    zoom_out_easing: String = "classic".into(),
+    #[serde(deserialize_with = "read_easing")]
+    connected_zoom_easing: String = "glide".into(),
     zoom_motion_blur: f32 = 0.35, zoom_smoothness: f32 = 0.5, zoom_classic_mode: bool = false,
     zoom_motion_blur_tuning: BlurTuning = BlurTuning::default(),
     zoom_temporal_motion_blur: f32 = 0.35, zoom_motion_blur_sample_count: Option<u32> = None,

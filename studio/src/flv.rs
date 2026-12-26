@@ -42,6 +42,7 @@ impl Tag {
 struct Sink {
     id: usize,
     start: Option<u32>,
+    end: Option<u32>,
     tx: SyncSender<Tag>,
 }
 
@@ -63,6 +64,7 @@ impl Hub {
             fan.sinks.push(Sink {
                 id,
                 start: None,
+                end: None,
                 tx,
             });
         }
@@ -71,6 +73,16 @@ impl Hub {
 
     pub fn remove(&self, id: usize) {
         self.0.lock().unwrap().sinks.retain(|s| s.id != id);
+    }
+
+    /// Mark only existing network subscribers. The encoder can finish their
+    /// last packets without interrupting the local writer or a later broadcast.
+    pub fn finish_streams_at(&self, ms: u32) {
+        for sink in &mut self.0.lock().unwrap().sinks {
+            if sink.id != 0 {
+                sink.end = Some(ms);
+            }
+        }
     }
 
     pub fn close(&self) {
@@ -95,6 +107,12 @@ impl Hub {
         }
         let Fan { headers, sinks, .. } = &mut *fan;
         sinks.retain_mut(|sink| {
+            if sink
+                .end
+                .is_some_and(|end| tag.ms.wrapping_sub(end) <= i32::MAX as u32)
+            {
+                return false;
+            }
             if sink.start.is_none() {
                 if !tag.is_keyframe() || headers.iter().any(Option::is_none) {
                     return true;
@@ -157,6 +175,32 @@ mod tests {
             video: code != 0xaf,
             ms,
             data: Bytes::from(vec![code, kind, 42]),
+        }
+    }
+
+    #[test]
+    fn ending_cutoff_retains_late_packets_and_only_applies_to_existing_streams() {
+        for end in [1000u32, 8, u32::MAX] {
+            let hub = Hub::default();
+            let local = hub.subscribe(0);
+            let old = hub.subscribe(1);
+            hub.push(test_tag(0x17, 0, 0)).unwrap();
+            hub.push(test_tag(0xaf, 0, 0)).unwrap();
+            hub.push(test_tag(0x17, 1, end.wrapping_sub(32))).unwrap();
+            hub.finish_streams_at(end);
+            let next = hub.subscribe(2);
+            hub.push(test_tag(0x27, 1, end.wrapping_sub(12))).unwrap();
+            hub.push(test_tag(0xaf, 1, end.wrapping_sub(1))).unwrap();
+            hub.push(test_tag(0x17, 1, end)).unwrap();
+            hub.push(test_tag(0xaf, 1, end.wrapping_add(10))).unwrap();
+            let times = |rx: &Receiver<Tag>| rx.try_iter().map(|t| t.ms).collect::<Vec<_>>();
+            assert_eq!(times(&old), [0, 0, 0, 20, 31]);
+            assert!(matches!(
+                old.try_recv(),
+                Err(mpsc::TryRecvError::Disconnected)
+            ));
+            assert_eq!(times(&local), [0, 0, 0, 20, 31, 32, 42]);
+            assert_eq!(times(&next), [0, 0, 0, 10]);
         }
     }
 

@@ -52,12 +52,12 @@ pub fn choose(media: Media) -> Result<Option<PathBuf>, &'static str> {
             w!("Add audio track"),
         ),
         Media::Project => (
-            w!("Editable projects\0*.recordly;*.openscreen\0"),
+            w!("RES Producer projects (*.resproj)\0*.resproj\0All files\0*.*\0"),
             w!("Open project"),
         ),
         Media::Any => (
             w!(
-                "Projects and video\0*.recordly;*.openscreen;*.mp4;*.mov;*.m4v;*.webm;*.mkv;*.avi;*.gif;*.mts;*.ts;*.wmv\0Projects\0*.recordly;*.openscreen\0Videos\0*.mp4;*.mov;*.m4v;*.webm;*.mkv;*.avi;*.gif;*.mts;*.ts;*.wmv\0"
+                "Projects and video\0*.resproj;*.mp4;*.mov;*.m4v;*.webm;*.mkv;*.avi;*.gif;*.mts;*.ts;*.wmv\0RES Producer projects (*.resproj)\0*.resproj\0Videos\0*.mp4;*.mov;*.m4v;*.webm;*.mkv;*.avi;*.gif;*.mts;*.ts;*.wmv\0All files\0*.*\0"
             ),
             w!("Open in RES Producer"),
         ),
@@ -78,10 +78,10 @@ pub fn choose(media: Media) -> Result<Option<PathBuf>, &'static str> {
 
 pub fn save(suggested: &Path) -> Result<Option<PathBuf>, &'static str> {
     let (filter, title, extension) = match suggested.extension().and_then(|s| s.to_str()) {
-        Some("recordly") => (
-            w!("RES Producer project\0*.recordly\0"),
+        Some(crate::edit::media::PROJECT_EXT) => (
+            w!("RES Producer project (*.resproj)\0*.resproj\0"),
             w!("Save project"),
-            w!("recordly"),
+            w!("resproj"),
         ),
         Some("png") if crate::avatar_sheet::is_sheet(suggested) => (
             w!("RES Producer Avatar v1\0*.rbm.png\0"),

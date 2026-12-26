@@ -80,8 +80,9 @@ impl Studio {
         let bounds = ui.max_rect();
         let (w, h) = (bounds.width(), bounds.height());
         let (body, gap) = StudioLayout::content(w, h);
+        let ending = self.engine.ending().is_some();
         self.header(ui, w);
-        if self.focus {
+        if self.focus || ending {
             self.stage(ui, body);
         } else {
             let layout = StudioLayout::new(body, gap);
@@ -145,6 +146,62 @@ impl Studio {
             area(0., 0., 1., 1.),
             Color32::WHITE,
         );
+        if let Some(ending) = self.engine.ending() {
+            let clock = match ending.seconds {
+                Some(s) => format!("{}  {:02}:{:02}", tr("Ending in"), s / 60, s % 60),
+                None => tr("Loading clip…").to_owned(),
+            };
+            let recording = self.engine.recording().is_some_and(|t| !t.stopping());
+            let status = if recording && ending.stop_recording {
+                tr("Recording will stop")
+            } else if recording {
+                tr("Recording will continue")
+            } else {
+                tr("Microphone and desktop muted")
+            };
+            title_in(
+                ui,
+                area(64., 7., w - 462., 28.),
+                Align2::LEFT_CENTER,
+                &clock,
+                20.,
+                c.mint,
+            );
+            title_in(
+                ui,
+                area(64., 33., w - 462., 24.),
+                Align2::LEFT_CENTER,
+                status,
+                14.,
+                c.soft,
+            );
+            if button(
+                ui,
+                area(w - 382., 12., 202., 40.),
+                tr("Cancel ending"),
+                icon::ARROW_COUNTER_CLOCKWISE,
+                c.ink,
+                !self.closing,
+            )
+            .on_hover_text(tr("Return to the previous scene"))
+            .clicked()
+            {
+                self.cancel_ending();
+            }
+            if button(
+                ui,
+                area(w - 170., 12., 154., 40.),
+                tr("End now"),
+                icon::STOP,
+                c.red,
+                !self.closing,
+            )
+            .clicked()
+            {
+                self.engine.end_now(ending.stop_recording);
+            }
+            return;
+        }
         let compact = w < 1040.;
         if !compact {
             title(
@@ -252,7 +309,14 @@ impl Studio {
             .engine
             .stream(crate::destination::Platform::Twitch)
             .is_some_and(|s| s.test);
-        let label = if testing {
+        let stopping = live
+            && crate::destination::Platform::BOTH
+                .iter()
+                .filter_map(|&p| self.engine.stream(p))
+                .all(|t| t.stopping());
+        let label = if stopping {
+            tr("Stopping")
+        } else if testing {
             tr("End test")
         } else if live {
             tr("End stream")
@@ -269,7 +333,7 @@ impl Studio {
             } else {
                 colors(ui).mint
             },
-            !self.closing && (live || !self.engine.active() || ready),
+            !self.closing && !stopping && (live || !self.engine.active() || ready),
         )
         .on_hover_text(if live {
             tr("Review and end streaming")
@@ -639,7 +703,7 @@ impl Studio {
             .on_hover_text(if self.engine.active() {
                 tr("Stop outputs to customize your scenes")
             } else {
-                tr("Customize Starting soon and Be right back")
+                tr("Customize scenes")
             })
             .clicked()
         {
@@ -648,7 +712,7 @@ impl Studio {
         let help = if self.engine.program.scene == Scene::Together {
             tr("Drag overlay to move  ·  Drag corner to resize")
         } else {
-            tr("Switch with F1 – F5")
+            tr("Switch with F1 – F6")
         };
         title_in(
             ui,
@@ -658,7 +722,7 @@ impl Studio {
             13.,
             colors(ui).muted,
         );
-        let w = (r.width() - 32.) / 5.;
+        let w = (r.width() + 8.) / Scene::ALL.len() as f32 - 8.;
         for (i, scene) in Scene::ALL.into_iter().enumerate() {
             let x = r.left() + (w + 8.) * i as f32;
             let card = area(x, r.top() + 31., w, r.height() - 31.);
@@ -688,6 +752,7 @@ impl Studio {
                 },
                 icon::PAUSE_CIRCLE,
                 icon::BROADCAST,
+                icon::FLAG_CHECKERED,
             ][i];
             text(
                 ui,
@@ -698,12 +763,24 @@ impl Studio {
                 fg,
             );
             let name = tr(self.engine.program.title(scene));
-            let short = scene == Scene::Starting && fitted(ui, name, w - 10., 11., fg).elided;
-            let res = res.on_hover_text(name);
+            let short = if fitted(ui, name, w - 10., 11., fg).elided {
+                match scene {
+                    Scene::Starting => tr("Soon"),
+                    Scene::Break => tr("Break"),
+                    _ => name,
+                }
+            } else {
+                name
+            };
+            let res = res.on_hover_text(if scene == Scene::Ending && self.engine.streaming() {
+                tr("Review and end streaming")
+            } else {
+                name
+            });
             centered_title(
                 ui,
                 Rect::from_center_size(card.center() + vec2(0., 14.), vec2(w - 10., 21.)),
-                if short { tr("Soon") } else { name },
+                short,
                 if w < 120. { 12. } else { 14. },
                 if active {
                     colors(ui).ink

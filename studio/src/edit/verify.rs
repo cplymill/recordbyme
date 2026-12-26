@@ -7,6 +7,10 @@ use crate::encoder::{Codec, Quality};
 use std::{fs::File, io, path::Path};
 
 pub fn installed() -> Result<()> {
+    let license = crate::updates::license_text();
+    if !license.contains("GNU AFFERO GENERAL PUBLIC LICENSE") || !license.contains("Copyright") {
+        return Err("Missing the installed license or copyright notices.".into());
+    }
     let root = tempfile::tempdir().map_err(|e| e.to_string())?;
     let path = root.path().join("Source clip – 01.mp4");
     sample(&path, Quality::new(320, 180, 30, 700), 30).map_err(|e| e.to_string())?;
@@ -78,7 +82,7 @@ pub(crate) fn edit_take(
     {
         return Err("Built-in editor assets are missing.".into());
     }
-    let project = source.with_extension("recordly");
+    let project = source.with_extension(super::media::PROJECT_EXT);
     doc.save(&project)?;
     let mut doc = Document::open(&project, None)?;
     let output = root.path().join("Edited.mp4");

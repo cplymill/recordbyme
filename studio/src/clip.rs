@@ -38,6 +38,9 @@ struct Playback {
     preview: Instant,
     has_audio: bool,
     failed: bool,
+    // Only a one-shot clip has an end. Count the samples actually played,
+    // including silent video frames, and exclude decoder stalls.
+    remaining: Option<u64>,
 }
 
 #[derive(Clone)]
@@ -74,6 +77,7 @@ impl Clip {
             preview: now,
             has_audio: false,
             failed: false,
+            remaining: None,
         }));
         let owner = Arc::downgrade(&player);
         thread::Builder::new()
@@ -101,6 +105,11 @@ impl Clip {
                         crate::scene::fit(info.width, info.height, quality.width, quality.height);
                     info.fps = 30.;
                     let count = (info.duration * 30. / 1000.).round().max(1.) as u64;
+                    if scene == Scene::Ending
+                        && let Some(p) = owner.upgrade()
+                    {
+                        p.lock().unwrap().remaining = Some(count.saturating_mul(SAMPLES as u64));
+                    }
                     let mut video = media::Decoder::new(&file, [w, h], &info);
                     let mut short = vec![];
                     while owner.strong_count() > 0 {
@@ -114,12 +123,15 @@ impl Clip {
                                 image,
                                 sound: soundtrack(audio.as_mut())?,
                             };
-                            if count <= BUFFER_FRAMES as u64 {
+                            if scene != Scene::Ending && count <= BUFFER_FRAMES as u64 {
                                 short.push(packet.clone());
                             }
                             if tx.send(packet).is_err() {
                                 return Ok(());
                             }
+                        }
+                        if scene == Scene::Ending {
+                            return Ok(());
                         }
                         if !short.is_empty() {
                             // Avoid reopening the same short soundtrack every tick.
@@ -153,6 +165,9 @@ impl Clip {
     pub fn has_audio(&self) -> bool {
         self.player.lock().unwrap().has_audio
     }
+    pub fn remaining(&self) -> Option<u64> {
+        self.player.lock().unwrap().remaining
+    }
     pub fn failed(&self) -> bool {
         self.player.lock().unwrap().failed
     }
@@ -181,7 +196,7 @@ impl Clip {
             return sound;
         }
         let mut written = 0;
-        while written < sound.len() {
+        while written < sound.len() && p.remaining != Some(0) {
             if p.current.is_none() {
                 match p.queue.try_recv() {
                     Ok(next) => {
@@ -198,7 +213,9 @@ impl Clip {
                     }
                 }
             }
-            if written == 0 {
+            // The encoder holds the previous picture across dropped ticks.
+            // A one-shot video must reach its last frame even on a late tick.
+            if written == 0 || self.scene == Scene::Ending {
                 p.picture = p.current.as_ref().map(|frame| frame.image.clone());
             }
             if self.still {
@@ -224,6 +241,9 @@ impl Clip {
                         dst.copy_from_slice(&(sample.round() as i16).to_le_bytes());
                     }
                 }
+            }
+            if let Some(left) = &mut p.remaining {
+                *left = left.saturating_sub((n / 4) as u64);
             }
             written += n;
             p.offset += n;

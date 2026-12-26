@@ -1,7 +1,6 @@
-//! Shared Windows UI preferences. Read the older desktop settings only
-//! when there is no native preference. Never rewrite the earlier app's file.
+//! Shared RES Producer appearance and language preferences.
 use super::labels::{controls, languages, set_language, tr};
-use crate::{edit::project::read_json, library};
+use crate::library;
 use eframe::egui::{Align2, ComboBox, Context, Id, Sense, ThemePreference, Ui, vec2};
 use serde::{Deserialize, Serialize};
 const FILE: &str = "appearance.json";
@@ -45,32 +44,8 @@ impl Default for Appearance {
     }
 }
 impl Appearance {
-    fn from_legacy(json: &serde_json::Value) -> Self {
-        let mut style = Self::default();
-        if let Some(theme) = json
-            .get("recordly.theme")
-            .and_then(|v| serde_json::from_value(v.clone()).ok())
-        {
-            style.theme = theme;
-        }
-        if let Some(language) = json["recordly.locale"].as_str() {
-            style.language = language.into();
-        }
-        style
-    }
     fn load() -> Self {
-        let mut value = library::load::<Option<Self>>(FILE)
-            .or_else(|| {
-                library::local()
-                    .filter(|p| p.join(FILE).exists())
-                    .map(|_| Self::default())
-            })
-            .or_else(|| {
-                library::legacy()
-                    .and_then(|dir| read_json(&dir.join("app-settings.json")).ok())
-                    .map(|v| Self::from_legacy(&v))
-            })
-            .unwrap_or_default();
+        let mut value: Self = library::load(FILE);
         if cfg!(any(test, feature = "screenshots")) {
             value.theme = Mode::Dark;
         }
@@ -169,18 +144,18 @@ pub fn appearance(ui: &mut Ui) {
 mod tests {
     use super::*;
     #[test]
-    fn migrating_a_preference_reads_only_the_display_fields() {
-        let source = serde_json::json!({"recordly.locale":"ko","recordly.theme":"light","other":"leave alone"});
-        let p = Appearance::from_legacy(&source);
+    fn appearance_uses_native_fields_only() {
+        let p: Appearance =
+            serde_json::from_value(serde_json::json!({"language":"ko","theme":"light","other":1}))
+                .unwrap();
         assert_eq!(p.theme, Mode::Light);
         assert_eq!(languages().nth(p.index()).unwrap().0, "ko");
         assert_eq!(
             serde_json::to_value(p).unwrap(),
             serde_json::json!({"language":"ko","theme":"light"})
         );
-        let bad = Appearance::from_legacy(
-            &serde_json::json!({"recordly.theme":42,"recordly.locale":"unknown"}),
-        );
+        let bad: Appearance =
+            serde_json::from_value(serde_json::json!({"language":"unknown"})).unwrap();
         assert_eq!(bad.index(), 0);
         assert_eq!(bad.theme, Mode::System);
     }

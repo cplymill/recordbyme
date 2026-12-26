@@ -263,7 +263,7 @@ fn video_to_project_and_back() {
     )
     .unwrap();
     fs::write(
-        video.with_extension("recordly-session.json"),
+        video.with_extension("res-session.json"),
         r#"{"version":2,"webcamFileName":"cam.mp4","timeOffsetMs":80}"#,
     )
     .unwrap();
@@ -286,7 +286,7 @@ fn video_to_project_and_back() {
     let icon = tmp.path().join("Pointer.PNG");
     image::RgbaImage::new(16, 16).save(&icon).unwrap();
     doc.project.editor.pointer.cursor_style = "Pointer.PNG".into();
-    let path = tmp.path().join("Test.recordly");
+    let path = tmp.path().join("Test.resproj");
     doc.save(&path).unwrap();
     doc.project.editor.delete(Item::Video(0)).unwrap();
     doc.save(&path).unwrap();
@@ -468,7 +468,7 @@ fn locating_a_moved_recording_reconnects_only_its_own_files() {
     let video = sample(&dir);
     let camera = dir.join("view-webcam.mp4");
     fs::copy(&video, &camera).unwrap();
-    fs::write(video.with_extension("recordly-session.json"),
+    fs::write(video.with_extension("res-session.json"),
         r#"{"version":2,"webcamFileName":"view-webcam.mp4","timeOffsetMs":42,"expectedTracks":1,"embeddedAudio":"mix"}"#).unwrap();
     let mic = video.with_extension("mic.wav");
     let mut writer = crate::wave::Writer::new(&dir).unwrap();
@@ -512,7 +512,7 @@ fn locating_a_moved_recording_reconnects_only_its_own_files() {
         audio_path: other.to_string_lossy().into_owned(),
         ..Default::default()
     });
-    let path = tmp.path().join("old.recordly");
+    let path = tmp.path().join("old.legacy");
     let bytes = project.encode(2000.).unwrap();
     fs::write(&path, &bytes).unwrap();
     assert!(Document::open(&path, None).is_err());
@@ -537,7 +537,7 @@ fn locating_a_moved_recording_reconnects_only_its_own_files() {
     assert!(super::mix::Mixer::new(&doc.source, e, 0.).is_err());
     e.relink_audio(4, &mic, &Info::probe(&mic).unwrap())
         .unwrap();
-    let copy = tmp.path().join("moved.recordly");
+    let copy = tmp.path().join("moved.resproj");
     doc.save(&copy).unwrap();
     let opened = Document::open(&copy, None).unwrap();
     assert!(opened.warnings.is_empty());
@@ -677,7 +677,7 @@ fn legacy_companion_offsets_match_after_cuts_detaching_reopen_and_export() {
     assert_eq!(e.audio_regions[0].span.start_ms, 400.);
     assert_eq!(e.audio_regions[1].span.start_ms, 900.);
     assert!(pcm(s, e, 0.) == original[200 * 48..]);
-    let path = tmp.path().join("timed.recordly");
+    let path = tmp.path().join("timed.resproj");
     doc.save(&path).unwrap();
     let opened = Document::open(&path, None).unwrap();
     assert!(pcm(&opened.source, &opened.project.editor, 0.) == original[200 * 48..]);
@@ -722,13 +722,13 @@ fn old_timing_fallbacks_do_not_shift_system_audio_or_native_quick_recordings() {
     };
     companion("mic");
     // Legacy video can still have system-only AAC plus a separate mic.
-    let old = info.tracks(&video);
+    let old = info.tracks(&video, &read_session(&video).unwrap());
     assert_eq!(old.len(), 2);
     assert_eq!(old[0].path, video);
     assert_eq!(old[0].id, "system");
     assert_eq!(old[1].id, "mic");
     companion("system");
-    let tracks = info.tracks(&video);
+    let tracks = info.tracks(&video, &read_session(&video).unwrap());
     assert_eq!(tracks[0].start_delay_ms, 0.);
     assert_eq!(tracks[1].start_delay_ms, 400.);
     for delay in [json!(-10), json!("invalid")] {
@@ -737,7 +737,10 @@ fn old_timing_fallbacks_do_not_shift_system_audio_or_native_quick_recordings() {
             json!({"startDelayMs":delay}).to_string(),
         )
         .unwrap();
-        assert_eq!(info.tracks(&video)[1].start_delay_ms, 400.);
+        assert_eq!(
+            info.tracks(&video, &read_session(&video).unwrap())[1].start_delay_ms,
+            400.
+        );
     }
     fs::write(
         video.with_extension("system.wav.json"),
@@ -749,7 +752,11 @@ fn old_timing_fallbacks_do_not_shift_system_audio_or_native_quick_recordings() {
         r#"{"startDelayMs":0}"#,
     )
     .unwrap();
-    assert!(info.tracks(&video).iter().all(|t| t.start_delay_ms == 0.));
+    assert!(
+        info.tracks(&video, &read_session(&video).unwrap())
+            .iter()
+            .all(|t| t.start_delay_ms == 0.)
+    );
     fs::write(
         video.with_extension("system.wav.json"),
         r#"{"startDelayMs":100}"#,
@@ -761,22 +768,25 @@ fn old_timing_fallbacks_do_not_shift_system_audio_or_native_quick_recordings() {
     )
     .unwrap();
     fs::write(
-        video.with_extension("recordly-session.json"),
+        video.with_extension("res-session.json"),
         r#"{"version":2,"embeddedAudio":"mix","expectedTracks":2}"#,
     )
     .unwrap();
-    assert!(info.tracks(&video).iter().all(|t| t.start_delay_ms == 0.));
+    assert!(
+        info.tracks(&video, &read_session(&video).unwrap())
+            .iter()
+            .all(|t| t.start_delay_ms == 0.)
+    );
 }
 
-// Synthetic .recordly output from the 1.6 normalizeProjectEditor and
-// createProjectData functions. This test uses a checked-in sample and the native editor.
+// Synthetic version 1.6 project with a non-native extension and classic motion.
 #[test]
 fn previous_desktop_project_reopens_with_its_original_layers_and_timings() {
     use super::{export::export, job::Progress, render::Renderer};
     let dir = tempfile::tempdir().unwrap();
 
     fs::copy(sample(dir.path()), dir.path().join("screen.mp4")).unwrap();
-    let old = dir.path().join("desktop.recordly");
+    let old = dir.path().join("desktop.legacy");
     let raw = include_bytes!("../../tests/data/desktop-1.6.json");
     fs::write(&old, raw).unwrap();
     let mut doc = Document::open(&old, None).unwrap();
@@ -799,8 +809,11 @@ fn previous_desktop_project_reopens_with_its_original_layers_and_timings() {
     let at = map.at_output(852.);
     let size = e.dimensions(&doc.source.info, None);
     let pix = Renderer::new(&doc.source, size).frame(e, at).unwrap();
-    let path = dir.path().join("new.recordly");
+    let path = dir.path().join("new.RESPROJ");
+    assert!(doc.save(&old).is_err());
+    assert_eq!(fs::read(&old).unwrap(), raw);
     doc.save(&path).unwrap();
+    assert_eq!(fs::read(&old).unwrap(), raw);
     let mut next = Document::open(&path, None).unwrap();
     // Saving writes the explicit gap implied by the two clips and retires
     // the two null markers that are only used while a capture is finishing.
@@ -829,4 +842,82 @@ fn previous_desktop_project_reopens_with_its_original_layers_and_timings() {
     let srt = fs::read_to_string(out.with_extension("srt")).unwrap();
     assert!(srt.contains("00:00:00,650") && srt.contains("After cut"));
     assert_eq!(fs::read(&old).unwrap(), raw);
+}
+
+#[test]
+fn curve_names_survive_import_and_unknown_curves_follow_the_classic_path() {
+    for curve in ["classic", "glide", "linear", "smooth", "snappy", "previous"] {
+        let motion: Motion = serde_json::from_value(json!({
+            "zoomInEasing":curve,"zoomOutEasing":curve,"connectedZoomEasing":curve
+        }))
+        .unwrap();
+        let actual = serde_json::to_value(motion).unwrap();
+        let expected = if curve == "previous" {
+            "classic"
+        } else {
+            curve
+        };
+        for key in ["zoomInEasing", "zoomOutEasing", "connectedZoomEasing"] {
+            assert_eq!(actual[key], expected);
+        }
+    }
+}
+
+#[test]
+fn imported_companions_match_one_recording_and_native_metadata_takes_precedence() {
+    let dir = tempfile::tempdir().unwrap();
+    let video = sample(dir.path());
+    let cam = dir.path().join("camera.mp4");
+    fs::copy(&video, &cam).unwrap();
+    let metadata = json!({"videoFileName":video.file_name().unwrap().to_str().unwrap(),
+        "version":2, "webcamFileName":"camera.mp4", "timeOffsetMs":98,
+        "embeddedAudio":"mix", "expectedTracks":1});
+    let pair = video.with_extension("desktop-session.json");
+    fs::write(&pair, metadata.to_string()).unwrap();
+    let mut wrong = metadata.clone();
+    wrong["videoFileName"] = json!("different.mp4");
+    let other = video.with_extension("other-session.json");
+    fs::write(&other, wrong.to_string()).unwrap();
+    let doc = Document::open(&video, None).unwrap();
+    assert!(doc.warnings.is_empty());
+    assert_eq!(
+        doc.project.editor.webcam.source_path.as_deref(),
+        cam.to_str()
+    );
+    assert_eq!(doc.project.editor.webcam.time_offset_ms, 98.);
+    fs::write(other, metadata.to_string()).unwrap();
+    let doc = Document::open(&video, None).unwrap();
+    assert!(!doc.warnings.is_empty() && !doc.project.editor.webcam.enabled);
+    let native = session_path(&video);
+    fs::write(&native, b"invalid").unwrap();
+    assert!(read_session(&video).is_err());
+    fs::write(&native, r#"{"version":2,"timeOffsetMs":54}"#).unwrap();
+    assert_eq!(read_session(&video).unwrap()["timeOffsetMs"], 54);
+}
+
+#[test]
+fn import_requires_a_project_and_does_not_overwrite_the_original() {
+    let dir = tempfile::tempdir().unwrap();
+    let video = sample(dir.path());
+    let path = video.with_extension("import");
+    fs::write(&path, br#"{"version":2,"editor":{}}"#).unwrap();
+    assert!(Document::open(&path, None).is_err());
+    let data = format!(
+        "\u{feff}  \n{}",
+        json!({
+            "version":2, "videoPath":video.file_name().unwrap().to_str().unwrap(),
+            "editor":{"zoomInEasing":"prior","zoomOutEasing":"prior","markers":[120.,420.]}
+        })
+    );
+    fs::write(&path, &data).unwrap();
+    let mut doc = Document::open(&path, None).unwrap();
+    assert_eq!(doc.file.as_deref(), Some(path.as_path()));
+    assert!(doc.save(&path).is_err());
+    let output = path.with_extension(PROJECT_EXT);
+    doc.save(&output).unwrap();
+    assert_eq!(fs::read_to_string(&path).unwrap(), data);
+    let reopened = Document::open(&output, None).unwrap();
+    assert_eq!(reopened.project.editor.motion.zoom_in_easing, "classic");
+    assert_eq!(reopened.project.editor.markers, vec![120., 420.]);
+    assert_eq!(reopened.source.video, video);
 }

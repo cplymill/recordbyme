@@ -80,6 +80,7 @@ impl Studio {
             .show(ctx, |ui| {
                 ui.set_width(match dialog {
                     Dialog::Settings => 640.,
+                    Dialog::Clips => 492.,
                     Dialog::Avatar => (ctx.content_rect().width() - 92.).clamp(680., 864.),
                     _ => 402.,
                 });
@@ -161,7 +162,8 @@ impl Studio {
             self.draft.zeroize();
             self.dialog_error = None;
             if matches!(dialog, Dialog::Key(_)) && self.return_to_live && self.dialog.is_none() {
-                self.show(Dialog::Live);
+                self.dialog = Some(Dialog::Live);
+                self.return_to_live = false;
             }
         }
     }
@@ -174,35 +176,15 @@ impl Studio {
             Dialog::Clips => self.clip_dialog(ui),
             Dialog::Key(platform) => self.key_editor(ui, platform),
             Dialog::Live => self.preflight(ui),
-            Dialog::Stop | Dialog::Exit => {
-                let exit = dialog == Dialog::Exit;
+            Dialog::Stop => self.end_stream(ui),
+            Dialog::Exit => {
                 note(
                     ui,
-                    if exit {
-                        tr("Stop all outputs and finish saving any recording before closing.")
-                    } else if self.engine.recording().is_some() {
-                        tr("This ends all streams. The local recording will continue.")
-                    } else {
-                        tr("This disconnects Studio from all active streaming destinations.")
-                    },
+                    tr("Stop all outputs and finish saving any recording before closing."),
                 );
-                if action(
-                    ui,
-                    if exit {
-                        tr("Stop and close")
-                    } else {
-                        tr("Stop streaming")
-                    },
-                    icon::STOP,
-                    colors(ui).red,
-                    true,
-                ) {
-                    if exit {
-                        self.engine.stop_all();
-                        self.closing = true;
-                    } else {
-                        self.engine.stop_streams();
-                    }
+                if action(ui, tr("Stop and close"), icon::STOP, colors(ui).red, true) {
+                    self.engine.stop_all();
+                    self.closing = true;
                     self.dialog = None;
                 }
                 if action(ui, tr("Cancel"), "", colors(ui).ink, true) {
@@ -626,6 +608,90 @@ impl Studio {
         }
     }
 
+    fn end_stream(&mut self, ui: &mut Ui) {
+        let can_play = self.engine.can_end_with_outro();
+        let recording = self.engine.recording().is_some_and(|task| !task.stopping());
+        if can_play {
+            let cards = &self.engine.program.cards;
+            let ending = &cards.ending;
+            let name = ending
+                .file
+                .as_deref()
+                .and_then(|path| path.file_name())
+                .and_then(|n| n.to_str())
+                .unwrap_or_else(|| {
+                    if ending.title.trim().is_empty() {
+                        tr("Thanks for watching!")
+                    } else {
+                        ending.title.trim()
+                    }
+                });
+            ui.add(Label::new(RichText::new(name).color(colors(ui).mint).size(17.)).truncate())
+                .on_hover_text(name);
+            let length = if cards.ending_video() {
+                tr("Play once").to_owned()
+            } else {
+                format!("{} s", cards.duration())
+            };
+            let audio = if cards.ending_video() && ending.gain() > 0. {
+                tr("Clip audio only")
+            } else {
+                tr("All audio muted")
+            };
+            note(ui, format!("{length}   ·   {audio}"));
+            note(
+                ui,
+                tr(
+                    "The ending stops all streams. Your microphone and desktop stay muted during playback.",
+                ),
+            );
+            if recording {
+                ui.checkbox(
+                    &mut self.end_recording,
+                    tr("Stop local recording with the stream"),
+                );
+            }
+            ui.add_space(4.);
+            if action(
+                ui,
+                tr("Play outro and end"),
+                icon::PLAY,
+                colors(ui).mint,
+                true,
+            ) {
+                self.begin_ending();
+                self.dialog = None;
+                return;
+            }
+        } else {
+            note(
+                ui,
+                if recording {
+                    tr("This ends all streams. The local recording will continue.")
+                } else {
+                    tr("This disconnects Studio from all active streaming destinations.")
+                },
+            );
+        }
+        if action(
+            ui,
+            if can_play {
+                tr("End now")
+            } else {
+                tr("Stop streaming")
+            },
+            icon::STOP,
+            colors(ui).red,
+            true,
+        ) {
+            self.engine.end_now(self.end_recording && can_play);
+            self.dialog = None;
+        }
+        if action(ui, tr("Cancel"), "", colors(ui).ink, true) {
+            self.dialog = None;
+        }
+    }
+
     fn preflight(&mut self, ui: &mut Ui) {
         let mut setup = None;
         for d in &mut self.destinations {
@@ -660,8 +726,14 @@ impl Studio {
         } else {
             self.test = false;
         }
+        if self.engine.recording().is_some_and(|t| !t.stopping()) {
+            ui.colored_label(colors(ui).mint, tr("Recording locally"));
+        } else if !self.test {
+            ui.checkbox(&mut self.record_with_stream, tr("Record a local copy"))
+                .on_hover_text(self.engine.dir.display().to_string());
+        }
         let program = &self.engine.program;
-        let ready = self.engine.can_start();
+        let ready = self.engine.can_start() && program.scene != crate::scene::Scene::Ending;
         let audible = (program.channels[0].audible(), program.channels[1].audible());
         let sound = if program.scene.is_card() {
             tr(program.card_sound())
@@ -717,7 +789,9 @@ impl Studio {
         if !ready {
             ui.colored_label(
                 colors(ui).gold,
-                if program.active_clip().is_some() {
+                if program.scene == crate::scene::Scene::Ending {
+                    tr("Choose another scene before going live.")
+                } else if program.active_clip().is_some() {
                     tr("Waiting for the scene clip.")
                 } else {
                     tr("Choose a source or use Starting soon or Be right back.")
@@ -756,6 +830,9 @@ impl Studio {
             colors(ui).mint,
             ready && count > 0,
         ) {
+            if self.record_with_stream && !self.test && self.engine.recording().is_none() {
+                self.engine.start_recording();
+            }
             for d in self.destinations.iter().filter(|d| d.enabled) {
                 self.engine.start_stream(Broadcast {
                     platform: d.service,

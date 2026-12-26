@@ -3,10 +3,7 @@ use crate::library;
 use eframe::egui::{Context, Key, Modifiers};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use std::{
-    collections::BTreeMap,
-    path::{Path, PathBuf},
-};
+use std::{collections::BTreeMap, path::PathBuf};
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(default)]
@@ -87,35 +84,11 @@ impl Settings {
         let Some(dir) = library::legacy() else {
             return Self::default();
         };
-        let prefs = project::read_json(&dir.join("app-settings.json")).unwrap_or_default();
-        let bindings = project::read_json(&dir.join("shortcuts.json")).unwrap_or_default();
-        Self::migrate(&prefs, &bindings)
+        let keys = project::read_json(&dir.join("shortcuts.json")).unwrap_or_default();
+        Self::with_shortcuts(&keys)
     }
-    fn migrate(store: &Value, keys: &Value) -> Self {
+    fn with_shortcuts(keys: &Value) -> Self {
         let mut settings = Self::default();
-        let prefs = &store["recordly.editor.preferences"];
-        settings.auto_zoom = prefs["autoApplyFreshRecordingAutoZooms"]
-            .as_bool()
-            .unwrap_or(true);
-        settings.model = prefs["whisperModelPath"]
-            .as_str()
-            .and_then(|s| super::media::local_path(s, Path::new("")).ok())
-            .filter(|p| super::media::extension_is(p, &["bin"]));
-        settings.defaults = legacy_style(prefs);
-        if let Some(items) = store["recordly.editor.presets"].as_array() {
-            for item in items {
-                let Some(name) = item["name"]
-                    .as_str()
-                    .map(str::trim)
-                    .filter(|n| !n.is_empty() && n.chars().count() <= 64)
-                else {
-                    continue;
-                };
-                if let Some(style) = legacy_style(&item["snapshot"]) {
-                    settings.presets.entry(name.into()).or_insert(style);
-                }
-            }
-        }
         // Resolve the whole set at once. An existing pair of swapped
         // shortcuts is valid even though either one alone would conflict.
         let mut mapped = settings.shortcuts.clone();
@@ -254,30 +227,6 @@ fn reserved(key: Key, ctrl: bool) -> bool {
             | Key::F1
     ) || (ctrl && matches!(key, Key::Z | Key::Y | Key::O | Key::S | Key::E))
 }
-fn legacy_style(data: &Value) -> Option<Edit> {
-    let mut raw = data.as_object()?.clone();
-    // Preferences and presets may contain paths or extensions. Only carry
-    // over supported display fields, never an external executable or media.
-    let keys = serde_json::to_value(Edit::default()).ok()?;
-    if raw.get("borderRadiusUnit").and_then(Value::as_str) != Some("percent")
-        && let Some(px) = raw.get("borderRadius").and_then(Value::as_f64)
-    {
-        raw.insert("borderRadius".into(), Value::from(px / 10.8));
-    }
-    raw.retain(|k, v| keys.get(k).is_some() && !v.is_null() && !v.is_array());
-    let mut raw = Value::Object(raw);
-    project::upgrade_controls(&mut raw);
-    let mut e = snapshot(&serde_json::from_value(raw).ok()?);
-    let mut warnings = vec![];
-    if project::normalize_wallpaper(&mut e.wallpaper, Path::new(""), &mut warnings).is_err()
-        || !warnings.is_empty()
-    {
-        e.wallpaper = Edit::default().wallpaper;
-    }
-    e.crop_region.constrain();
-    e.webcam.crop_region.constrain();
-    Some(e)
-}
 fn snapshot(edit: &Edit) -> Edit {
     let mut preset = Edit::default();
     apply_preset(&mut preset, edit);
@@ -313,49 +262,20 @@ mod tests {
     #[test]
     fn conflicting_old_shortcuts_keep_unrelated_customizations() {
         let keys = serde_json::json!({"addZoom":{"key":"q"},"splitClip":{"key":"q"},"addAnnotation":{"key":"u"}});
-        let s = Settings::migrate(&Value::Null, &keys);
+        let s = Settings::with_shortcuts(&keys);
         assert_eq!(
             s.shortcuts.map(|b| b.display()),
             ["Z", "C", "U", "F", "Ctrl + D", "Space"]
         );
     }
     #[test]
-    fn older_presets_and_swapped_shortcuts_keep_only_reusable_settings() {
+    fn swapped_shortcuts_do_not_import_unrelated_settings() {
         use serde_json::json;
-        let input = json!({
-            "recordly.editor.preferences":{
-                "autoApplyFreshRecordingAutoZooms":false,
-                "borderRadius":27,"wallpaper":"#4411ff",
-                "webcam":{"enabled":true,"sourcePath":"private-video.mp4","width":36,"private":"private stuff"},
-                "whisperExecutablePath":"would-not-run.exe",
-                "autoCaptions":[{"text":"private"}],
-                "padding":14
-            },
-            "recordly.editor.presets":[
-                {"name":"Broadcast","snapshot":{"padding":5,"cropRegion":{"x":0.1,"width":0.7},
-                    "borderRadiusUnit":"percent","borderRadius":6,"webcam":{"corner":"top-left","size":28}}},
-                {"name":"invalid","snapshot":42}
-            ]
-        });
         let keys = json!({"addZoom":{"key":"c"},"splitClip":{"key":"z"},
             "addAnnotation":{"key":"B","shift":true},"addKeyframe":{"key":"s","ctrl":true},
             "playPause":{"key":" "}});
-        let settings = Settings::migrate(&input, &keys);
-        let defaults = settings.defaults.as_ref().unwrap();
-        assert!(!settings.auto_zoom);
-        assert_eq!(defaults.border_radius, 2.5);
-        assert_eq!(defaults.padding.top, 14.);
-        assert_eq!(defaults.wallpaper, "#4411ff");
-        assert_eq!(defaults.webcam.width, 36.);
-        assert!(!defaults.webcam.enabled);
-        let json = serde_json::to_string(&settings).unwrap();
-        assert!(!json.contains("private") && !json.contains("would-not-run"));
-        assert_eq!(settings.presets.len(), 1);
-        let p = &settings.presets["Broadcast"];
-        assert_eq!(p.webcam.position_preset, "top-left");
-        assert_eq!(p.webcam.width, 28.);
-        assert_eq!(p.crop_region.width, 0.7);
-        assert_eq!(p.border_radius, 6.);
+        let settings = Settings::with_shortcuts(&keys);
+        assert!(settings.defaults.is_none() && settings.presets.is_empty());
         assert_eq!(
             settings.shortcuts.map(|s| s.display()),
             ["C", "Z", "Shift + B", "F", "Ctrl + D", "Space"]

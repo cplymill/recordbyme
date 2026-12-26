@@ -1,5 +1,6 @@
 //! Per-user installation. No elevation, shell scripts, or changes to
 //! settings, source footage, older desktop editions, or stream credentials.
+mod association;
 mod shell;
 use recordbyme::bundle::{self, APP, Inventory, RECEIPT, REMOVE};
 pub use shell::Paths;
@@ -449,11 +450,11 @@ mod tests {
         let work = tempfile::tempdir().unwrap();
         let root = work.path().join("test app");
         install_folder(stage(work.path(), "v1"), &root).unwrap();
-        fs::write(root.join("project.recordly"), b"keep").unwrap();
+        fs::write(root.join("project.resproj"), b"keep").unwrap();
         let old = install_folder(stage(work.path(), "v2"), &root)
             .unwrap()
             .unwrap();
-        assert_eq!(fs::read(old.join("project.recordly")).unwrap(), b"keep");
+        assert_eq!(fs::read(old.join("project.resproj")).unwrap(), b"keep");
         assert_eq!(fs::read(root.join(APP)).unwrap(), b"v2");
         let inv = verify_listing(&root).unwrap();
         fs::write(root.join("other.mp4"), b"keep").unwrap();

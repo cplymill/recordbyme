@@ -3049,7 +3049,7 @@ checksum = "03251193000f4bd3b042892be858ee50e8b3719f2b08e5833ac4353724632430"
 
 [[package]]
 name = "recordbyme"
-version = "2.0.0-preview.13"
+version = "2.0.0-preview.15"
 dependencies = [
  "ab_glyph",
  "base64 0.22.1",

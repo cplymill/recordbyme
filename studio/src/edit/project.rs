@@ -227,7 +227,7 @@ pub(super) fn normalize_wallpaper(
 impl Edit {
     /// Only redirect companions of a recording explicitly located by the user.
     /// An independent soundtrack with a matching file name stays independent.
-    fn relink_recording(&mut self, base: &Path, old: &Path, source: &Source) {
+    fn relink_recording(&mut self, base: &Path, old: &Path, source: &Source, session: &Value) {
         let companion = |name: &str, found: &Path| {
             local_path(name, base).is_ok_and(|original| {
                 original.parent() == old.parent()
@@ -236,7 +236,7 @@ impl Edit {
             })
         };
         if let Some(camera) = &mut self.webcam.source_path
-            && let Some(new) = camera_sidecar(&source.video).and_then(|c| c.source_path)
+            && let Some(new) = camera_sidecar(&source.video, session).and_then(|c| c.source_path)
             && companion(camera, Path::new(&new))
         {
             *camera = new;
@@ -525,8 +525,65 @@ fn cursor(video: &Path) -> Vec<CursorPoint> {
     points
 }
 
-fn camera_sidecar(video: &Path) -> Option<Webcam> {
-    let v = read_json(&video.with_extension("recordly-session.json")).ok()?;
+pub(crate) fn session_path(video: &Path) -> PathBuf {
+    video.with_extension("res-session.json")
+}
+
+// One metadata read for both the camera and audio. For older recordings,
+// accept only an unambiguous companion belonging to this video.
+pub(super) fn read_session(video: &Path) -> Result<Value> {
+    fn read(path: &Path) -> Option<Value> {
+        let bytes = media::read_small(path, 256 * 1024).ok()?;
+        let value: Value =
+            serde_json::from_slice(bytes.strip_prefix(&[0xef, 0xbb, 0xbf]).unwrap_or(&bytes))
+                .ok()?;
+        matches!(value.get("version")?.as_u64(), Some(1 | 2)).then_some(value)
+    }
+    let path = session_path(video);
+    if path.try_exists().map_err(|e| e.to_string())? {
+        return read(&path).ok_or_else(|| {
+            "The recording metadata is unreadable. Check the camera and audio tracks.".into()
+        });
+    }
+    let Some(name) = video.file_name().and_then(|s| s.to_str()) else {
+        return Ok(Value::Null);
+    };
+    let Some(stem) = video.file_stem().and_then(|s| s.to_str()) else {
+        return Ok(Value::Null);
+    };
+    let Some(entries) = video.parent().and_then(|dir| fs::read_dir(dir).ok()) else {
+        return Ok(Value::Null);
+    };
+    let mut found = None;
+    for entry in entries.flatten() {
+        let file_name = entry.file_name();
+        let Some(label) = file_name
+            .to_str()
+            .and_then(|s| s.strip_prefix(stem))
+            .and_then(|s| s.strip_prefix('.'))
+            .and_then(|s| s.strip_suffix("-session.json"))
+        else {
+            continue;
+        };
+        if label.is_empty()
+            || !label.bytes().all(|c| c.is_ascii_alphanumeric())
+            || !entry.file_type().is_ok_and(|kind| kind.is_file())
+        {
+            continue;
+        }
+        if let Some(data) = read(&entry.path())
+            && data.get("videoFileName").and_then(Value::as_str) == Some(name)
+        {
+            if found.is_some() {
+                return Err("Several metadata files match this recording. Check the camera and audio tracks.".into());
+            }
+            found = Some(data);
+        }
+    }
+    Ok(found.unwrap_or(Value::Null))
+}
+
+fn camera_sidecar(video: &Path, v: &Value) -> Option<Webcam> {
     if !matches!(v["version"].as_u64(), Some(1 | 2)) {
         return None;
     }
@@ -543,12 +600,33 @@ fn camera_sidecar(video: &Path) -> Option<Webcam> {
     })
 }
 
+// Only inspect unknown types when explicitly opened. Folder scans stay extension-only.
+pub(super) fn project_input(path: &Path) -> bool {
+    use std::io::Read;
+    if extension_is(path, media::PROJECT) {
+        return true;
+    }
+    if extension_is(path, media::VIDEO) {
+        return false;
+    }
+    let mut prefix = [0u8; 512];
+    let Ok(n) = fs::File::open(path).and_then(|mut f| f.read(&mut prefix)) else {
+        return false;
+    };
+    let bytes = &prefix[..n];
+    bytes
+        .strip_prefix(&[0xef, 0xbb, 0xbf])
+        .unwrap_or(bytes)
+        .trim_ascii_start()
+        .starts_with(b"{")
+}
+
 impl Document {
     pub fn open(path: &Path, relink: Option<&Path>) -> Result<Self> {
         let invalid_name = "Rename this file using a valid Unicode name before opening it.";
         let path = local_path(path.to_str().ok_or(invalid_name)?, Path::new(""))?;
         let base = path.parent().ok_or("Choose a local project or video.")?;
-        let file = extension_is(&path, media::PROJECT).then(|| path.clone());
+        let file = project_input(&path).then(|| path.clone());
         let mut project = if file.is_some() {
             Project::decode(read_json(&path)?)?
         } else {
@@ -566,12 +644,17 @@ impl Document {
         if info.width == 0 || info.height == 0 {
             return Err("Select a file containing video.".into());
         }
+        let mut warnings = vec![];
+        let session = read_session(&video).unwrap_or_else(|warning| {
+            warnings.push(warning);
+            Value::Null
+        });
         if file.is_none()
-            && let Some(camera) = camera_sidecar(&video)
+            && let Some(camera) = camera_sidecar(&video, &session)
         {
             project.editor.webcam = camera
         }
-        let tracks = info.tracks(&video);
+        let tracks = info.tracks(&video, &session);
         let cursor = Arc::new(cursor(&video));
         let source = Source {
             video,
@@ -582,10 +665,11 @@ impl Document {
         if relink.is_some()
             && let Ok(old) = local_path(&project.video_path, base)
         {
-            project.editor.relink_recording(base, &old, &source);
+            project
+                .editor
+                .relink_recording(base, &old, &source, &session);
         }
         project.video_path = source.video.to_string_lossy().into_owned();
-        let mut warnings = vec![];
         normalize_media(&mut project.editor, base, &mut warnings)?;
         project.editor.initialize(source.info.duration)?;
         Ok(Self {
@@ -596,8 +680,8 @@ impl Document {
         })
     }
     pub fn save(&mut self, path: &Path) -> Result<()> {
-        if !extension_is(path, &["recordly"]) {
-            return Err("Save your project with the .recordly extension.".into());
+        if !extension_is(path, media::PROJECT) {
+            return Err("Save your project with the .resproj extension.".into());
         }
         save_bytes(path, &self.project.encode(self.source.info.duration)?)?;
         self.file = Some(path.into());

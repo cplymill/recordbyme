@@ -9,7 +9,7 @@ body:
   - type: input
     id: app-version
     attributes:
-      label: RES Producer or Record By Me version
+      label: RES Producer version
       description: In the Windows preview, open Settings → About and updates. For older releases, include the version or commit.
     validations:
       required: true
