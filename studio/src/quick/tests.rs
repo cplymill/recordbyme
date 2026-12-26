@@ -153,7 +153,7 @@ fn compact_controls_are_named_in_every_language() {
     for language in 0..LANGUAGES.len() {
         set_language(language);
         b.settle();
-        for label in ["Sound", "Mic", "Camera", "Record", "Studio"] {
+        for label in ["Sound", "Mic", "Camera", "Record", "Studio", "Prompter"] {
             b.label(tr(label));
         }
         b.click(b.label(egui_phosphor::regular::GEAR_SIX));
@@ -178,4 +178,36 @@ fn compact_controls_are_named_in_every_language() {
         assert!(b.app.live.is_none() && b.app.preview.is_none());
     }
     set_language(0);
+}
+
+#[test]
+fn prompter_uses_no_additional_toolbar_space_and_never_starts_a_take() {
+    let mut b = Bar::new();
+    assert_eq!(SIZE, [804., 78.]);
+    b.click(b.label("Prompter"));
+    assert!(b.app.prompter.is_open());
+    assert!(b.app.panel.is_none());
+    assert!(b.app.live.is_none() && b.app.recorder.is_none());
+    assert_eq!(b.app.height, SIZE[1]);
+    b.label("Record");
+    b.label("Camera");
+    b.label("Studio");
+}
+
+#[test]
+fn ctrl_p_opens_the_prompter_but_the_recording_pause_shortcut_does_not() {
+    let mut b = Bar::new();
+    let ctrl = Modifiers::CTRL | Modifiers::COMMAND;
+    for modifiers in [ctrl | Modifiers::ALT, ctrl] {
+        for pressed in [true, false] {
+            b.frame(vec![Event::Key {
+                key: Key::P,
+                physical_key: None,
+                pressed,
+                repeat: false,
+                modifiers,
+            }]);
+        }
+        assert_eq!(b.app.prompter.is_open(), !modifiers.alt);
+    }
 }

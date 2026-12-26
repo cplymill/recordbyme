@@ -3049,7 +3049,7 @@ checksum = "03251193000f4bd3b042892be858ee50e8b3719f2b08e5833ac4353724632430"
 
 [[package]]
 name = "recordbyme"
-version = "2.0.0-preview.11"
+version = "2.0.0-preview.13"
 dependencies = [
  "ab_glyph",
  "base64 0.22.1",
@@ -3057,6 +3057,7 @@ dependencies = [
  "bytes",
  "candle-core",
  "candle-nn",
+ "clipboard-win",
  "cpal",
  "eframe",
  "egui-phosphor",
@@ -3095,11 +3096,13 @@ dependencies = [
  "time",
  "tiny-skia",
  "toml",
+ "unicode-segmentation",
  "url",
  "vp8-decoder",
  "windows",
  "windows-capture",
  "windows-core",
+ "winit",
  "winresource",
  "wsola",
  "yuv",

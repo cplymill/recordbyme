@@ -1,6 +1,6 @@
 [package]
 name = "recordbyme"
-version = "2.0.0-preview.11"
+version = "2.0.0-preview.13"
 edition = "2024"
 repository = "https://github.com/cplymill/RES-Producer"
 license = "AGPL-3.0-only"
@@ -17,6 +17,7 @@ bytemuck = "1"
 bytes = "1"
 candle-core = "0.11.1"
 candle-nn = "0.11.1"
+clipboard-win = "5"
 cpal = "0.18"
 eframe = { version = "0.33", default-features = false, features = ["default_fonts", "glow"] }
 egui-phosphor = "0.11"
@@ -53,6 +54,7 @@ tempfile = "3"
 time = { version = "0.3", features = ["parsing"] }
 tiny-skia = { version = "0.12", default-features = false, features = ["std", "simd"] }
 toml = "1"
+unicode-segmentation = "1"
 url = "2"
 vp8-decoder = "0.1.3"
 windows-core = "0.62"
@@ -98,5 +100,6 @@ yuv = "0.8.23"
 winresource = "0.1"
 
 [dev-dependencies]
+winit = { version = "0.30", default-features = false }
 rcgen = { version = "0.14", default-features = false, features = ["ring"] }
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }

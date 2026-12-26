@@ -1006,3 +1006,26 @@ fn studio_microphone_options_never_open_an_input() {
     assert_eq!(screen.studio.engine.microphone, Cleanup::OFF);
     assert!(!screen.studio.engine.active());
 }
+
+#[test]
+fn prompter_is_reachable_without_changing_the_scene_or_starting_an_output() {
+    for (width, height) in [(900., 596.), (1040., 620.), (1160., 755.)] {
+        let mut screen = Screen::new(width, height);
+        let scene = screen.studio.engine.program.scene;
+        screen.studio.updates.simulate_update();
+        screen.click(crate::style::tr("Prompter"));
+        assert!(screen.studio.prompter.is_open());
+        assert_eq!(scene, screen.studio.engine.program.scene);
+        assert!(!screen.studio.engine.active());
+        assert!(screen.studio.dialog.is_none());
+        for name in ["Quick Record", "Editor", "Record", "Go live"] {
+            assert!(
+                screen
+                    .labels
+                    .iter()
+                    .any(|(s, _)| s == crate::style::tr(name)),
+                "{width} {name}"
+            );
+        }
+    }
+}

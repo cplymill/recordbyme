@@ -18,6 +18,7 @@ pub enum Media {
     Any,
     Image,
     Captions,
+    Script,
     Font,
     Model,
 }
@@ -64,6 +65,10 @@ pub fn choose(media: Media) -> Result<Option<PathBuf>, &'static str> {
             w!("Images\0*.png;*.jpg;*.jpeg;*.webp;*.bmp;*.gif\0"),
             w!("Select image"),
         ),
+        Media::Script => (
+            w!("Plain text (*.txt)\0*.txt\0"),
+            w!("Open teleprompter script"),
+        ),
         Media::Captions => (w!("Subtitles\0*.srt;*.vtt\0"), w!("Import captions")),
         Media::Font => (w!("Fonts\0*.ttf;*.otf;*.ttc\0"), w!("Select local font")),
         Media::Model => (w!("Whisper model\0*.bin\0"), w!("Choose a Whisper model")),
@@ -93,6 +98,11 @@ pub fn save(suggested: &Path) -> Result<Option<PathBuf>, &'static str> {
             w!("GIF animation\0*.gif\0"),
             w!("Export animation"),
             w!("gif"),
+        ),
+        Some("txt") => (
+            w!("Plain text (*.txt)\0*.txt\0"),
+            w!("Save teleprompter script"),
+            w!("txt"),
         ),
         Some("srt") => (
             w!("SubRip subtitles\0*.srt\0"),

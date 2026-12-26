@@ -145,31 +145,36 @@ impl Studio {
             area(0., 0., 1., 1.),
             Color32::WHITE,
         );
-        title(
-            ui,
-            pos2(62., 32.),
-            Align2::LEFT_CENTER,
-            "RES Producer",
-            19.,
-            c.ink,
-        );
-        line(ui, pos2(196., 20.), pos2(196., 44.));
+        let compact = w < 1040.;
+        if !compact {
+            title(
+                ui,
+                pos2(62., 32.),
+                Align2::LEFT_CENTER,
+                "RES Producer",
+                19.,
+                c.ink,
+            );
+        }
+        let start = if compact { 72. } else { 209. };
+        line(ui, pos2(start - 13., 20.), pos2(start - 13., 44.));
         let busy = self.engine.active() || self.closing;
-        let end = w - 350.;
-        let start = 209.;
-        let studio = area(start, 13., if w < 960. { 72. } else { 86. }, 38.);
+        let studio = area(start, 13., if compact { 72. } else { 86. }, 38.);
         centered_title(ui, studio, "Studio", 16., c.mint);
         ui.painter().rect_filled(
             area(studio.left() + 8., HEADER - 3., studio.width() - 16., 3.),
             1,
             c.mint,
         );
-        let mut controls_end = studio.right();
+        let gear = area(w - 342., 13., 38., 38.);
+        let prompt = area(gear.left() - 136., 13., 126., 38.);
+        let room = prompt.left() - studio.right() - 22.;
+        let notice = (self.updates.available() && (self.editor || room >= 360.))
+            .then(|| area(prompt.left() - 158., 15., 150., 34.));
         if !self.editor {
-            let width = (end - studio.right() - 14.).min(296.);
+            let width = (room - if notice.is_some() { 158. } else { 0. }).min(296.);
             let quick = area(studio.right() + 6., 13., (width * 0.58).round(), 38.);
             let editor = area(quick.right() + 8., 13., width - quick.width(), 38.);
-            controls_end = editor.right();
             if button(
                 ui,
                 quick,
@@ -198,9 +203,19 @@ impl Studio {
                 self.engine.notice = Some(error);
             }
         }
-        let gear = area(w - 342., 13., 38., 38.);
-        let room = (gear.left() - controls_end - 20.).min(186.);
-        let notice = (room >= 142.).then(|| area(gear.left() - room - 10., 15., room, 34.));
+        if button(
+            ui,
+            prompt,
+            tr("Prompter"),
+            icon::SCROLL,
+            c.ink,
+            !self.closing,
+        )
+        .on_hover_text(crate::prompter::shortcut_hint())
+        .clicked()
+        {
+            self.prompter.open();
+        }
         if self
             .updates
             .settings_button(ui, gear, tr("Output settings"), notice)

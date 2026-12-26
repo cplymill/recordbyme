@@ -123,6 +123,7 @@ struct Live {
 }
 
 pub struct Quick {
+    prompter: crate::prompter::Prompter,
     updates: crate::updates::Updates,
     dir: PathBuf,
     settings: Settings,
@@ -158,6 +159,7 @@ impl Quick {
         ctx.send_viewport_cmd(ViewportCommand::ContentProtected(settings.protected));
         let mut app = Self {
             dir,
+            prompter: Default::default(),
             settings,
             tray: crate::tray::Tray::default(),
             outline: crate::capture::Outline::default(),
@@ -464,6 +466,9 @@ impl Quick {
     }
     fn draw(&mut self, ctx: &Context) {
         self.poll(ctx);
+        if !self.closing {
+            self.prompter.check_shortcut(ctx);
+        }
         self.updates.tick(
             ctx,
             self.live.is_none() && self.recorder.is_none() && !self.closing && !self.exit,
@@ -477,6 +482,12 @@ impl Quick {
                     self.panel_body(ui, panel)
                 }
             });
+        let presenting = self.recorder.as_ref().is_some_and(Recorder::presenting);
+        self.prompter.show(
+            ctx,
+            presenting,
+            self.live.is_some() || self.recorder.is_some(),
+        );
         let height = SIZE[1] + self.panel.map_or(0., Panel::height);
         if self.height != height {
             ctx.send_viewport_cmd(ViewportCommand::InnerSize(egui::vec2(SIZE[0], height)));

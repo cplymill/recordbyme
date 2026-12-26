@@ -4,7 +4,7 @@
 
 The Cargo workspace builds **recordbyme.exe**, the **setup** program and the **package** build tool. Studio, Quick Record, the project library and the video editor run in the same executable. The installer contains the application, assets, licenses and an uninstaller.
 
-[First recording](../docs/using-record-by-me.md) · [Studio](../docs/studio.md) · [Avatar v1](../docs/avatar-v1.md) · [Edit the lexicon](../docs/lexicon.md) · [Artwork](assets/ARTWORK.md) · [Source map and compatibility](../docs/rust-migration.md)
+[First recording](../docs/using-record-by-me.md) · [Teleprompter](../docs/using-record-by-me.md#read-from-the-built-in-teleprompter) · [Studio](../docs/studio.md) · [Avatar v1](../docs/avatar-v1.md) · [Edit the lexicon](../docs/lexicon.md) · [Artwork](assets/ARTWORK.md) · [Source map and compatibility](../docs/rust-migration.md)
 
 ## Build
 

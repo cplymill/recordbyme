@@ -18,11 +18,13 @@
 
 **A complete Rust rewrite of the Windows app and installer.** Record a screen, edit your take, or stream to YouTube and Twitch at the same time. You can keep a local MP4 while live, switch to a break clip with its own sound, and put a webcam or animated avatar anywhere in the picture.
 
-**[Download Preview 11 for Windows x64](https://github.com/cplymill/RES-Producer/releases/download/v2.0.0-preview.11/RESProducer-2.0.0-preview.11-windows-x64.exe)** · [Release notes and SHA-256](https://github.com/cplymill/RES-Producer/releases/tag/v2.0.0-preview.11) · [Rust source ZIP](https://github.com/cplymill/RES-Producer/releases/download/v2.0.0-preview.11/RESProducer-2.0.0-preview.11-source.zip)
+**[Download Preview 13 for Windows x64](https://github.com/cplymill/RES-Producer/releases/download/v2.0.0-preview.13/RESProducer-2.0.0-preview.13-windows-x64.exe)** · [Release notes and SHA-256](https://github.com/cplymill/RES-Producer/releases/tag/v2.0.0-preview.13) · [Rust source ZIP](https://github.com/cplymill/RES-Producer/releases/download/v2.0.0-preview.13/RESProducer-2.0.0-preview.13-source.zip)
 
-> The 52.9 MB installer is unsigned and includes all three tools. **Using Preview 7 or earlier?** Run the Preview 11 installer once to reconnect update checks to the renamed repository. For the previous desktop app, see [Record By Me 1.x releases](https://github.com/cplymill/RES-Producer/releases/tag/v1.6.0) and the [1.x user guide](https://github.com/cplymill/RES-Producer/blob/81a96258def6ffb3d8fb5edc42bec0f9a783ee8e/docs/using-record-by-me.md).
+> The 52.9 MB installer is unsigned and includes all three tools. **Using Preview 7 or earlier?** Run the Preview 13 installer once to reconnect update checks to the renamed repository. For the previous desktop app, see [Record By Me 1.x releases](https://github.com/cplymill/RES-Producer/releases/tag/v1.6.0) and the [1.x user guide](https://github.com/cplymill/RES-Producer/blob/81a96258def6ffb3d8fb5edc42bec0f9a783ee8e/docs/using-record-by-me.md).
 
 [![RES Producer Studio showing a sunset with Orbit in the lower left, the audio mixer, five scenes and two streaming destinations](docs/media/native-studio.png)](docs/media/native-studio.png)
+
+**New in Preview 13** · Open the [built-in teleprompter](docs/using-record-by-me.md#read-from-the-built-in-teleprompter) with **Ctrl+P** in Studio or Quick Record. Rehearse with **Space** or turn on **Follow output** to scroll when you record or go live.
 
 ## Record a finished scene or keep the tracks separate
 

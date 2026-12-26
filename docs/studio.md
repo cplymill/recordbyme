@@ -22,6 +22,12 @@ Studio saves the composed picture and one mixed stereo track. For independent mi
 
 When you close Studio, it remembers your overlay, quality, hardware encoding preference, microphone filters and scene customizations. You choose what to capture and where to stream each time.
 
+## Read a script on camera
+
+Choose **Prompter** beside the gear or press **Ctrl+P**. Move the reading window close to the lens. To begin when your presentation starts, turn on **Follow output** and choose **Read script**. Switch from **Starting soon** to a presenter scene when you are ready. The reader holds your place on **Be right back** and resumes when you return.
+
+See the [teleprompter guide](using-record-by-me.md#read-from-the-built-in-teleprompter) for script files, keyboard controls, mirrored glass and a capture check.
+
 ## Set up Starting soon and Be right back
 
 Use **F5** for **Starting soon** and **F4** for **Be right back**. Each has its own silent animation. You can record or stream either scene before selecting a screen or camera.
@@ -80,6 +86,7 @@ These shortcuts work while Studio has focus and no dialog is open.
 | F5 | Starting soon, with only the assigned clip's audio |
 | F11 | Enlarge or restore the preview. Esc also restores the controls. |
 | Ctrl+M | Mute or unmute your microphone, or choose one if it is off |
+| Ctrl+P | Open or bring forward the teleprompter. Also works in Quick Record. |
 | Ctrl+R | Start or stop local recording |
 | Ctrl+E | Open the editor or the last saved take after all outputs stop |
 

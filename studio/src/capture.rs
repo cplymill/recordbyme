@@ -106,6 +106,13 @@ pub enum Source {
     Window(Window, u32),
 }
 
+// Studio and Quick Record can be separate processes, so the PID filter
+// alone cannot keep the other window's private reader out of the picker.
+fn capturable_title(title: &str) -> bool {
+    let title = title.trim();
+    !title.is_empty() && title != crate::prompter::WINDOW_TITLE
+}
+
 impl Source {
     pub fn enumerate() -> Vec<(Self, String)> {
         let mut result = Vec::new();
@@ -132,7 +139,7 @@ impl Source {
                 continue;
             };
             if pid != std::process::id()
-                && !title.trim().is_empty()
+                && capturable_title(&title)
                 && window.width().is_ok_and(|w| w > 0)
                 && window.height().is_ok_and(|h| h > 0)
             {
@@ -158,10 +165,14 @@ impl Source {
     fn capture(self, feed: Feed, cursor: CursorCaptureSettings) -> Result<Screen, &'static str> {
         match self {
             Self::Display(m) => Screen::start(m, feed, cursor),
-            Self::Window(w, pid) if w.is_valid() && w.process_id().ok() == Some(pid) => {
+            Self::Window(w, pid)
+                if w.is_valid()
+                    && w.process_id().ok() == Some(pid)
+                    && w.title().is_ok_and(|t| capturable_title(&t)) =>
+            {
                 Screen::start(w, feed, cursor)
             }
-            Self::Window(..) => Err("That window closed. Select another source."),
+            Self::Window(..) => Err("That window is unavailable. Select another source."),
         }
     }
 }
@@ -295,6 +306,18 @@ pub(crate) mod tests {
         feed.set(frame(17));
         assert_eq!(feed.get().unwrap().bgra[0], 17);
     }
+    #[test]
+    fn reserved_prompter_title_is_not_a_capture_source() {
+        assert!(!capturable_title(crate::prompter::WINDOW_TITLE));
+        assert!(!capturable_title(&format!(
+            " {} ",
+            crate::prompter::WINDOW_TITLE
+        )));
+        assert!(!capturable_title("  "));
+        assert!(capturable_title("RES Producer"));
+        assert!(capturable_title("My Teleprompter Notes"));
+    }
+
     #[test]
     #[ignore = "requires an interactive Windows desktop, only captures the test's blank window"]
     fn captures_its_own_window_and_stops_on_close() {

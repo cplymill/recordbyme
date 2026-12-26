@@ -185,6 +185,15 @@ impl Engine {
     pub fn active(&self) -> bool {
         self.session.is_some() || self.tasks.iter().any(Option::is_some)
     }
+    /// The presenter is on a live scene with at least one working output.
+    pub fn presenting(&self) -> bool {
+        !self.program.scene.is_card()
+            && self
+                .tasks
+                .iter()
+                .flatten()
+                .any(|t| t.started.is_some() && !t.test && !t.reconnecting() && !t.stopping())
+    }
     pub fn streaming(&self) -> bool {
         self.tasks[1..].iter().any(Option::is_some)
     }
@@ -432,6 +441,49 @@ mod tests {
     use crate::{capture::Feed, destination::Secret};
 
     #[test]
+    fn prompter_follows_any_working_output_but_not_tests_or_retries() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut engine = Engine::new(dir.path().to_owned());
+        // Simulate output status snapshots between sync calls. No connection
+        // is opened and no credentials or capture devices are involved.
+        let task = |test| Task {
+            progress: Arc::default(),
+            started: None,
+            test,
+            thread: thread::spawn(|| Ok(None)),
+        };
+        let yt = Platform::YouTube as usize;
+        let tw = Platform::Twitch as usize;
+        engine.tasks[yt] = Some(task(false));
+        assert!(!engine.presenting(), "still connecting");
+        engine.tasks[tw] = Some(task(true));
+        engine.tasks[tw].as_mut().unwrap().started = Some(Instant::now());
+        assert!(!engine.presenting(), "only a test has started");
+        engine.tasks[yt].as_mut().unwrap().started = Some(Instant::now());
+        assert!(engine.presenting());
+        let youtube = engine.tasks[yt].as_ref().unwrap().progress.clone();
+        youtube.retrying.store(true, Ordering::Release);
+        assert!(!engine.presenting());
+        engine.tasks[tw].as_mut().unwrap().test = false;
+        assert!(engine.presenting(), "a second destination is live");
+        engine.program.scene = Scene::Starting;
+        assert!(!engine.presenting());
+        engine.program.scene = Scene::Together;
+        assert!(engine.presenting());
+        engine.tasks[tw].as_ref().unwrap().progress.stop();
+        assert!(!engine.presenting());
+        youtube.retrying.store(false, Ordering::Release);
+        assert!(engine.presenting());
+        engine.tasks[0] = Some(task(false));
+        engine.tasks[0].as_mut().unwrap().started = Some(Instant::now());
+        youtube.stop();
+        assert!(engine.stream(Platform::YouTube).unwrap().stopping());
+        assert!(engine.presenting(), "a local recording is still running");
+        engine.stop_all();
+        assert!(!engine.presenting());
+    }
+
+    #[test]
     fn a_late_source_failure_or_picture_cannot_replace_a_new_selection() {
         let mut live = OnAir::default();
         let old = live.revision;
@@ -526,10 +578,19 @@ mod tests {
             assert!(start.elapsed() < Duration::from_secs(8));
         }
         assert!(engine.notice.as_ref().unwrap().contains("Twitch"));
+        assert!(
+            engine.presenting(),
+            "the recording still drives the prompter"
+        );
+        engine.switch(Scene::Starting);
+        assert!(!engine.presenting());
+        engine.switch(Scene::Screen);
+        assert!(engine.presenting());
         engine.program.screen = Feed::default();
         engine.sync();
         assert_eq!(engine.program.scene, Scene::Break);
         assert!(engine.recording().is_some());
+        assert!(!engine.presenting(), "an automatic break holds the script");
         thread::sleep(Duration::from_millis(300));
         engine.stop_all();
         while engine.active() {

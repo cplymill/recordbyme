@@ -33,7 +33,7 @@ Choose a writable local folder. Reopen any other app windows that were already r
 
 ## Record a screen or window
 
-![Quick Record toolbar with source, system audio, microphone, camera, delay, Record and Studio buttons](media/native-quick.png)
+![Quick Record toolbar with source, sound, microphone, camera, timer, Record, Studio and Prompter](media/native-quick.png)
 
 1. Open **Quick Record**. Choose a display or a visible window. Check the brief outline around it. A single window keeps the rest of the desktop out of the picture.
 2. Select **Sound** for audio playing through an output device. Select **Mic** for your voice. Both start off. Microphone filters can reduce steady noise and speaker echo or even out voice volume. Speaker echo reduction uses the selected system sound as a reference.
@@ -44,6 +44,35 @@ Choose a writable local folder. Reopen any other app windows that were already r
 **What to keep.** The screen MP4 plays outside the editor. Keep its matching audio, camera, pointer and session files alongside it for editing. A saved project references these files. Share the exported video when you only want to send the finished result.
 
 If Quick Record was interrupted, open **Video Editor** and look for **Interrupted recording**. Choose **Recover copy**. The editor leaves the original fragments in place. Very short captures may not contain a decodable frame. Review picture, sound and duration before removing any original files.
+
+## Read from the built-in teleprompter
+
+In Preview 12 or later, choose **Prompter** in Studio or Quick Record, or press **Ctrl+P** with either window focused. The reader stays on top. Drag its title bar close to your camera or onto another monitor, then drag an edge to resize it.
+
+![The script editor with a sample draft, estimated reading time and Follow output selected](media/native-script.png)
+
+1. Type, click the clipboard button, press **Ctrl+V**, or choose **Open** for a UTF-8 `.txt` file. To replace a section, select it before pasting. If a paste would put the script over 50,000 characters, the editor keeps the original draft. Check the word count and time estimate before a take.
+2. To rehearse, leave **Follow output** off. Choose **Read script** or press **Ctrl+Enter**, then press **Space** or click **Play**. You can rehearse without recording or connecting to a service.
+3. For hands-free reading, turn on **Follow output**, choose **Read script**, then start recording or streaming in the main window. The chain button in the reader turns this setting on or off. The prompter never starts a recording or a stream.
+4. Adjust the speed in words per minute and the type size with **−** and **+**. The arrows mark your reading line. The timer shows the estimated time left. You can resize the reader or change the type size without restarting. Use the mirror button to reverse the text for reflective glass.
+
+![Reader showing a highlighted line, seek bar, time remaining, speed, text size, mirror, follow and edit controls](media/native-prompter.png)
+
+| With the reader focused | Action |
+| --- | --- |
+| Space or click the script | Play or pause manually. This turns off Follow output. |
+| Up / Down | Move one line back or forward |
+| Wheel or trackpad over the text | Move one or more lines at a time |
+| Page Up / Page Down | Move three lines |
+| Drag the progress bar | Jump to any point in the script |
+| Home or the skip-back button | Return to the beginning |
+| Esc or the pencil button | Edit the script. Changing the text resets the reading position. |
+
+**Follow output** waits through the Quick Record countdown. It holds your place while a take is paused and during Studio’s **Starting soon** and **Be right back** scenes. If you record and stream together, scrolling continues while at least one output is working on a presenter scene. If the only live stream is reconnecting, scrolling pauses until it returns. A Twitch bandwidth test alone does not start scrolling. At the end, use **Home** to cue another take.
+
+**Keeping a script.** Closing just the prompter keeps the draft and your place in the current Studio or Quick Record window. **Save as…** writes a text file you can reopen later. Each window has its own draft, which is discarded when you exit that window. Open and save files before or after recording or streaming. You can still type and paste while live.
+
+**Before going live.** Studio and Quick Record both exclude the teleprompter from the window picker. The prompter asks Windows to exclude its window from capture, even if capture protection is disabled for the Quick Record toolbar. If Windows cannot confirm exclusion, the script stays hidden. Check a short recording with your actual setup before sharing a display. Aim a camera away from the screen and check for reflections in glasses.
 
 ## Edit a take
 

@@ -61,6 +61,7 @@ impl Destination {
 }
 
 pub struct Studio {
+    pub prompter: crate::prompter::Prompter,
     tray: crate::tray::Tray,
     outline: crate::capture::Outline,
     pub updates: crate::updates::Updates,
@@ -132,6 +133,7 @@ impl Studio {
         engine.program.cards = initial.cards.clone().into();
         Self {
             engine,
+            prompter: Default::default(),
             tray: crate::tray::Tray::default(),
             outline: crate::capture::Outline::default(),
             use_hardware: initial.use_hardware,
@@ -521,6 +523,7 @@ impl Studio {
         if self.dialog.is_some() || self.closing {
             return;
         }
+        self.prompter.check_shortcut(ctx);
         if ctx.input_mut(|input| input.consume_key(Modifiers::NONE, Key::F11)) {
             self.focus = !self.focus;
         }
@@ -609,6 +612,8 @@ impl eframe::App for Studio {
             .show(ctx, |ui| {
                 self.surface(ui);
             });
+        self.prompter
+            .show(ctx, self.engine.presenting(), self.engine.active());
         if let Some(dialog) = self.dialog {
             self.modal(ctx, dialog);
             if dialog == Dialog::Exit && self.dialog.is_none() && !self.closing {

@@ -69,6 +69,9 @@ impl Recorder {
     pub fn milliseconds(&self) -> u64 {
         self.elapsed.load(Ordering::Acquire)
     }
+    pub fn presenting(&self) -> bool {
+        !self.finishing && !self.paused && self.milliseconds() > 0
+    }
     pub fn pause(&mut self) {
         if !self.finishing {
             self.paused = !self.paused;
@@ -584,14 +587,18 @@ mod tests {
         let req = request(root.path(), [true, true], true);
         let mut rec = Recorder::start(req);
         wait(&rec, 360);
+        assert!(rec.presenting());
         rec.pause();
+        assert!(!rec.presenting());
         thread::sleep(Duration::from_millis(80));
         let paused = rec.milliseconds();
         thread::sleep(Duration::from_millis(320));
         assert_eq!(rec.milliseconds(), paused);
         rec.pause();
         wait(&rec, paused + 430);
+        assert!(rec.presenting());
         rec.stop(false);
+        assert!(!rec.presenting());
         let elapsed = rec.elapsed.clone();
         let saved = rec.join().unwrap().unwrap();
         let elapsed = elapsed.load(Ordering::Acquire) as f64;

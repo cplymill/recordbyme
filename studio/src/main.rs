@@ -24,6 +24,7 @@ mod live_face;
 mod panels;
 mod picker;
 mod preferences;
+mod prompter;
 mod publish;
 mod quick;
 mod recording;
@@ -113,6 +114,14 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     } else {
         [900., 596.]
     };
+    #[cfg(feature = "screenshots")]
+    let prompt_sample = crate::prompter::sample_view();
+    #[cfg(feature = "screenshots")]
+    let min = if prompt_sample {
+        crate::prompter::MIN
+    } else {
+        min
+    };
     let size =
         if quick || cfg!(feature = "screenshots") && std::env::var_os("STUDIO_COMPACT").is_some() {
             min
@@ -163,6 +172,10 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         },
         options,
         Box::new(move |cc| {
+            #[cfg(feature = "screenshots")]
+            if prompt_sample {
+                return Ok(crate::prompter::sample(&cc.egui_ctx));
+            }
             if quick {
                 return Ok(Box::new(quick::Quick::new(&cc.egui_ctx, dir, logo)));
             }

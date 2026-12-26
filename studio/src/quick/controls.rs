@@ -124,9 +124,9 @@ impl Quick {
                         .as_ref()
                         .map_or(0., |s| s.level().sqrt().clamp(0., 1.));
                     ui.painter()
-                        .rect_filled(area(227., y - 2.5, 91., 5.), 3, colors(ui).edge);
+                        .rect_filled(area(227., y - 2.5, 62., 5.), 3, colors(ui).edge);
                     ui.painter()
-                        .rect_filled(area(227., y - 2.5, 91. * volume, 5.), 3, color);
+                        .rect_filled(area(227., y - 2.5, 62. * volume, 5.), 3, color);
                 }
             }
             let (name, glyph) = if r.paused {
@@ -136,7 +136,7 @@ impl Quick {
             };
             let pause = button(
                 ui,
-                area(336., 16., 116., 46.),
+                area(303., 16., 112., 46.),
                 name,
                 glyph,
                 colors(ui).field,
@@ -150,7 +150,7 @@ impl Quick {
             .clicked();
             let stop = button(
                 ui,
-                area(463., 16., 140., 46.),
+                area(425., 16., 132., 46.),
                 tr("Stop & save"),
                 icon::STOP,
                 colors(ui).red,
@@ -171,7 +171,7 @@ impl Quick {
             if ready
                 && icon_btn(
                     ui,
-                    area(615., 19., 39., 40.),
+                    area(565., 19., 39., 40.),
                     tr("Discard or restart this take"),
                     icon::TRASH,
                     colors(ui).soft,
@@ -182,7 +182,7 @@ impl Quick {
             if self.camera.is_some()
                 && icon_btn(
                     ui,
-                    area(660., 19., 39., 40.),
+                    area(609., 19., 39., 40.),
                     tr("Show or hide the camera preview"),
                     icon::PICTURE_IN_PICTURE,
                     if self.settings.preview {
@@ -207,7 +207,7 @@ impl Quick {
             };
             title_in(
                 ui,
-                area(85., 14., 450., 50.),
+                area(85., 14., 404., 50.),
                 Align2::LEFT_CENTER,
                 &label,
                 19.,
@@ -215,7 +215,7 @@ impl Quick {
             );
             if button(
                 ui,
-                area(550., 16., 149., 46.),
+                area(499., 16., 149., 46.),
                 tr("Cancel"),
                 icon::X,
                 colors(ui).field,
@@ -241,7 +241,7 @@ impl Quick {
                     });
             if field(
                 ui,
-                area(75., 15., 190., 48.),
+                area(70., 15., 168., 48.),
                 "quick-source",
                 glyph,
                 name,
@@ -279,7 +279,7 @@ impl Quick {
             .into_iter()
             .enumerate()
             {
-                let r = area(272. + i as f32 * 62., 11., 59., 56.);
+                let r = area(241. + i as f32 * 51., 11., 50., 56.);
                 let tip = format!("{label}  ·  {}", if on { tr("On") } else { tr("Off") });
                 if tool(
                     ui,
@@ -296,7 +296,7 @@ impl Quick {
             let delay = format!("{} s", self.settings.delay);
             if tool(
                 ui,
-                area(458., 11., 50., 56.),
+                area(394., 11., 43., 56.),
                 &delay,
                 icon::TIMER,
                 c.soft,
@@ -305,10 +305,10 @@ impl Quick {
             ) {
                 self.show(Panel::Delay)
             }
-            line(ui, pos2(514., 18.), pos2(514., 60.));
+            line(ui, pos2(441., 18.), pos2(441., 60.));
             if button(
                 ui,
-                area(524., 15., 108., 48.),
+                area(449., 15., 108., 48.),
                 tr("Record"),
                 icon::RECORD,
                 colors(ui).mint,
@@ -320,7 +320,7 @@ impl Quick {
             }
             if (tool(
                 ui,
-                area(639., 11., 53., 56.),
+                area(562., 11., 53., 56.),
                 "Studio",
                 icon::BROADCAST,
                 c.mint,
@@ -336,7 +336,7 @@ impl Quick {
                     ctx.send_viewport_cmd(ViewportCommand::Minimized(true))
                 }
             }
-            let settings = area(696., 18., 36., 42.);
+            let settings = area(618., 18., 36., 42.);
             if self.panel == Some(Panel::Settings) {
                 ui.painter().rect_filled(settings, 8, c.select);
             }
@@ -348,6 +348,17 @@ impl Quick {
             ) {
                 self.show(Panel::Settings)
             }
+        }
+        if tool(
+            ui,
+            area(657., 11., 73., 56.),
+            tr("Prompter"),
+            icon::SCROLL,
+            colors(ui).soft,
+            self.prompter.is_open(),
+            &crate::prompter::shortcut_hint(),
+        ) {
+            self.prompter.open();
         }
         if icon_btn(
             ui,
